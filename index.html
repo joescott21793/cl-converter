@@ -222,73 +222,102 @@ footer [data-tab][hidden]{display:none}
 .msearch input{font-size:1.05rem;min-height:48px}
 .xbtn{min-width:44px;min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .xbtn:hover{color:var(--text);background:var(--panel2)}
-.mcount{color:var(--muted);font-size:.9rem}
+.malgbtn{min-height:52px;border-radius:14px;padding:0 16px}
+.malgbtn small{min-width:22px;padding:0 6px;border-radius:999px;background:var(--bad);color:var(--ink);font-weight:800;text-align:center}
+.malgbtn small:empty{display:none}
+.mcount{color:var(--muted);font-size:.95rem}
+.malgpills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.malgpills:empty{display:none}
+.apill{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px 0 14px;border-radius:999px;border:1px solid rgba(255,122,133,.5);background:rgba(255,122,133,.12);color:#FFC2C8;font:650 .92rem var(--sans);cursor:pointer}
+.apill:hover{background:rgba(255,122,133,.2)}
+.apill svg{width:16px;height:16px}
+.malgpanel{margin:0 0 12px;padding:14px 16px;border:1px solid var(--line2);border-radius:var(--r);background:var(--panel);display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 24px}
+.malgpanel[hidden]{display:none}
+.malghint{grid-column:1/-1;margin:0 0 4px;color:var(--muted);font-size:.92rem}
+.malgpanel fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column}
+.malgpanel legend{padding:0;margin-bottom:2px;font:700 1rem var(--serif);color:var(--text)}
+.malgpanel .tog{font-size:.98rem}
+.malgpanel .tog input:checked{background:var(--bad)}
 .mchips{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:4px}
 .mchips .chip small{font-weight:700;opacity:.65;font-variant-numeric:tabular-nums}
+.mchips .chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--ink)}
 @media (max-width:900px){.mchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.mchips::-webkit-scrollbar{display:none}}
-.mwrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:16px;align-items:start;margin-top:12px}
-.mlist{border:1px solid var(--line);border-radius:var(--r);overflow:auto;max-height:calc(100dvh - 76px);overscroll-behavior:contain}
-.mlist .grp{position:sticky;top:0;z-index:1}
-.msub{padding:8px 16px 6px;background:var(--bg);border-bottom:1px solid var(--line);color:var(--accent);font-size:.8rem;font-weight:750;text-transform:uppercase;letter-spacing:.07em}
+.mwrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:start;margin-top:12px}
+/* List: two calm lines per drug, one font, soft text colors. */
+.mlist{border:1px solid var(--line);border-radius:var(--r);overflow:auto;max-height:calc(100dvh - 76px);overscroll-behavior:contain;background:var(--bg)}
+.mlist .grp{position:sticky;top:0;z-index:1;box-shadow:none;background:var(--panel);color:var(--text);font-size:1.05rem;font-weight:700;padding:12px 16px}
+.mlist .grp .gc{background:transparent;color:var(--muted);padding:0;font-weight:600}
+.mlist .grp:first-child{border-top:0}
+.msub{padding:10px 16px 4px;color:var(--muted);font-size:.9rem;font-weight:650}
+.med{border-bottom:1px solid var(--line)}
+.med:last-child{border-bottom:0}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;padding:12px 16px;cursor:pointer;transition:background .15s}
+.mrow:hover{background:var(--panel)}
 .mrow[aria-current=true]{background:var(--panel2);box-shadow:inset 3px 0 0 var(--accent)}
-.mcard{position:sticky;top:64px;max-height:calc(100dvh - 76px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--line2);border-radius:var(--r);background:var(--panel);padding:18px 20px 20px}
-.mcempty{margin:0;padding:40px 8px;color:var(--muted);text-align:center}
-.mctop h3{margin:0;font:700 1.6rem/1.2 var(--serif);color:var(--white);padding-right:52px}
-.mclose{display:none;position:absolute;right:12px;top:12px}
-.mctags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.mctags:empty{display:none}
-.mcgen{margin:8px 0 0;font-size:1.05rem;color:var(--text)}
-.mcgrp{margin:2px 0 0;color:var(--muted);font-size:.88rem}
-.mcfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 0;padding:12px 14px;background:var(--panel2);border:1px solid var(--line2);border-radius:12px}
-.mcfacts dt,.mcsec dt{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.mcfacts dd{margin:2px 0 0;color:var(--white);font-weight:600}
-.mcsec{margin-top:18px}
-.mcsec h4{margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line2);font:700 1.05rem var(--serif);color:var(--accent);letter-spacing:.01em}
-.mcsec dl{margin:0;display:grid;gap:10px}
-.mcsec dd{margin:2px 0 0;font-size:.98rem;line-height:1.5}
-.mcnotes{margin:10px 0 0;padding-left:1.1em;color:var(--text);font-size:.95rem}
-.mcnotes li+li{margin-top:4px}
-.mcrefs{margin:14px 0 0;color:var(--muted);font-size:.8rem}
-.mcdx{margin-top:14px}
-.mcdx p{margin:0 0 6px;font-size:.82rem;color:var(--muted)}
-.mcdx p span{color:var(--dim)}
-.mcdx .badge{margin:0 6px 6px 0;color:var(--text)}
+.mrow .nm{font-size:1.04rem;font-weight:600;color:#E4EBEA}
+.mprice{color:#C9D4D2;font-size:.95rem;font-variant-numeric:tabular-nums;text-align:right;max-width:180px}
+.mgen{grid-column:1/-1;color:#A9B9B7;font-size:.95rem}
+.mprice .est{color:var(--muted);font-size:.8rem}
+.mrow.flagged .nm,.mrow.flagged .mgen,.mrow.flagged .mprice{opacity:.6}
+.aflag{grid-column:1/-1;justify-self:start;margin-top:4px;padding:1px 10px;border-radius:999px;font-size:.85rem;font-weight:700}
+.aflag.bad{color:#FFC2C8;background:rgba(255,122,133,.16);border:1px solid rgba(255,122,133,.5)}
+.aflag.warn{color:#FFD7B5;background:rgba(255,178,122,.12);border:1px solid rgba(255,178,122,.45)}
+.mempty{padding:24px 16px;color:var(--muted)}
+.mempty .btn{margin-top:10px}
+/* Card: warm paper for long reading. */
+.mcard{--p-bg:#F6F1E7;--p-ink:#2B2622;--p-soft:#6B625A;--p-line:#E2D8C8;--p-acc:#8A5A00;
+  position:sticky;top:64px;max-height:calc(100dvh - 76px);overflow:auto;overscroll-behavior:contain;border-radius:var(--r);background:var(--p-bg);color:var(--p-ink);padding:22px 24px 26px;font-size:1.06rem;line-height:1.6;color-scheme:light}
+.mcard :focus-visible{outline-color:var(--p-acc)}
+.mcempty{margin:0;padding:48px 8px;color:var(--p-soft);text-align:center}
+.mctop{position:relative;padding-bottom:14px;border-bottom:1px solid var(--p-line)}
+.mctop h3{margin:0;font:700 1.75rem/1.2 var(--serif);color:var(--p-ink);padding-right:52px}
+.mclose{display:none;position:absolute;right:-8px;top:-8px;color:var(--p-soft)}
+.mclose:hover{background:var(--p-line);color:var(--p-ink)}
+.mcgen{margin:6px 0 0;font-size:1.1rem;color:var(--p-ink)}
+.mctags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mcard .badge{font-size:.82rem;line-height:1.7;padding:0 9px;border-color:#CDBFA9;color:var(--p-soft);background:#FFFDF8}
+.mcard .t-g{color:#1F6B45;border-color:#9CCDB1} .mcard .t-disc{color:#A3242F;border-color:#E3A7AD} .mcard .t-cmp{color:var(--p-acc);border-color:#DDBF85}
+.malert{margin-top:12px;padding:10px 14px;border-radius:10px;border:1px solid;display:flex;flex-direction:column}
+.malert.bad{background:#FBE3E4;border-color:#E3A7AD;color:#7E1C25}
+.malert.warn{background:#FBEBD6;border-color:#E2BE8A;color:#6E4A10}
+.malert span{font-size:.95rem}
+.mcsec{border-bottom:1px solid var(--p-line)}
+.mcsec summary{display:flex;align-items:center;justify-content:space-between;min-height:52px;cursor:pointer;list-style:none;font:700 1.15rem var(--serif);color:var(--p-acc)}
+.mcsec summary::-webkit-details-marker{display:none}
+.mcsec summary svg{width:20px;height:20px;transition:transform .2s;color:var(--p-soft)}
+.mcsec[open] summary svg{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.mcsec summary svg{transition:none}}
+.mcbody{padding:0 0 18px}
+.mcbody dl{margin:0;display:grid;gap:14px}
+.mcbody dt{font-size:.92rem;font-weight:650;color:var(--p-soft)}
+.mcbody dd{margin:2px 0 0;max-width:68ch}
+.mcnotes{margin:0;padding-left:1.1em}
+.mcnotes li+li{margin-top:6px}
+.mcrefs{margin:14px 0 0;color:var(--p-soft);font-size:.88rem}
+.mcdx .badge{margin:0 6px 6px 0;color:var(--p-ink)}
+.mcdx .mine{display:block;font-size:.88rem;color:var(--p-soft)}
+.alt{display:block;color:var(--p-soft);font-size:.95rem}
+.rxbox{margin-top:16px;padding:14px;border:1px solid var(--p-line);border-radius:12px;background:#FFFDF8}
+.mcard .pills label{min-height:44px;padding:0 18px;border-color:#CDBFA9;color:var(--p-ink);background:transparent}
+.mcard .pills input:checked+label{background:var(--p-ink);border-color:var(--p-ink);color:var(--p-bg)}
+.mcard .pills input:focus-visible+label{outline-color:var(--p-acc)}
+.rxline{margin:12px 0 0;font:1rem var(--mono);color:var(--p-ink);word-break:break-word}
+.mcard .btn{background:var(--p-ink);color:var(--p-bg)}
+.mcard .btn:hover{background:#45403A}
+.mcard .copied{color:#1F6B45}
+.links{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:12px}
+.links a{display:inline-flex;align-items:center;min-height:44px;color:#7A4A00;text-underline-offset:3px;font-weight:600}
+.links a:hover{color:var(--p-ink)}
 @media (max-width:899px){
   .mwrap{grid-template-columns:minmax(0,1fr)}
   .mlist{max-height:none;overflow:visible}
   .mlist .grp{position:static}
-  .mcard{display:none;position:fixed;z-index:30;inset:0;top:env(safe-area-inset-top,0px);max-height:none;border:0;border-radius:0;padding:16px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+  .mcard{display:none;position:fixed;z-index:30;inset:0;top:env(safe-area-inset-top,0px);max-height:none;border-radius:0;padding:20px 18px calc(28px + env(safe-area-inset-bottom,0px))}
   .mcard.open{display:block}
-  .mclose{display:inline-flex}
-  .mcfacts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mclose{display:inline-flex;right:-6px;top:-6px}
   html.sheet-open,html.sheet-open body{overflow:hidden}
 }
-.mlist .grp:first-child{border-top:0}
-.med{border-bottom:1px solid var(--line)}
-.med:last-child{border-bottom:0}
-.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px 16px;cursor:pointer;transition:background .15s}
-.mrow:hover{background:var(--panel)}
-.mrow .nm{font-size:1.05rem}
-.mrow .r1{gap:6px 8px}
-.mgen{grid-column:1;color:var(--muted);font-size:.92rem}
-.mgen i{font-style:normal;color:var(--dim)}
-.msig{grid-column:1;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.92rem;color:var(--text)}
-.msig span{display:inline-flex;gap:6px}
-.msig em{font-style:normal;color:var(--dim);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;align-self:center}
-.mcost{grid-column:2;grid-row:1/span 3;align-self:center;text-align:right;font:600 .95rem var(--mono);color:var(--white);max-width:210px;display:flex;align-items:center;gap:10px}
-.mcost .est{color:var(--muted);font:600 .75rem var(--sans);margin-right:4px}
-.mcost.none{color:var(--dim);font:500 .85rem var(--sans)}
-@media (max-width:560px){.mrow{grid-template-columns:minmax(0,1fr)}.mcost{grid-column:1;grid-row:auto;justify-content:space-between;text-align:left;max-width:none}}
-.t-g{color:var(--good);border-color:rgba(95,217,154,.4)} .t-pf{color:var(--text)} .t-disc{color:var(--bad);border-color:rgba(255,122,133,.35)} .t-cmp{color:var(--accent);border-color:rgba(242,181,68,.35)}
-.alt{display:block;color:var(--muted);font-size:.85rem}
-.rxbox{margin-top:14px;padding:12px;border:1px solid var(--line2);border-radius:12px;background:var(--bg)}
-.rxbox .pills label{min-height:44px;padding:0 16px}
-.rxline{margin:10px 0 0;font:.95rem var(--mono);color:var(--white);word-break:break-word}
-.links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px}
-.links a{display:inline-flex;align-items:center;min-height:44px;color:var(--text);text-underline-offset:3px}
-.links a:hover{color:var(--accent)}
-.mempty{padding:24px 16px;color:var(--muted)}
-.mempty .btn{margin-top:10px}
+@media (max-width:560px){.mprice{max-width:130px}}
 /* ===== ToriTrack ===== */
 .ttset{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:14px 0 12px;color:var(--muted);font-size:.9rem}
 .ttset > span{display:inline-flex;align-items:center;gap:8px}
@@ -411,11 +440,14 @@ footer [data-tab][hidden]{display:none}
 
 <section id="p-meds" role="tabpanel" aria-labelledby="t-meds" hidden>
   <h2 class="ptitle">Eye meds</h2>
-  <p class="psub">Every drug from the ODspecs med tables with its full drug card: dosing, class, action, usage and safety. Search by drug, class or disease (pink eye, shingles, stye work too).</p>
+  <p class="psub">Every drug from the ODspecs med tables. Pick one to read its drug card. Search by drug, class or disease (pink eye, shingles and stye work too), and add patient allergies to flag drugs to avoid.</p>
   <div class="mbar">
     <label class="search msearch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr">Search drug, class or disease</span><input type="search" id="mq" placeholder="Search drug, class or disease" autocomplete="off" spellcheck="false"><button class="xbtn" id="mqx" type="button" aria-label="Clear search" hidden><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></label>
+    <button class="chip malgbtn" id="malgbtn" type="button" aria-expanded="false" aria-controls="malgpanel"><svg class="i" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Allergies <small></small></button>
     <span class="mcount" id="mcount" aria-live="polite"></span>
   </div>
+  <div class="malgpanel" id="malgpanel" role="group" aria-label="Patient allergies" hidden></div>
+  <div class="malgpills" id="malgpills"></div>
   <div class="mchips" id="mchips" role="group" aria-label="Drug group"></div>
   <div class="mwrap">
     <div class="mlist" id="mlist"></div>
@@ -1603,7 +1635,56 @@ const ORAL_SUB = {
   CAI: ['Diamox'],
 };
 
-/* ===== Eye meds tab: list on the left, full ODspecs card on the right (a sheet on phones) ===== */
+/* Allergy filter. NOT from ODspecs: drug → allergen map written by hand (Claude, Dec 2026) from each
+   drug's generic ingredients, ODspecs' contraindication text and ODspecs' preservative notes.
+   BAK and thimerosal are marked only where ODspecs says the drug contains them. For Dr. Nguyen to review. */
+const ALLERGY_GROUPS = [
+  ['Antibiotics', [['sulfa', 'Sulfa'], ['pcn', 'Penicillin'], ['ceph', 'Cephalosporin'], ['fq', 'Fluoroquinolone'], ['amino', 'Aminoglycoside / neomycin'],
+    ['macro', 'Macrolide'], ['tetra', 'Tetracycline'], ['tmp', 'Trimethoprim / polymyxin']]],
+  ['Preservatives', [['bak', 'BAK (benzalkonium)'], ['thim', 'Thimerosal']]],
+  ['Drug classes', [['steroid', 'Steroids'], ['nsaid', 'NSAIDs / aspirin'], ['opioid', 'Opioids / codeine'], ['bb', 'Beta blockers'], ['cai', 'CAIs'], ['pg', 'Prostaglandins']]],
+  ['Other', [['iodine', 'Iodine / povidone'], ['cyclo', 'Cyclosporine'], ['antichol', 'Anticholinergics (atropine-type)'], ['caine', 'Local anesthetics (-caine)']]],
+];
+const OSRX_T = ['OSRX® Timolol + Bimatoprost', 'OSRX® Timolol + Brimonidine + Dorzolamide', 'OSRX® Timolol + Brimonidine + Dorzolamide + Bimatoprost', 'OSRX® Bimatoprost + Dorzolamide + Timolol'];
+const OSRX_D = ['OSRX® Timolol + Brimonidine + Dorzolamide', 'OSRX® Timolol + Brimonidine + Dorzolamide + Bimatoprost', 'OSRX® Brimonidine + Dorzolamide', 'OSRX® Bimatoprost + Dorzolamide + Timolol', 'OSRX® Bimatoprost + Brimonidine + Dorzolamide'];
+const OSRX_B = ['OSRX® Timolol + Bimatoprost', 'OSRX® Timolol + Brimonidine + Dorzolamide + Bimatoprost', 'OSRX® Bimatoprost + Dorzolamide + Timolol', 'OSRX® Bimatoprost + Brimonidine + Dorzolamide'];
+const ALLERGY_DRUGS = {
+  sulfa: ['Blephamide', 'Vasocidin', 'Septra DS / (Bactrim)'],
+  pcn: ['Amoxil', 'Augmentin', 'Dynapen'],
+  ceph: ['Ceclor', 'Keflex'],
+  fq: ['Besivance', 'Ciloxan', 'Ciloxan (ung)', 'Ocuflox', 'Quixin', 'Vigamox', 'Zymaxid'],
+  amino: ['Garamycin', 'Tobrex', 'Tobrex (ung)', 'Fortisite', 'Neosporin', 'Cortisporin', 'Maxitrol', 'Maxitrol (ung)', 'Pred-G', 'Pred-G (ung)', 'Tobradex', 'Tobradex ST', 'Tobradex (ung)', 'Zylet'],
+  macro: ['AzaSite', 'azithromycin', 'Zmax', 'Z-Pak', 'Ilotycin (ung)'],
+  tetra: ['doxycycline'],
+  tmp: ['Polytrim', 'Septra DS / (Bactrim)', 'Neosporin', 'Polysporin (Polycin ung)', 'Cortisporin', 'Maxitrol', 'Maxitrol (ung)'],
+  bak: ['Alaway', 'Alrex', 'Bepreve', 'Elestat', 'Lastacaft', 'Optivar', 'Pataday Once Daily Relief', 'Pataday Twice Daily Relief', 'Pataday Extra Strength Once Daily Relief',
+    'Zaditor', 'Zerviate', 'Opcon-A / Naphcon-A / Visine-A', 'AzaSite', 'Besivance', 'Ocuflox', 'Zymaxid', 'Zirgan (gel)', 'Latisse', 'Lumify', 'Atropine OSRX ® Prepared',
+    'Proparacaine', 'Tetracaine', 'Pontocaine (Altacaine)', 'Eysuvis', 'Azopt (suspension)', 'Betagan', 'Betoptic-S', 'Combigan', 'Iopidine', 'Ocupress', 'Rhopressa',
+    'Rocklatan', 'Simbrinza', 'Trusopt (solution)', 'Vyzulta', 'Xalatan', ...new Set([...OSRX_T, ...OSRX_D]), 'Bromday', 'BromSite', 'Ilevro', 'Flarex (suspension)',
+    'FML (suspension)', 'Inveltys (micro particle suspension)', 'Lotemax (drops) (suspension)', 'Lotemax gel', 'Lotemax SM (gel)', 'Maxidex (suspension)'],
+  thim: ['Neosporin', 'Cortisporin'],
+  steroid: ['Alrex', 'Lotemax ointment', 'Blephamide', 'Cortisporin', 'Maxitrol', 'Maxitrol (ung)', 'Pred-G', 'Pred-G (ung)', 'Tobradex', 'Tobradex ST', 'Tobradex (ung)',
+    'Vasocidin', 'Zylet', 'Eysuvis', 'Dextenza (insert)', 'Durezol (emulsion)', 'Flarex (suspension)', 'FML (suspension)', 'FML ointment', 'FML Forte (suspension)',
+    'Inflamase Forte (solution)', 'Inveltys (micro particle suspension)', 'Lotemax (drops) (suspension)', 'Lotemax gel', 'Lotemax SM (gel)', 'Maxidex (suspension)',
+    'Pred Forte (suspension)', 'prednisone', 'Triamcinolone (cream)'],
+  nsaid: ['Acular', 'Acular LS', 'Acuvail', 'Bromday', 'BromSite', 'Ilevro', 'Nevanac', 'Prolensa', 'Voltaren', 'indomethacin'],
+  opioid: ['Tylenol #3', 'Lortab / Norco', 'Vicodin', 'Ultracet', 'Ultram'],
+  bb: ['Betagan', 'Betoptic-S', 'Combigan', 'Cosopt (and PF)', 'Ocupress', 'Timoptic (and Ocudose)', 'Timoptic XE gel', ...OSRX_T],
+  cai: ['Azopt (suspension)', 'Trusopt (solution)', 'Cosopt (and PF)', 'Simbrinza', 'Diamox', 'Neptazane', ...OSRX_D],
+  pg: ['Xalatan', 'Xelpros', 'Iyuzeh', 'Lumigan', 'Travatan z', 'Vyzulta', 'Zioptan', 'Rocklatan', 'Latisse', ...OSRX_B],
+  iodine: ['Betadine 5%'],
+  cyclo: ['Cequa', 'Restasis', 'Klarity-C (503-B)', 'Vevye', 'Verkazia'],
+  antichol: ['Atropine (myopia control)', 'Atropine (cycloplegia etc.)', 'Atropine OSRX ® Prepared', 'Atropine Ung', 'Cyclogyl', 'Mydriacyl', 'Paremyd'],
+  caine: ['Proparacaine', 'Tetracaine', 'Pontocaine (Altacaine)', 'Fluress'],
+};
+// Possible cross-reactions: a caution, not a match. [allergy, drugs' allergen, note]
+const ALLERGY_CROSS = [
+  ['pcn', 'ceph', 'Penicillin allergy: small cross-reaction risk with cephalosporins'],
+  ['ceph', 'pcn', 'Cephalosporin allergy: small cross-reaction risk with penicillins'],
+  ['sulfa', 'cai', 'Sulfa allergy: CAIs are sulfonamides; cross-reaction is uncommon but possible'],
+];
+
+/* ===== Eye meds tab: calm list on the left, paper drug card on the right (a sheet on phones) ===== */
 (() => {
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -1614,19 +1695,34 @@ const GROUPS = [...new Set(MEDS.flatMap(m => m.grp))].sort(az);
 const TAG = { g: ['t-g', 'Generic'], otc: ['t-otc', 'OTC'], pf: ['t-pf', 'BAK-free option'], disc: ['t-disc', 'Discontinued'], cmp: ['t-cmp', 'Compounded'] };
 const SAFETY = /warning|caution|adverse|term usage/i;
 const sheet = matchMedia('(max-width:899px)');
-const st = { grp: '', sel: null, eye: {} };
+// Allergies are patient data: kept in memory only, gone on reload.
+const st = { grp: '', sel: null, eye: {}, sec: new Set(['dose']), allergy: new Set() };
 const oralSub = {};
 for (const [k, names] of Object.entries(ORAL_SUB)) for (const n of names) oralSub[n] = k;
 // Subheading inside a group: Oral splits by drug type, NSAID / pain into topical and oral.
 const subOf = (m, g) => g === 'Oral' ? oralSub[m.n] || 'Other' : g === 'NSAID / pain' ? (m.po ? 'Oral pain' : 'Topical NSAIDs') : '';
 const tagsOf = m => MED_TAGS[m.n] || [];
-const hay = MEDS.map(m => [m.n, m.gen, m.cls, m.grp.join(' '), ...m.grp.map(g => subOf(m, g)), ...tagsOf(m), m.d.cls, m.d.usage, m.d.activity, m.d.chem]
+const hay = MEDS.map(m => [m.n, m.gen, m.cls, m.grp.join(' '), ...m.grp.map(g => subOf(m, g)), ...tagsOf(m), ...(m.d.dose || []).map(d => d[0]), m.d.cls, m.d.usage, m.d.activity, m.d.chem]
   .filter(Boolean).join(' ').toLowerCase());
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 const cost = c => c ? esc(c.replace(/\s*\?$/, ' (unsure)')) : '';
 const pretty = s => esc(s).replace(/\s\/\s/g, ' / ');
 // Chart line from ODspecs' own words; the doctor edits the dose in the chart if needed.
 const rxLine = (m, eye) => `Rx${m.po ? '' : ' ' + eye}: ${m.n} (${m.gen}) - ${m.sig}`;
+
+/* ----- Allergies ----- */
+const ALG_LABEL = Object.fromEntries(ALLERGY_GROUPS.flatMap(g => g[1]));
+const algOf = {};
+for (const [k, names] of Object.entries(ALLERGY_DRUGS)) for (const n of names) (algOf[n] = algOf[n] || new Set()).add(k);
+// hit: allergens the patient has that this drug contains; warn: possible cross-reactions.
+function allergyOf(m) {
+  const has = algOf[m.n] || new Set();
+  const hit = [...st.allergy].filter(a => has.has(a));
+  const warn = ALLERGY_CROSS.filter(([a, b]) => st.allergy.has(a) && has.has(b) && !hit.includes(b)).map(x => x[2]);
+  return { hit, warn };
+}
+$('#malgpanel').innerHTML = `<p class="malghint">Drugs with a match get a red flag and move to the bottom of each list. Possible cross-reactions get an amber caution. Nothing is saved: it clears when the page reloads.</p>`
+  + ALLERGY_GROUPS.map(([g, list]) => `<fieldset><legend>${esc(g)}</legend>${list.map(([k, l]) => `<label class="tog"><input type="checkbox" value="${k}">${esc(l)}</label>`).join('')}</fieldset>`).join('');
 
 $('#mdate').textContent = MEDS_DATE;
 
@@ -1639,43 +1735,45 @@ function matches(q) {
   return MEDS.map((m, i) => ({ m, i })).filter(x => want.every(alts => alts.some(a => hay[x.i].includes(a))));
 }
 const field = (label, val) => val ? `<div><dt>${esc(label)}</dt><dd>${pretty(val)}</dd></div>` : '';
+const sec = (id, title, body) => body ? `<details class="mcsec" data-sec="${id}"${st.sec.has(id) ? ' open' : ''}><summary>${title}${svg('<path d="M6 9l6 6 6-6"/>')}</summary><div class="mcbody">${body}</div></details>` : '';
 function card(i) {
-  const m = MEDS[i], d = m.d, eye = st.eye[i] || 'OU', line = rxLine(m, eye);
+  const m = MEDS[i], d = m.d, eye = st.eye[i] || 'OU', line = rxLine(m, eye), al = allergyOf(m);
   const tags = m.tags.map(t => `<span class="badge ${TAG[t][0]}">${TAG[t][1]}</span>`).join('');
   const more = d.more || [];
-  const about = [field('Class', d.cls || cap(m.cls)), field('Action', d.action), field('Activity', d.activity), field('Usage', d.usage),
-    ...more.filter(x => !SAFETY.test(x[0])).map(x => field(x[0].replace(/:$/, ''), x[1]))].join('');
-  const safety = [field('Side effects', d.side), field('Contraindications', d.contra), field('Pediatric use', d.peds), field('Pregnancy', d.preg),
-    ...more.filter(x => SAFETY.test(x[0])).map(x => field(x[0], x[1]))].join('');
-  const dose = (d.dose || [[ '', m.sig ]]).map(([l, t]) => `<div><dt>${esc(l || 'Dose')}</dt><dd>${pretty(t)}</dd></div>`).join('');
+  const dose = (d.dose || []).map(([l, t]) => field(cap(l.replace(/^[\s:/]+|[\s:]+$/g, '').replace(/^\((.*)\)$/, '$1')) || 'Dose', t)).join('') + field('Usual sig (ODspecs table)', m.sig);
   const drugCost = d.cost && d.cost.replace(/\s+/g, ' ') !== (m.cost || '') ? field('Cost on ODspecs drug page', d.cost) : '';
   const eyes = m.po ? '' : `<span class="pills" role="radiogroup" aria-label="Eye">${['OD', 'OS', 'OU'].map(e => `<input type="radio" name="meye" id="meye-${e}" value="${e}"${e === eye ? ' checked' : ''}><label for="meye-${e}">${e}</label>`).join('')}</span>`;
   const links = [m.md && `<a href="https://www.odspecs.com/meddetails/${encodeURI(m.md)}" target="_blank" rel="noopener noreferrer">ODspecs drug page ↗</a>`,
     m.gx && `<a href="https://www.goodrx.com/${encodeURI(m.gx)}" target="_blank" rel="noopener noreferrer">GoodRx prices ↗</a>`,
     d.dm && `<a href="${esc(d.dm)}" target="_blank" rel="noopener noreferrer">DailyMed label ↗</a>`].filter(Boolean).join('');
-  const t = tagsOf(m);
-  return `<div class="mctop"><button class="xbtn mclose" type="button" id="mclose" aria-label="Close drug card">${svg('<path d="M18 6L6 18M6 6l12 12"/>')}</button>
-      <h3 id="mc-title">${esc(m.n)}</h3><div class="mctags">${tags}</div>
-      <p class="mcgen">${pretty(d.chem || m.gen)}</p>
-      <p class="mcgrp">${esc(m.grp.map(g => subOf(m, g) ? `${g} · ${subOf(m, g)}` : g).join(', '))}</p></div>
-    <dl class="mcfacts"><div><dt>Usual sig</dt><dd>${pretty(m.sig)}</dd></div><div><dt>Sizes</dt><dd>${pretty(d.qty || m.qty)}</dd></div>
-      <div><dt>Cost (est.)</dt><dd>${m.cost ? '$' + cost(m.cost) : 'No price listed'}${(m.alt || []).map(a => `<span class="alt">Also listed at $${cost(a)}</span>`).join('')}</dd></div></dl>
-    <section class="mcsec"><h4>Dosing</h4><dl>${dose}</dl></section>
-    ${about ? `<section class="mcsec"><h4>About</h4><dl>${about}</dl>${(d.notes || []).length ? `<ul class="mcnotes">${d.notes.map(n => `<li>${pretty(n)}</li>`).join('')}</ul>` : ''}</section>` : ''}
-    ${safety || drugCost ? `<section class="mcsec"><h4>Safety</h4><dl>${safety}${drugCost}</dl></section>` : ''}
-    ${d.refs ? `<p class="mcrefs">${pretty(d.refs)}</p>` : ''}
+  const rx = `<dl>${field('Sizes', d.qty || m.qty)}<div><dt>Cost (est.)</dt><dd>${m.cost ? '$' + cost(m.cost) : 'No price listed'}${(m.alt || []).map(a => `<span class="alt">Also listed at $${cost(a)}</span>`).join('')}</dd></div>${drugCost}</dl>
     <div class="rxbox">${eyes}<p class="rxline">${esc(line)}</p>
       <div class="copyrow"><button class="btn" type="button" data-copy="${esc(line)}">${svg(COPY_ICON)}Copy Rx line</button><span class="copied" aria-live="polite"></span></div></div>
-    ${t.length ? `<div class="mcdx"><p>Disease tags for search <span>(added by Claude, not ODspecs; please review)</span></p>${t.map(x => `<span class="badge">${esc(x)}</span>`).join('')}</div>` : ''}
     ${links ? `<div class="links">${links}</div>` : ''}`;
+  const t = tagsOf(m);
+  const about = [field('Class', d.cls || cap(m.cls)), field('Action', d.action), field('Activity', d.activity), field('Usage', d.usage),
+    ...more.filter(x => !SAFETY.test(x[0])).map(x => field(x[0].replace(/:$/, ''), x[1]))].join('');
+  const notes = (d.notes || []).length ? `<div><dt>Notes</dt><dd><ul class="mcnotes">${d.notes.map(n => `<li>${pretty(n)}</li>`).join('')}</ul></dd></div>` : '';
+  const dx = t.length ? `<div class="mcdx"><dt>Disease tags for search</dt><dd>${t.map(x => `<span class="badge">${esc(x)}</span>`).join('')}<span class="mine">Added by Claude, not ODspecs. Please review.</span></dd></div>` : '';
+  const safety = [field('Side effects', d.side), field('Contraindications', d.contra), field('Pediatric use', d.peds), field('Pregnancy', d.preg),
+    ...more.filter(x => SAFETY.test(x[0])).map(x => field(x[0], x[1]))].join('');
+  const alg = al.hit.length ? `<div class="malert bad" role="alert"><strong>Allergy: ${esc(al.hit.map(a => ALG_LABEL[a]).join(', '))}</strong><span>This drug contains an allergen the patient listed.</span></div>`
+    : al.warn.length ? `<div class="malert warn"><strong>Use caution</strong><span>${esc(al.warn.join('. '))}.</span></div>` : '';
+  return `<div class="mctop"><button class="xbtn mclose" type="button" id="mclose" aria-label="Close drug card">${svg('<path d="M18 6L6 18M6 6l12 12"/>')}</button>
+      <h3 id="mc-title">${esc(m.n)}</h3>
+      <p class="mcgen">${pretty(d.chem || m.gen)}</p>
+      ${tags ? `<div class="mctags">${tags}</div>` : ''}${alg}</div>
+    ${sec('dose', 'Dosing', dose ? `<dl>${dose}</dl>` : '')}
+    ${sec('rx', 'Prescribe &amp; cost', rx)}
+    ${sec('about', 'About', about || notes || dx ? `<dl>${about}${notes}${dx}</dl>${d.refs ? `<p class="mcrefs">${pretty(d.refs)}</p>` : ''}` : '')}
+    ${sec('safety', 'Safety', safety ? `<dl>${safety}</dl>` : '')}`;
 }
 function row(m, i) {
-  const tags = m.tags.map(t => `<span class="badge ${TAG[t][0]}">${TAG[t][1]}</span>`).join('');
-  return `<div class="med"><div class="mrow" role="button" tabindex="0" data-i="${i}" aria-controls="mcard" aria-current="${st.sel === i}">
-      <div class="r1"><span class="nm">${esc(m.n)}</span>${tags}</div>
-      <div class="mgen">${pretty(m.gen)}${m.cls ? ` <i>· ${esc(cap(m.cls))}</i>` : ''}</div>
-      <div class="msig"><span><em>Sig</em>${pretty(m.sig)}</span><span><em>Size</em>${pretty(m.qty)}</span></div>
-      <div class="mcost${m.cost ? '' : ' none'}">${m.cost ? `<span><span class="est">est.</span>$${cost(m.cost)}</span>` : 'No price'}<span class="chev">${svg('<path d="M9 6l6 6-6 6"/>')}</span></div>
+  const al = allergyOf(m);
+  const flag = al.hit.length ? `<span class="aflag bad">Allergy: ${esc(al.hit.map(a => ALG_LABEL[a]).join(', '))}</span>` : al.warn.length ? '<span class="aflag warn">Caution</span>' : '';
+  return `<div class="med"><div class="mrow${al.hit.length ? ' flagged' : ''}" role="button" tabindex="0" data-i="${i}" aria-controls="mcard" aria-current="${st.sel === i}">
+      <span class="nm">${esc(m.n)}</span><span class="mprice">${m.cost ? `<span class="est">est.</span> $${cost(m.cost)}` : 'No price'}</span>
+      <span class="mgen">${pretty(m.gen)}</span>${flag}
     </div></div>`;
 }
 function render() {
@@ -1684,29 +1782,32 @@ function render() {
   const n = g => hits.filter(x => x.m.grp.includes(g)).length;
   $('#mchips').innerHTML = [['', 'All', hits.length], ...GROUPS.map(g => [g, g, n(g)])]
     .map(([v, l, c]) => `<button class="chip" type="button" data-g="${esc(v)}" aria-pressed="${st.grp === v}">${esc(l)} <small>${c}</small></button>`).join('');
+  $('#malgpills').innerHTML = [...st.allergy].map(a => `<button class="apill" type="button" data-a="${a}" aria-label="Remove ${esc(ALG_LABEL[a])} allergy">${esc(ALG_LABEL[a])}${svg('<path d="M18 6L6 18M6 6l12 12"/>')}</button>`).join('');
+  $('#malgbtn small').textContent = st.allergy.size ? st.allergy.size : '';
   const shown = hits.filter(x => !st.grp || x.m.grp.includes(st.grp));
-  $('#mcount').textContent = `${shown.length} drug${shown.length === 1 ? '' : 's'}`;
+  const flagged = shown.filter(x => allergyOf(x.m).hit.length).length;
+  $('#mcount').textContent = `${shown.length} drug${shown.length === 1 ? '' : 's'}${st.allergy.size ? ` · ${flagged} flagged for allergy` : ''}`;
   if (!shown.length) {
     $('#mlist').innerHTML = `<div class="mempty">No drug matches${q ? ` “${esc(q)}”` : ''}${st.grp ? ` in ${esc(st.grp)}` : ''}.<br><button class="btn" type="button" id="mreset">Show all drugs</button></div>`;
     return;
   }
-  // A drug sits under its first ODspecs group, or under the chosen chip. Groups, subheadings and drugs run A–Z.
+  // A drug sits under its first ODspecs group, or under the chosen chip. A–Z, with allergy matches last.
+  const bad = x => allergyOf(x.m).hit.length ? 1 : 0;
   let html = '';
   for (const g of st.grp ? [st.grp] : GROUPS) {
     const xs = st.grp ? shown : shown.filter(x => x.m.grp[0] === g);
     if (!xs.length) continue;
     html += `<div class="grp">${esc(g)}<span class="gc">${xs.length}</span></div>`;
-    const subs = [...new Set(xs.map(x => subOf(x.m, g)))].sort(az);
-    for (const s of subs) {
+    for (const s of [...new Set(xs.map(x => subOf(x.m, g)))].sort(az)) {
       if (s) html += `<div class="msub">${esc(s)}</div>`;
-      html += xs.filter(x => subOf(x.m, g) === s).sort((a, b) => az(a.m.n, b.m.n)).map(x => row(x.m, x.i)).join('');
+      html += xs.filter(x => subOf(x.m, g) === s).sort((a, b) => bad(a) - bad(b) || az(a.m.n, b.m.n)).map(x => row(x.m, x.i)).join('');
     }
   }
   $('#mlist').innerHTML = html;
 }
 function showCard() {
   const c = $('#mcard');
-  c.innerHTML = st.sel == null ? '<p class="mcempty">Pick a drug to see its full ODspecs card: dosing, class, action, usage and safety.</p>' : card(st.sel);
+  c.innerHTML = st.sel == null ? '<p class="mcempty">Pick a drug to read its ODspecs card.</p>' : card(st.sel);
   c.classList.toggle('open', st.sel != null);
   document.documentElement.classList.toggle('sheet-open', sheet.matches && st.sel != null);
   c.scrollTop = 0;
@@ -1721,6 +1822,11 @@ function closeSheet() {
   document.querySelectorAll('.mrow').forEach(r => r.setAttribute('aria-current', 'false'));
   const r = $(`.mrow[data-i="${i}"]`); if (r) r.focus();
 }
+function setAllergy(k, on) {
+  on ? st.allergy.add(k) : st.allergy.delete(k);
+  const box = $(`#malgpanel input[value="${k}"]`); if (box) box.checked = on;
+  render(); if (st.sel != null) showCard();
+}
 
 async function copyText(text, out) {
   try { await navigator.clipboard.writeText(text); out.textContent = 'Copied.'; }
@@ -1734,6 +1840,9 @@ async function copyText(text, out) {
 $('#mq').addEventListener('input', render);
 $('#mqx').addEventListener('click', () => { $('#mq').value = ''; render(); $('#mq').focus(); });
 $('#mchips').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) { st.grp = b.dataset.g; render(); } });
+$('#malgbtn').addEventListener('click', e => { const p = $('#malgpanel'); p.hidden = !p.hidden; e.currentTarget.setAttribute('aria-expanded', !p.hidden); });
+$('#malgpanel').addEventListener('change', e => { if (e.target.type === 'checkbox') setAllergy(e.target.value, e.target.checked); });
+$('#malgpills').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) setAllergy(b.dataset.a, false); });
 $('#mlist').addEventListener('click', e => {
   if (e.target.id === 'mreset') { $('#mq').value = ''; st.grp = ''; render(); return; }
   const r = e.target.closest('.mrow'); if (r) select(+r.dataset.i, true);
@@ -1746,6 +1855,8 @@ $('#mcard').addEventListener('click', e => {
   const c = e.target.closest('[data-copy]'); if (c) { copyText(c.dataset.copy, c.parentElement.querySelector('.copied')); return; }
   if (e.target.closest('#mclose')) closeSheet();
 });
+// The card remembers which sections are open while you move between drugs.
+$('#mcard').addEventListener('toggle', e => { const d = e.target.closest('details[data-sec]'); if (d) d.open ? st.sec.add(d.dataset.sec) : st.sec.delete(d.dataset.sec); }, true);
 $('#mcard').addEventListener('change', e => {
   if (e.target.name !== 'meye') return;
   st.eye[st.sel] = e.target.value;
