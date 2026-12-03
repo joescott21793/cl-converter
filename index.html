@@ -57,7 +57,7 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stro
   body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
   /* backdrop-filter on the header would pin the fixed tab bar inside the header */
   .top{backdrop-filter:none;background:var(--bg)}
-  .tabs{position:fixed;z-index:11;left:0;right:0;bottom:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(13,20,22,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line2);padding-bottom:env(safe-area-inset-bottom,0px)}
+  .tabs{position:fixed;z-index:11;left:0;right:0;bottom:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(13,20,22,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line2);padding-bottom:env(safe-area-inset-bottom,0px)}
   .tab{flex-direction:column;justify-content:center;gap:3px;min-height:64px;padding:6px 4px;font-size:.8rem}
   .tab svg{width:22px;height:22px}
   .tab::after{top:-1px;bottom:auto;left:28%;right:28%;border-radius:0 0 3px 3px}
@@ -366,6 +366,62 @@ footer [data-tab][hidden]{display:none}
 .deltas dd{margin:0;font:600 1rem var(--mono);color:var(--white)}
 .deltas .over dd{color:var(--warn)}
 .ttempty{padding:16px;color:var(--muted)}
+/* ===== Specialty lenses ===== */
+.sptypes{margin:16px 0 4px}
+.sptypes .chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.spgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;margin-top:14px;align-items:start}
+@media (max-width:899px){.spgrid{grid-template-columns:minmax(0,1fr)}}
+.sph3{margin:0 0 10px;font:700 1.15rem var(--serif);color:var(--text)}
+.sptiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sptile{display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid var(--line2);border-radius:12px;background:var(--panel);color:var(--text);font:600 .92rem/1.3 var(--sans);text-align:left;cursor:pointer;transition:border-color .15s,transform .1s}
+.sptile:hover{border-color:var(--accent)}
+.sptile[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.sptile:active{transform:scale(.98)}
+.sptile .sdia{width:100%;height:auto;border-radius:8px;display:block}
+.spsays{display:grid;gap:8px}
+.spsay{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:10px 14px;border:1px solid var(--line2);border-radius:12px;background:var(--panel);color:var(--text);font:600 .98rem/1.35 var(--sans);text-align:left;cursor:pointer}
+.spsay:hover{border-color:var(--accent)}
+.spsay[aria-pressed=true]{border-color:var(--accent);background:var(--panel2)}
+.spcardwrap{margin-top:22px;scroll-margin-top:64px}
+.spempty{padding:28px 16px;border:1px dashed var(--line2);border-radius:var(--r);color:var(--muted);text-align:center}
+.spcard{padding:20px 22px 22px;border:1px solid var(--line2);border-radius:var(--r);background:var(--panel)}
+.sphead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sphead h3{margin:0;font:700 1.5rem/1.2 var(--serif);color:var(--white)}
+.sphead h3:focus{outline:none}
+.spdias{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0}
+.spdias figure{margin:0;flex:1 1 220px;max-width:340px}
+.spdias .sdia{width:100%;height:auto;border-radius:10px;display:block}
+.spdias figcaption{margin-top:4px;color:var(--muted);font-size:.82rem}
+.sdl{font:600 9px var(--sans);fill:#cfe3e8}
+.sdl.dk{fill:#4a3a36}
+.spdl{margin:0;display:grid;gap:14px}
+.spdl dt{font-size:.85rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.spdl dd{margin:4px 0 0;font-size:1.02rem;line-height:1.55;max-width:75ch}
+.spfix{margin:0;padding-left:1.3em}
+.spfix li+li{margin-top:6px}
+.spnote{margin:12px 0 0;font-size:1.02rem;line-height:1.55;max-width:75ch}
+.splbl{margin:16px 0 8px;color:var(--muted);font-size:.9rem}
+.spcalc{margin-top:18px;padding:14px 16px;border:1px solid rgba(242,181,68,.45);border-radius:12px;background:var(--bg)}
+.spcalc h4{margin:0 0 10px;font:700 1.05rem var(--serif);color:var(--accent)}
+.spfs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 16px}
+.spf{display:flex;flex-direction:column;gap:4px;font-size:.88rem;color:var(--muted)}
+.spf small{color:var(--dim);font-size:.78rem}
+.spin{display:flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:10px;padding:0 10px;background:var(--panel)}
+.spin:focus-within{border-color:var(--accent)}
+.spin input{flex:1;min-width:0;min-height:44px;border:0;background:transparent;color:var(--white);font:600 1.02rem var(--mono)}
+.spin input:focus-visible{outline:none}
+.spin em{font-style:normal;color:var(--muted)}
+.spf .sel{min-height:46px;border-radius:10px}
+.spout{margin-top:12px}
+.spout p{margin:4px 0 0;font-size:.98rem}
+.spout .big{font:700 1.25rem var(--mono);color:var(--white)}
+.spout .big span{display:block;font:500 .85rem var(--sans);color:var(--muted)}
+.spout .e{color:var(--bad)} .spout .w{color:var(--warn)}
+.spsrc{margin-top:18px;padding-top:12px;border-top:1px solid var(--line2);font-size:.88rem}
+.spsrc p{margin:0;color:var(--muted)}
+.spsrc ul{margin:6px 0 8px;padding-left:1.1em}
+.spsrc a{color:var(--text)}
+.spsrc .sprev{color:var(--warn)}
 .lpbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 12px;padding:12px 16px;border:1px solid rgba(242,181,68,.45);border-radius:12px;background:rgba(242,181,68,.08);scroll-margin-top:64px}
 .lpbar[hidden]{display:none}
 .lpbar p{margin:0;flex:1 1 300px}
@@ -410,6 +466,7 @@ footer [data-tab][hidden]{display:none}
     <div class="brand"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Optometry Tools</div>
     <nav class="tabs" role="tablist" aria-label="Tools">
       <button class="tab" role="tab" type="button" id="t-cl" aria-controls="p-cl" aria-selected="true"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.5 15.5c1.8 1.6 4 2.5 6.5 2.5s4.7-.9 6.5-2.5"/></svg>Contact lenses</button>
+      <button class="tab" role="tab" type="button" id="t-sp" aria-controls="p-sp" aria-selected="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><path d="M3 13c2.5-5 15.5-5 18 0"/><path d="M5.5 15.5c3.5 2.5 9.5 2.5 13 0"/><circle cx="12" cy="9.5" r="1.5"/></svg>Specialty</button>
       <button class="tab" role="tab" type="button" id="t-meds" aria-controls="p-meds" aria-selected="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><path d="M12 2.7l5.7 5.8a8 8 0 1 1-11.4 0z"/></svg>Eye meds</button>
       <button class="tab" role="tab" type="button" id="t-tt" aria-controls="p-tt" aria-selected="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/><path d="M12 12V7"/></svg>ToriTrack</button>
     </nav>
@@ -466,6 +523,17 @@ footer [data-tab][hidden]{display:none}
   <div class="cols" id="cols" tabindex="-1"></div>
 </section>
 
+<section id="p-sp" role="tabpanel" aria-labelledby="t-sp" hidden>
+  <h2 class="ptitle">Specialty lenses</h2>
+  <p class="psub">Corneal GP, scleral, hybrid and ortho-k troubleshooting. Tap what you see, or what the patient says, for the cause, the fix, a calculator where it helps, and the sources.</p>
+  <div class="chips sptypes" id="sp-types" role="group" aria-label="Lens type"></div>
+  <div class="spgrid">
+    <section aria-labelledby="sp-see-h"><h3 class="sph3" id="sp-see-h">What I see</h3><div class="sptiles" id="sp-see"></div></section>
+    <section aria-labelledby="sp-says-h"><h3 class="sph3" id="sp-says-h">What the patient says</h3><div class="spsays" id="sp-says"></div></section>
+  </div>
+  <div id="sp-card" class="spcardwrap"></div>
+</section>
+
 <section id="p-meds" role="tabpanel" aria-labelledby="t-meds" hidden>
   <h2 class="ptitle">Eye meds</h2>
   <p class="psub">Every drug from the ODspecs med tables. Pick one to read its drug card. Search by drug, class or disease (pink eye, shingles and stye work too), and add patient allergies to flag drugs to avoid.</p>
@@ -499,6 +567,7 @@ footer [data-tab][hidden]{display:none}
   <div class="wrap">
     <p><strong style="color:var(--text)">Chairside tools for personal clinical use. The doctor verifies every prescription.</strong></p>
     <p data-tab="t-cl">Lens data from <a href="https://odspecs.com/" target="_blank" rel="noopener noreferrer">ODspecs</a>, corrected with manufacturer values where they disagree, checked 19 Nov 2026. Multifocal ADDs follow each maker's fitting guide. Yearly prices are rough estimates for both eyes from US retailer prices (Nov 2026). Target base curve comes from the average K table (40.00–47.00 D → 8.9–8.3 mm).</p>
+    <p data-tab="t-sp" hidden>Troubleshooting written from the cited articles and maker fitting guides (read Dec 2026). Drawings are simplified sketches, not clinical photos. Labs and designs differ: check changes with your lab consultant.</p>
     <p data-tab="t-meds" hidden>Drug list, sig, sizes and prices from the <a href="https://www.odspecs.com/medtable.html" target="_blank" rel="noopener noreferrer">ODspecs med tables</a>, copied <span id="mdate"></span>. Costs are ODspecs' listed retail prices (mostly GoodRx) and are estimates. Sigs are typical starting doses; check the package insert.</p>
     <p data-tab="t-tt" hidden>Checked against CooperVision OptiExpert ToriTrack on 29 cases (Dec 2026). "Agrees with glasses Rx" means sphere and cylinder are each within 1.50 D of the glasses Rx and the axis within 30°, the same limits OptiExpert gave on those cases.</p>
   </div>
@@ -729,6 +798,33 @@ const ADD_FLAGS = {
   t30mfa: 'UNVERIFIED ADD rule: the package insert points to a TOTAL30 family fitting guide edition that covers this lens, but that edition is not online (Alcon links an older edition without it). ADD table taken from the TOTAL30 Multifocal guide.',
 };
 const GUIDE_OF = { alcon: 'alcon', bl: 'bl', jj: 'jj', cvbf: 'cvbf', cvbtmf: 'cvbtmf', cvmyday: 'cvmyday', odsLMH: null, odsLH: null, revive: null };
+
+/* ---------- Specialty lens calculators ---------- */
+// GP tear lens (SAM/FAP): a steeper base curve makes a plus tear lens, so the lens needs that much more minus.
+// Curvature in D uses the keratometric index (337.5 / r mm). Over-refraction is vertexed to the eye first.
+function gpTearLens({ bcOld, bcNew, power, or = 0, dmm = 12 }) {
+  const dOld = 337.5 / bcOld, dNew = 337.5 / bcNew, tear = dNew - dOld;
+  const orEye = or ? vtx(or, dmm) : 0;
+  const exact = power + orEye - tear;
+  const q = x => { const v = Math.round(x * 4) / 4; return v === 0 ? 0 : v; };
+  return { tear, orEye, exact, power: q(exact), dOld, dNew, steeper: bcNew < bcOld };
+}
+// Scleral vault: lenses settle into the conjunctiva (Messer 2018: 76–146 µm on average), so a lens measured before
+// settling should show about that much more clearance than the goal. Change in sag = goal − expected settled clearance.
+function scleralVault({ measured, settled, settle = 100, target = 200, step = 100 }) {
+  const after = settled ? measured : measured - settle;
+  const change = target - after;
+  const steps = change / step, n = Math.sign(steps) * Math.floor(Math.abs(steps) + 0.5 - 1e-9);
+  const verdict = after < 100 ? 'low' : after > 250 ? 'high' : 'ok';
+  return { after, change, steps: n, sagChange: n * step, verdict };
+}
+// Ortho-k base curve check from the over-refraction with the lens on (Jackson, CLS Feb 2022):
+// within ±0.50 D leave the BC; excess plus = BC too flat (steepen); excess minus = BC too steep (flatten), by that amount.
+function okBaseCurve({ bc, or }) {
+  if (Math.abs(or) <= 0.5 + EPS) return { change: false };
+  const d = 337.5 / bc + or, nbc = 337.5 / d;
+  return { change: true, steepen: or > 0, bcNew: Math.round(nbc * 100) / 100, dChange: or };
+}
 
 /* ---------- Multifocal troubleshooting: the next step from each maker's guide ---------- */
 // eyes: { OD, OS } each { sph, cyl, ax, add (lens ADD label), sv (true = switched to single vision) }
@@ -1129,7 +1225,7 @@ function rxStr(sph, cyl, ax, ascii) {
   return cyl ? `${s} ${fD(cyl, 2, ascii)} x ${pad(ax)}` : `${s} DS`;
 }
 
-return { P, ADD, ADD_FLAGS, GUIDE_OF, rq, vtx, convert, powers, matchProduct, matchesFor, analyze, analyzeEye, rank, fD, rxStr, pad, axNorm, A10, LIM, parseRx, parseAdd, parseK, targetBC, bcList, nearestBC, toriTrack, axDiff, mfTrouble };
+return { P, ADD, ADD_FLAGS, GUIDE_OF, rq, vtx, convert, powers, matchProduct, matchesFor, analyze, analyzeEye, rank, fD, rxStr, pad, axNorm, A10, LIM, parseRx, parseAdd, parseK, targetBC, bcList, nearestBC, toriTrack, axDiff, mfTrouble, gpTearLens, scleralVault, okBaseCurve };
 })();
 if (typeof module !== 'undefined') module.exports = E;
 </script>
@@ -2205,10 +2301,414 @@ window.OT = Object.assign(window.OT || {}, { useTrial });
 renderAll();
 })();
 
+/* Specialty lens troubleshooting content. Written by Claude (Dec 2026) in plain words from the sources listed in SPEC_SRC;
+   every finding and complaint names its sources. NEEDS DR. NGUYEN'S REVIEW: set reviewed:true on an item once checked. */
+const SPEC_SRC = {
+  CLS01: ['Edrington & Barr. Interpreting fluorescein patterns. Contact Lens Spectrum, Sep 2001', 'https://clspectrum.com/issues/2001/september/contact-lens-primer/'],
+  EOE: ['Eyes On Eyecare. Quick reference guide to troubleshooting RGP lenses', 'https://eyesoneyecare.com/resources/troubleshooting-rgp-lenses/'],
+  LJ10: ['Laurenzi-Jones. Centering a decentered GP lens. Contact Lens Spectrum, Nov 2010', 'https://clspectrum.com/issues/2010/november/gp-insights/'],
+  JJ05: ['Jackson. We have (edge) liftoff. Contact Lens Spectrum, Apr 2005', 'https://www.clspectrum.com/issues/2005/april/gp-insights/'],
+  JJ15: ['Jackson. A review of GP lens edge clearance. Contact Lens Spectrum, Oct 2015', 'https://clspectrum.com/issues/2015/october/gp-insights/'],
+  BAS19: ['Bastos. Managing an improper GP lens fitting. Contact Lens Spectrum, Mar 2019', 'https://clspectrum.com/issues/2019/march/online-photo-diagnosis/'],
+  MES18: ['Messer. Get started with sclerals. Review of Contact Lenses, May 2018', 'https://www.reviewofcontactlenses.com/article/get-started-with-sclerals'],
+  FER14: ['Lotoczky, Rosen & Norman. Scleral lens fit scales. Ferris State University, 2014', 'https://www.ferris.edu/optometry/vision-research-institute/pdfs-docs/Scleral-lens-fit-scales_v2.pdf'],
+  BAR24: ['Barnett. Adjustments to alleviate midday fogging. Contact Lens Spectrum, Sep 2024', 'https://www.clspectrum.com/issues/2024/september/adjustments-to-alleviate-midday-fogging'],
+  SYNUH: ['SynergEyes UltraHealth FC fitting guide (PN 75265 Rev C, 2015)', 'https://uploads-ssl.webflow.com/5cb0e3e6ff8babee56f85914/5fa28f019d1c4824cefc75f6_75265-Rev-C_Fitting-Guide-UH-FC_single-pages.pdf'],
+  SYNKC: ['SynergEyes KC fitting guide (PN 75029 Rev B, 2008)', 'https://uploads-ssl.webflow.com/5cb0e3e6ff8babee56f85914/5fa28f1a4af3b1273a4c30ab_KC_FittingGuide.pdf'],
+  MN02: ['Mountford & Noack. Corneal topography and orthokeratology: post-fit assessment. Contact Lens Spectrum, Jun 2002', 'https://www.clspectrum.com/issues/2002/june/corneal-topography-and-orthokeratology-post-fit-assessment/'],
+  JJ22: ['Jackson. Orthokeratology and the over-refraction. Contact Lens Spectrum, Feb 2022', 'https://www.clspectrum.com/issues/2022/february/gp-insights'],
+  JJ23: ['Jackson. Centration of ortho-k lenses. Contact Lens Spectrum, Aug 2023', 'https://clspectrum.com/issues/2023/august/gp-insights/'],
+  FRO20: ['Frogozo. Troubleshooting orthokeratology for myopia management. Contact Lens Spectrum, Mar 2020', 'https://clspectrum.com/issues/2020/march/troubleshooting-orthokeratology-for-myopia-management/'],
+};
+const SPEC_TYPES = [['gp', 'Corneal GP'], ['scl', 'Scleral'], ['hyb', 'Hybrid'], ['ok', 'Ortho-K']];
+// see: findings (tap the drawing). dia: [diagram kind, options]. calc: calculator shown with the fix.
+const SPEC_SEE = [
+  /* ---- Corneal GP ---- */
+  { id: 'gp-align', t: 'gp', title: 'Alignment (good fit)', dia: [['fl', { center: 'align' }], ['side', { lens: 'gp', center: 'align' }]], good: true,
+    what: 'Even, thin fluorescein under the optic zone, a moderate bright band at the edge, lens centered with movement on the blink.',
+    fix: ['No change needed. Judge the pattern where the lens rests: centered for an intrapalpebral fit, up under the lid for a lid-attached fit.'], src: ['CLS01'] },
+  { id: 'gp-flat', t: 'gp', title: 'Apical touch (too flat)', dia: [['fl', { center: 'touch' }], ['side', { lens: 'gp', center: 'touch' }]],
+    what: 'Dark central bearing with clearance around it. The smaller the dark area, the flatter the fit. Lens moves a lot and drops or decenters.',
+    cause: 'Base curve flatter than the cornea.',
+    fix: ['Steepen the base curve (at least 0.05 mm, about 0.1 mm or 0.50 D for a real change).', 'Or first try a larger diameter (about +0.4 mm).', 'Add minus to the power for the steeper base curve (SAM): use the tear-lens calculator.', 'On a keratoconic cornea, avoid apical touch: it can erode the cone.'],
+    calc: 'gp', src: ['EOE', 'LJ10', 'CLS01', 'BAS19'] },
+  { id: 'gp-steep', t: 'gp', title: 'Central pooling (too steep)', dia: [['fl', { center: 'pool' }], ['side', { lens: 'gp', center: 'pool' }]],
+    what: 'Bright central pool with bearing in the mid-periphery. Lens centers well but barely moves.',
+    cause: 'Base curve steeper than the cornea.',
+    fix: ['Flatten the base curve (about 0.1 mm).', 'Or first try a smaller diameter (about −0.4 mm).', 'Add plus to the power for the flatter base curve (FAP): use the tear-lens calculator.'],
+    calc: 'gp', src: ['EOE', 'CLS01'] },
+  { id: 'gp-toric', t: 'gp', title: 'Horizontal band of touch (toric cornea)', dia: [['fl', { center: 'band' }]],
+    what: 'A spherical lens on a with-the-rule cornea that is flat shows a horizontal band of bearing; a steep fit shows vertical pooling.',
+    cause: 'Corneal toricity shows through a spherical base curve.',
+    fix: ['A highly with-the-rule cornea makes a spherical lens ride low: consider a back-toric or bitoric design.'], src: ['CLS01', 'LJ10'] },
+  { id: 'gp-high', t: 'gp', title: 'Rides high', dia: [['fl', { center: 'align', y: -1.3, edge: 'wide' }]],
+    what: 'Lens stays up under the upper lid; the optic zone edge may cut the pupil.',
+    cause: 'Too much lid interaction: diameter too large, too much edge lift, or a thick edge caught under a tight lid.',
+    fix: ['Decrease edge lift (labs change it in about 0.03 mm steps).', 'Decrease diameter (0.3 mm is a significant change).', 'Add mass: a thicker center or a higher specific-gravity material (0.1 or more).', 'High minus: a plus lenticular carrier or CN bevel thins the edge so it does not catch the lid.'],
+    src: ['JJ05', 'LJ10'] },
+  { id: 'gp-low', t: 'gp', title: 'Rides low', dia: [['fl', { center: 'align', y: 1.3, edge: 'thin' }]],
+    what: 'Lens drops to the lower lid between blinks.',
+    cause: 'Too little lid interaction (diameter too small, too little edge lift), a heavy lens, or a fit that is too steep.',
+    fix: ['Check the pattern first: a steep lens often decenters low (and nasal) and needs flattening.', 'Increase edge lift (about 0.03 mm steps).', 'Increase diameter.', 'High plus: an ultrathin or minus-carrier lenticular design lightens the center and helps the lid hold it.', 'Lower specific-gravity material.'],
+    src: ['LJ10', 'JJ05', 'JJ15'] },
+  { id: 'gp-lat', t: 'gp', title: 'Decenters temporal or inferior-temporal', dia: [['fl', { center: 'touch', x: 1.3, y: 0.6 }]],
+    what: 'Lens rests off to the temporal side, often low.',
+    cause: 'Usually a flat lens seeking flatter peripheral cornea; on irregular corneas the lens centers over the steepest area.',
+    fix: ['Steepen the base curve (±0.50 D is the smallest change that matters).', 'Larger intralimbal designs, decentered optics or prism can help irregular corneas.'],
+    calc: 'gp', src: ['LJ10'] },
+  { id: 'gp-edgewide', t: 'gp', title: 'Wide edge band (too much edge clearance)', dia: [['fl', { center: 'align', edge: 'wide' }]],
+    what: 'Wide bright band at the edge; lens hangs on the upper lid.',
+    cause: 'Too much edge lift.',
+    fix: ['Decrease edge lift (about 0.03 mm steps; most designs have 0.10–0.13 mm).', 'Watch for 3 and 9 o\'clock staining, which large edge clearance can cause.'],
+    src: ['JJ05', 'JJ15'] },
+  { id: 'gp-edgethin', t: 'gp', title: 'Thin edge band (too little edge clearance)', dia: [['fl', { center: 'align', edge: 'thin', y: 0.8 }]],
+    what: 'Thin or missing bright band at the edge; lens drops off the lid; little tear exchange.',
+    cause: 'Too little edge lift.',
+    fix: ['Increase edge lift (about 0.03 mm steps).', 'Too little clearance can seal off tear exchange and chafe the cornea at the lens edge.'],
+    src: ['JJ05', 'JJ15', 'CLS01'] },
+  { id: 'gp-39', t: 'gp', title: '3 and 9 o\'clock staining', dia: [['stain', {}]],
+    what: 'Staining at the horizontal limbus after GP wear.',
+    cause: 'Large edge clearance lets the limbus dry at the lens gap.',
+    fix: ['Reduce edge clearance (edge lift) and recheck.', 'Left alone it can lead to vascularized limbal keratitis.', 'Send the lab a photo or video of the fit; the consultant can advise the edge-lift change.'],
+    src: ['JJ15'] },
+  /* ---- Scleral ---- */
+  { id: 'scl-ok', t: 'scl', title: 'Good scleral fit', dia: [['oct', { vault: 300, limbal: 'ok', edge: 'ok' }], ['side', { lens: 'scl', vault: 'ok' }]], good: true,
+    what: 'After settling: about 100–250 µm centrally and about 20–40 µm over the limbus; landing zone vessels look normal.',
+    fix: ['No change needed. At the first visit aim about 150 µm above the goal, because lenses settle 76–146 µm on average.', 'Judge clearance against the lens center thickness (on the invoice); in most designs about 300 µm at first is ideal.'],
+    src: ['MES18', 'FER14'] },
+  { id: 'scl-high', t: 'scl', title: 'Too much central clearance', dia: [['oct', { vault: 600 }], ['side', { lens: 'scl', vault: 'high' }]],
+    what: 'Fluid layer much thicker than the lens.',
+    cause: 'Lens sagittal depth too deep.',
+    fix: ['Lower the sagittal depth (use the vault calculator with your fitting-set step).', 'Change clearance where the corneal peak is, which is not always the center (keratoconus apex is often low).', 'A thinner reservoir can also help midday fogging.'],
+    calc: 'scl', src: ['MES18', 'BAR24'] },
+  { id: 'scl-low', t: 'scl', title: 'Central touch or very low clearance', dia: [['oct', { vault: 50 }], ['side', { lens: 'scl', vault: 'low' }]],
+    what: 'Little or no fluid between the lens and the cornea.',
+    cause: 'Lens sagittal depth too shallow, or not enough allowance for settling.',
+    fix: ['Increase the sagittal depth (use the vault calculator).', 'Replace a lens that touches the cornea.'],
+    calc: 'scl', src: ['MES18'] },
+  { id: 'scl-limtouch', t: 'scl', title: 'Limbal touch', dia: [['oct', { vault: 300, limbal: 'touch' }]],
+    what: 'No fluid over the limbus; the lens may move with the blink; patient may report pain.',
+    cause: 'Corneal chamber too small, or limbal curve angle too shallow, so the lens lands on the limbus.',
+    fix: ['Make the corneal chamber larger so the lens lands beyond the limbus (common with large corneas).', 'Or change the angle of the limbal curve.', 'Confirm with OCT: fluorescein is not always visible in thin spaces.'],
+    src: ['MES18'] },
+  { id: 'scl-limexcess', t: 'scl', title: 'Too much limbal clearance', dia: [['oct', { vault: 300, limbal: 'excess' }]],
+    what: 'Thick fluid over the limbus.',
+    cause: 'Limbal curve angle too wide.',
+    fix: ['Change the limbal curve angle. The patient may report the lens feels tight after a few hours.'], src: ['MES18', 'FER14'] },
+  { id: 'scl-impinge', t: 'scl', title: 'Edge impingement or compression', dia: [['edge', { kind: 'impinge' }], ['side', { lens: 'scl', edge: 'impinge' }]],
+    what: 'Edge digs into the conjunctiva: blanched vessels under the edge, a gutter or ring after removal.',
+    cause: 'Peripheral (landing) curves too steep.',
+    fix: ['Flatten the peripheral curves.', 'Compression in one meridian with lift in the other: order a toric peripheral curve system.'],
+    src: ['MES18', 'FER14'] },
+  { id: 'scl-lift', t: 'scl', title: 'Edge lift', dia: [['edge', { kind: 'lift' }], ['side', { lens: 'scl', edge: 'lift' }]],
+    what: 'Edge stands off the sclera, sometimes with a bubble; debris may seep under the lens.',
+    cause: 'Peripheral curves too flat (often in one meridian).',
+    fix: ['Steepen the peripheral curves.', 'Lift in one meridian and compression in the other: toric peripheral curves.', 'A lens that rocks on the blink or a reservoir that clouds over the day also suggests a loose edge.'],
+    src: ['MES18', 'FER14'] },
+  { id: 'scl-bubble', t: 'scl', title: 'Bubble under the lens', dia: [['oct', { vault: 300, bubble: true }]],
+    what: 'An air bubble in the fluid chamber.',
+    cause: 'Application bubble; a bubble does not work itself out under a scleral lens.',
+    fix: ['Remove and reapply with a full bowl of preservative-free saline (dyed with fluorescein to check).'], src: ['MES18'] },
+  { id: 'scl-fog', t: 'scl', title: 'Midday fogging (reservoir debris)', dia: [['oct', { vault: 450, fog: true }]],
+    what: 'Cloudy fluid reservoir after hours of wear (26–46% of wearers). Tell it apart from front-surface fogging at the slit lamp or OCT.',
+    cause: 'Debris in the reservoir; linked with dry eye symptoms. No single lens factor explains it.',
+    fix: ['Remove and reapply the lens during the day.', 'Improve landing-zone alignment or reduce reservoir thickness.', 'Try a more viscous filling solution, a peroxide care system or a lens surface treatment.', 'Treat ocular surface disease (allergy, dry eye).'],
+    src: ['BAR24', 'MES18'] },
+  /* ---- Hybrid (SynergEyes) ---- */
+  { id: 'hyb-ok', t: 'hyb', title: 'Good hybrid fit', dia: [['fl', { kind: 'hyb', center: 'thinpool', ilz: 'ok' }], ['oct', { lens: 'hyb', vault: 50 }]], good: true,
+    what: 'UltraHealth FC: about 50 µm over the corneal apex and a thin layer with light touch at the inner landing zone (ILZ). SynergEyes KC: apical clearance with the steepest base curve free of large bubbles; light touch where the skirt lands.',
+    fix: ['No change needed. Expect up to 1 mm movement at dispensing, less after hours of wear; no fluting at the skirt edge.'], src: ['SYNUH', 'SYNKC'] },
+  { id: 'hyb-touch', t: 'hyb', title: 'Central bearing (vault too low)', dia: [['fl', { kind: 'hyb', center: 'touch', ilz: 'ok' }]],
+    what: 'Dark central touch under the rigid center.',
+    cause: 'Not enough vault (UltraHealth) or a base curve too flat for the cone (KC).',
+    fix: ['UltraHealth FC trial: raise the vault 100 µm at a time until pooling shows, then settle on about 50 µm clearance.', 'UltraHealth FC follow-up: raise the vault 50 µm at a time until 50 µm clearance.', 'SynergEyes KC: touch at the cone = steepen (decrease) the base curve radius.', 'Change the power with the vault (UltraHealth vault and power chart).'],
+    calc: 'hyb', src: ['SYNUH', 'SYNKC'] },
+  { id: 'hyb-pool', t: 'hyb', title: 'Central pooling (vault too high)', dia: [['fl', { kind: 'hyb', center: 'pool', ilz: 'ok' }]],
+    what: 'Bright pool under the rigid center.',
+    cause: 'Too much vault.',
+    fix: ['UltraHealth FC trial: lower the vault 100 µm at a time until bearing shows, then add back 50 µm.', 'Follow-up: lower 50 µm at a time until touch, then add 50 µm.', 'Change the power with the vault (vault and power chart).'],
+    calc: 'hyb', src: ['SYNUH'] },
+  { id: 'hyb-ilzpool', t: 'hyb', title: 'Pooling at the inner landing zone (skirt too steep)', dia: [['fl', { kind: 'hyb', center: 'thinpool', ilz: 'pool' }]],
+    what: 'No defined inner landing zone; fluorescein pools where the lens should land. On KC lenses: edge impingement on the sclera.',
+    cause: 'Skirt too steep.',
+    fix: ['UltraHealth FC: order the 8.4 flat skirt.', 'SynergEyes KC: edge impingement = flatter skirt radius.'], src: ['SYNUH', 'SYNKC'] },
+  { id: 'hyb-ilzbear', t: 'hyb', title: 'Heavy bearing at the inner landing zone or fluting (skirt too flat)', dia: [['fl', { kind: 'hyb', center: 'thinpool', ilz: 'bear', flute: true }]],
+    what: 'Heavy bearing at the ILZ, too much movement, or a wavy (fluted) skirt edge.',
+    cause: 'Skirt too flat.',
+    fix: ['UltraHealth FC: order the 7.9 steep skirt (follow-up: steepen the skirt for hard ILZ bearing).', 'SynergEyes KC: edge lift or fluting = steeper skirt radius; touch at the rigid/soft junction = steeper skirt radius.', 'If ILZ bearing stays after these changes, call SynergEyes consultation: the design may not suit the eye.'],
+    src: ['SYNUH', 'SYNKC'] },
+  { id: 'hyb-bubble', t: 'hyb', title: 'Bubble under the center', dia: [['fl', { kind: 'hyb', center: 'thinpool', ilz: 'ok', bubble: true }]],
+    what: 'Air bubble under the rigid center.',
+    cause: 'Application bubble (bowl not filled), or a base curve too steep for the cornea (KC).',
+    fix: ['Remove and reinsert with the bowl completely filled with saline; check insertion force.', 'SynergEyes KC: if a large central bubble (over 2 mm) persists, flatten (increase) the base curve radius. Smaller bubbles usually go away.'],
+    src: ['SYNUH', 'SYNKC'] },
+  /* ---- Ortho-K ---- */
+  { id: 'ok-bull', t: 'ok', title: 'Bull\'s-eye (centered)', dia: [['topo', { p: 'bull' }]], good: true,
+    what: 'Tangential difference map: centered blue treatment zone with a red ring concentric with the pupil.',
+    fix: ['The only acceptable pattern, and the only one where the refraction is valid. If the target is not reached, use the over-refraction check below.'],
+    calc: 'ok', src: ['MN02', 'FRO20', 'JJ22'] },
+  { id: 'ok-smiley', t: 'ok', title: 'Smiley face (rides high)', dia: [['topo', { p: 'smiley' }]],
+    what: 'Red ring decentered superiorly (often superior-temporal); red arc crosses the lower pupil. More WTR astigmatism, ghosting, flare, halos.',
+    cause: 'Lens too flat: sagittal depth too shallow.',
+    fix: ['Increase sagittal depth: steepen the alignment curve, reverse curve or BOZR, or widen these curves.', 'Mountford: recalculate with about 8 µm more sag (or 0.05 eccentricity).', 'Refraction with this map is not valid.'],
+    src: ['MN02', 'FRO20', 'JJ23'] },
+  { id: 'ok-frowny', t: 'ok', title: 'Frowny face (rides low)', dia: [['topo', { p: 'frowny' }]],
+    what: 'Red ring decentered inferiorly; ghosting and flare from the upper pupil.',
+    cause: 'Lens too steep: sagittal depth too deep (tight alignment curve), or diameter too small.',
+    fix: ['Decrease sagittal depth: flatten the alignment curve first (one step is about 10 µm), then the reverse curve for a larger change.', 'If the diameter is small, increase it.'],
+    src: ['MN02', 'FRO20', 'JJ23'] },
+  { id: 'ok-lat', t: 'ok', title: 'Lateral decentration', dia: [['topo', { p: 'lateral' }]],
+    what: 'Red ring decentered nasally or temporally.',
+    cause: 'Lens too small, too steep or too flat, or an asymmetric cornea or decentered apex.',
+    fix: ['Increase lens diameter.', 'Correct sag if the fit is steep or flat.', 'Asymmetric cornea: change the alignment curves or go toric.'],
+    src: ['MN02', 'FRO20', 'JJ23'] },
+  { id: 'ok-island', t: 'ok', title: 'True central island', dia: [['topo', { p: 'island' }]],
+    what: 'Centered ring with a small (1–3 mm) central zone of steepening; no staining. Unclear refraction end-point, BCVA about two lines down.',
+    cause: 'Lens too steep: too much apical clearance (sag too deep).',
+    fix: ['Decrease sagittal depth (Mountford: about 8 µm, or +0.05 eccentricity; flatten the reverse or alignment curve).', 'A slight island (about 0.50 D) can clear in the first week; one that does not needs a lens change.'],
+    src: ['MN02', 'FRO20'] },
+  { id: 'ok-falseisland', t: 'ok', title: 'False central island', dia: [['topo', { p: 'false' }]],
+    what: 'Central "peak" below 0.00 D on the difference map, usually with a smiley face and central staining that distorts the mires.',
+    cause: 'Lens too flat: heavy central bearing damages the epithelium.',
+    fix: ['Increase sagittal depth (same changes as a smiley face).', 'Check staining at the slit lamp before trusting the map.'],
+    src: ['FRO20'] },
+];
+const SPEC_SAYS = [
+  { t: 'gp', title: 'Flare or glare', causes: ['gp-high', 'gp-low', 'gp-lat'], note: 'A decentered lens or an optic zone edge cutting the pupil. If diameter is right but flare remains, change only the optic zone and keep the base-curve relationship (0.5 mm OZD ≈ 0.25 D BC).', src: ['LJ10'] },
+  { t: 'gp', title: 'Lens moves a lot and decenters on the blink', causes: ['gp-flat', 'gp-lat'], note: 'Typical of a flat, loose lens.', src: ['EOE', 'LJ10'] },
+  { t: 'gp', title: 'Comfortable at first, blurry and red by evening', causes: ['gp-steep'], note: 'Typical of a steep lens with little movement.', src: ['EOE'] },
+  { t: 'gp', title: 'Lens awareness', causes: ['gp-low', 'gp-edgethin', 'gp-edgewide'], note: 'Some lid attachment keeps the lens from drifting down and lowers lens sensation; too much edge clearance can also cost comfort.', src: ['JJ15', 'CLS01'] },
+  { t: 'gp', title: 'Lens drops or pops out', causes: ['gp-flat', 'gp-low', 'gp-edgethin'], src: ['EOE', 'JJ05'] },
+  { t: 'gp', title: 'Red, dry horizontal limbus', causes: ['gp-39', 'gp-edgewide'], src: ['JJ15'] },
+  { t: 'scl', title: 'Vision fogs after a few hours', causes: ['scl-fog', 'scl-high', 'scl-lift'], src: ['BAR24', 'MES18'] },
+  { t: 'scl', title: 'Lens feels tight after hours, red on removal', causes: ['scl-limexcess', 'scl-impinge'], src: ['MES18'] },
+  { t: 'scl', title: 'Pain, lens moves on the blink', causes: ['scl-limtouch', 'scl-lift'], src: ['MES18'] },
+  { t: 'scl', title: 'Debris or bubbles under the lens', causes: ['scl-bubble', 'scl-lift'], src: ['MES18'] },
+  { t: 'scl', title: 'Blur that the sphere over-refraction does not fix', causes: [], note: 'Do a sphero-cylinder over-refraction; if the cylinder helps, ask the lab about a front-toric scleral or a design change.', src: ['MES18'] },
+  { t: 'hyb', title: 'Lens awareness or the skirt edge feels', causes: ['hyb-ilzbear', 'hyb-ilzpool'], src: ['SYNUH', 'SYNKC'] },
+  { t: 'hyb', title: 'Blur or a bubble in view', causes: ['hyb-bubble', 'hyb-pool'], src: ['SYNUH', 'SYNKC'] },
+  { t: 'hyb', title: 'Lens moves a lot', causes: ['hyb-ilzbear'], src: ['SYNUH'] },
+  { t: 'hyb', title: 'Fit looks fine but problems continue', causes: [], note: 'UltraHealth follow-up: re-check the epithelium with fluorescein, then review insertion with the patient (bowl filled completely, not too much force).', src: ['SYNUH'] },
+  { t: 'ok', title: 'Halos, ghosting or glare', causes: ['ok-smiley', 'ok-frowny', 'ok-lat'], src: ['MN02', 'FRO20'] },
+  { t: 'ok', title: 'Not reaching the target / blurry by evening', causes: ['ok-bull', 'ok-smiley', 'ok-frowny', 'ok-lat'], note: 'Decentration causes under-treatment and early regression. If centered, check the over-refraction: more than 1.00 D off target is usually sag, not base curve.', src: ['FRO20', 'JJ22'] },
+  { t: 'ok', title: 'Poor best-corrected vision, no clear refraction end-point', causes: ['ok-island', 'ok-falseisland'], src: ['MN02', 'FRO20'] },
+  { t: 'ok', title: 'New astigmatism after ortho-k', causes: ['ok-smiley', 'ok-frowny', 'ok-lat'], src: ['MN02', 'FRO20', 'JJ23'] },
+];
+// SynergEyes UltraHealth FC vault and power chart (Rev C): vault µm → Rx power of the diagnostic lens.
+const UH_CHART = [[55, 0], [105, -1], [155, -1.5], [205, -2.5], [255, -3.5], [305, -4], [355, -5], [405, -6], [455, -7], [505, -8.5]];
+
+/* Specialty lens drawings: simple original SVG sketches (not photos). Each returns an <svg> string. */
+const SPEC_DIA = (() => {
+  let uid = 0;
+  const NA = '#46E08A', DARK = '#0B2530', CORNEA = '#12384A';
+  const svg = (w, h, body, label) => `<svg class="sdia" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${body}</svg>`;
+  // Fluorescein front view. center: align | pool | touch | band | thinpool. edge: normal | wide | thin.
+  function fl(o) {
+    const id = 'g' + (++uid), cx = 80 + (o.x || 0) * 12, cy = 80 + (o.y || 0) * 12, hyb = o.kind === 'hyb', R = hyb ? 40 : 44;
+    const stops = {
+      align: [[0, .38], [.85, .34], [1, .3]], pool: [[0, .95], [.45, .55], [.75, .06], [1, .12]], touch: [[0, 0], [.32, 0], [.6, .45], [1, .7]],
+      band: [[0, .4], [1, .4]], thinpool: [[0, .3], [1, .26]],
+    }[o.center || 'align'];
+    const grad = `<radialGradient id="${id}">${stops.map(([p, a]) => `<stop offset="${p}" stop-color="${NA}" stop-opacity="${a}"/>`).join('')}</radialGradient>`;
+    const ew = { normal: 5, wide: 10, thin: 1.5 }[o.edge || 'normal'];
+    let b = `<defs>${grad}<clipPath id="c${id}"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath></defs>`;
+    b += `<rect width="160" height="160" fill="${DARK}"/><circle cx="80" cy="80" r="62" fill="${CORNEA}"/>`;
+    if (hyb) {
+      const skirt = o.flute ? `<path d="${Array.from({ length: 49 }, (_, i) => { const a = i / 48 * Math.PI * 2, r = 74 + Math.sin(a * 12) * 3; return `${i ? 'L' : 'M'}${(80 + r * Math.cos(a)).toFixed(1)} ${(80 + r * Math.sin(a)).toFixed(1)}`; }).join('')}Z" fill="${NA}" fill-opacity=".1" stroke="${NA}" stroke-opacity=".5"/>` : `<circle cx="80" cy="80" r="74" fill="${NA}" fill-opacity=".1" stroke="${NA}" stroke-opacity=".45"/>`;
+      const ilz = { ok: `<circle cx="80" cy="80" r="46" fill="none" stroke="${NA}" stroke-opacity=".35" stroke-width="5"/>`, pool: `<circle cx="80" cy="80" r="46" fill="none" stroke="${NA}" stroke-opacity=".9" stroke-width="9"/>`, bear: `<circle cx="80" cy="80" r="46" fill="none" stroke="#000" stroke-opacity=".75" stroke-width="7"/>` }[o.ilz || 'ok'];
+      b += skirt + ilz;
+    }
+    b += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#${id})"/>`;
+    if (o.center === 'band') b += `<rect x="${cx - R}" y="${cy - 7}" width="${2 * R}" height="14" fill="#000" fill-opacity=".8" clip-path="url(#c${id})"/>`;
+    if (!hyb) b += `<circle cx="${cx}" cy="${cy}" r="${R - ew / 2}" fill="none" stroke="${NA}" stroke-opacity=".95" stroke-width="${ew}"/>`;
+    else b += `<circle cx="80" cy="80" r="${R}" fill="none" stroke="#9fe" stroke-opacity=".5"/>`;
+    if (o.bubble) b += `<circle cx="${cx + 6}" cy="${cy - 4}" r="9" fill="#0a1a20" stroke="#cfe" stroke-width="1.5"/>`;
+    return svg(160, 160, b, 'Fluorescein pattern drawing');
+  }
+  // Side profile of a lens on the eye.
+  function side(o) {
+    let b = `<rect width="220" height="120" fill="${DARK}"/>`;
+    if (o.lens === 'gp') {
+      const cornea = 'M10 108 Q110 -8 210 108';
+      const lens = { align: 'M42 74 Q110 16 178 74', pool: 'M42 74 Q110 -2 178 74', touch: 'M46 82 Q110 30 174 82' }[o.center];
+      b += `<path d="${cornea}" fill="#1c4a5c" stroke="#7fb3c4" stroke-width="2"/>`;
+      if (o.center === 'touch') b += `<path d="M46 82 Q110 30 174 82" fill="none" stroke="${NA}" stroke-opacity=".5" stroke-width="6"/>`;
+      b += `<path d="${lens}" fill="none" stroke="#e8f3ff" stroke-width="3"/>`;
+      b += `<text x="110" y="114" text-anchor="middle" class="sdl">cornea</text>`;
+    } else {
+      const vy = { ok: 22, high: 6, low: 32 }[o.vault || 'ok'];
+      b += `<path d="M0 104 L40 92 Q110 20 180 92 L220 104 L220 120 L0 120Z" fill="#1c4a5c" stroke="#7fb3c4" stroke-width="2"/>`;
+      const ey = o.edge === 'impinge' ? 98 : o.edge === 'lift' ? 82 : 92;
+      b += `<path d="M6 ${ey} L36 86 Q110 ${vy - 14} 184 86 L214 ${ey}" fill="none" stroke="#e8f3ff" stroke-width="3"/>`;
+      if (o.edge === 'impinge') b += `<circle cx="10" cy="99" r="5" fill="#fff" fill-opacity=".35"/><circle cx="210" cy="99" r="5" fill="#fff" fill-opacity=".35"/>`;
+      b += `<text x="110" y="114" text-anchor="middle" class="sdl">cornea · limbus · sclera</text>`;
+    }
+    return svg(220, 120, b, 'Side profile drawing');
+  }
+  // OCT-style slice. vault in µm (drawn to scale against a 300 µm lens), limbal: ok | touch | excess.
+  function oct(o) {
+    const s = 0.07, gap = Math.max(o.vault * s, 0), lens = 300 * s, hyb = o.lens === 'hyb';
+    const top = 26, corneaY = top + lens + gap;
+    const lim = { ok: 3, touch: 0, excess: 12 }[o.limbal || 'ok'];
+    let b = `<rect width="220" height="110" fill="#0a0c0d"/>`;
+    b += `<path d="M0 ${corneaY + 30} Q110 ${corneaY - 22} 220 ${corneaY + 30} L220 110 L0 110Z" fill="#6f7478"/>`;
+    b += `<path d="M0 ${corneaY + 30} Q110 ${corneaY - 22} 220 ${corneaY + 30}" fill="none" stroke="#c9ced1" stroke-width="2"/>`;
+    const ly = corneaY + 30 - lim;
+    b += `<path d="M0 ${ly - lens} Q110 ${top - 26} 220 ${ly - lens} L220 ${ly} Q110 ${top - 26 + lens + 4} 0 ${ly}Z" fill="#d6dadc"/>`;
+    if (hyb) b += `<path d="M0 ${ly - lens} L36 ${ly - lens - 9} M220 ${ly - lens} L184 ${ly - lens - 9}" stroke="#0a0c0d" stroke-width="2"/>`;
+    if (o.bubble) b += `<ellipse cx="118" cy="${top + lens + gap / 2 + 2}" rx="14" ry="${Math.max(gap / 2 - 2, 4)}" fill="#f4f6f7"/>`;
+    if (o.fog) for (let i = 0; i < 40; i++) b += `<circle cx="${(60 + (i * 37) % 100).toFixed(0)}" cy="${(top + lens + 3 + (i * 13) % Math.max(gap - 4, 4)).toFixed(0)}" r="1.2" fill="#bfc4c7"/>`;
+    b += `<text x="214" y="12" text-anchor="end" class="sdl">≈${o.vault} µm central</text>`;
+    if (o.limbal === 'touch') b += `<text x="6" y="104" class="sdl">limbal touch</text>`;
+    if (o.limbal === 'excess') b += `<text x="6" y="104" class="sdl">thick limbal fluid</text>`;
+    return svg(220, 110, b, 'OCT-style drawing');
+  }
+  // Ortho-k tangential difference map.
+  function topo(o) {
+    const off = { bull: [0, 0], smiley: [0, -15], frowny: [0, 15], lateral: [16, 0], island: [0, 0], false: [3, -12] }[o.p];
+    const cx = 80 + off[0], cy = 80 + off[1];
+    let b = `<rect width="160" height="160" fill="#0d1416"/><circle cx="80" cy="80" r="66" fill="#3fa65a"/>`;
+    b += `<circle cx="${cx}" cy="${cy}" r="46" fill="#e04a3a"/><circle cx="${cx}" cy="${cy}" r="33" fill="#2c6ee0"/>`;
+    if (o.p === 'island') b += `<circle cx="80" cy="80" r="9" fill="#e8b53a"/>`;
+    if (o.p === 'false') b += `<circle cx="${cx}" cy="${cy}" r="8" fill="#7fb0ff"/>`;
+    b += `<circle cx="80" cy="80" r="24" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/>`;
+    b += `<text x="80" y="154" text-anchor="middle" class="sdl">dashed = pupil</text>`;
+    return svg(160, 160, b, 'Tangential difference map drawing');
+  }
+  // Landing zone on the conjunctiva.
+  function edge(o) {
+    let b = `<rect width="220" height="120" fill="#f1e3dc"/>`;
+    for (let i = 0; i < 9; i++) b += `<path d="M${10 + i * 24} 120 C ${20 + i * 24} 80, ${i * 24} 50, ${14 + i * 24} 0" fill="none" stroke="#c9333a" stroke-width="1.4" stroke-opacity=".7"/>`;
+    if (o.kind === 'impinge') b += `<path d="M0 64 Q110 44 220 64" fill="none" stroke="#fff" stroke-width="12" stroke-opacity=".85"/>`;
+    b += `<path d="M0 ${o.kind === 'lift' ? 52 : 60} Q110 ${o.kind === 'lift' ? 30 : 40} 220 ${o.kind === 'lift' ? 52 : 60}" fill="none" stroke="#5f6b72" stroke-width="2.5"/>`;
+    if (o.kind === 'lift') b += `<ellipse cx="150" cy="52" rx="16" ry="7" fill="#fff" stroke="#7c8a91"/>`;
+    b += `<text x="6" y="114" class="sdl dk">${o.kind === 'impinge' ? 'blanched vessels under the edge' : 'edge stands off, bubble'}</text>`;
+    return svg(220, 120, b, 'Landing zone drawing');
+  }
+  function stain() {
+    let b = `<rect width="160" height="160" fill="${DARK}"/><circle cx="80" cy="80" r="62" fill="${CORNEA}"/>`;
+    for (let i = 0; i < 26; i++) { const a = (i * 47) % 360, r = (i * 7) % 9; b += `<circle cx="${(22 + r + (i % 3) * 3).toFixed(0)}" cy="${(80 + Math.sin(a) * 12).toFixed(0)}" r="1.8" fill="${NA}"/><circle cx="${(138 - r - (i % 3) * 3).toFixed(0)}" cy="${(80 + Math.cos(a) * 12).toFixed(0)}" r="1.8" fill="${NA}"/>`; }
+    b += `<text x="80" y="154" text-anchor="middle" class="sdl">staining at 3 and 9 o'clock</text>`;
+    return svg(160, 160, b, '3 and 9 o\'clock staining drawing');
+  }
+  const KIND = { fl, side, oct, topo, edge, stain };
+  const LABEL = { fl: 'Fluorescein', side: 'Side view', oct: 'OCT-style', topo: 'Topography', edge: 'Landing zone', stain: 'Staining' };
+  return { draw: ([k, o]) => KIND[k](o), label: k => LABEL[k] };
+})();
+
+/* ===== Specialty lenses tab: what I see / what the patient says → cause, fix, calculator, sources ===== */
+(() => {
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const { fD, gpTearLens, scleralVault, okBaseCurve } = E;
+const st = { t: 'gp', sel: null };
+const byId = Object.fromEntries(SPEC_SEE.map(x => [x.id, x]));
+const num = id => { const v = parseFloat(($(id) || {}).value); return isNaN(v) ? null : v; };
+
+function srcList(keys) {
+  return `<div class="spsrc"><p>Sources</p><ul>${keys.map(k => `<li><a href="${SPEC_SRC[k][1]}" target="_blank" rel="noopener noreferrer">${esc(SPEC_SRC[k][0])} ↗</a></li>`).join('')}</ul>
+    <p class="sprev">Written by Claude from these sources. Needs your review before you rely on it.</p></div>`;
+}
+const field = (id, label, val, unit, hint) => `<label class="spf"><span>${label}</span><span class="spin"><input id="${id}" type="text" inputmode="decimal" value="${val}" autocomplete="off"><em>${unit}</em></span>${hint ? `<small>${hint}</small>` : ''}</label>`;
+const CALC = {
+  gp: () => `<div class="spcalc" data-calc="gp"><h4>Tear-lens calculator (SAM / FAP)</h4>
+    <div class="spfs">${field('gp-bc0', 'Current base curve', '7.80', 'mm')}${field('gp-bc1', 'New base curve', '7.70', 'mm')}${field('gp-pw', 'Current lens power', '-3.00', 'D')}${field('gp-or', 'Over-refraction', '0', 'D', 'sphere, optional')}</div>
+    <div class="spout" id="gp-out" aria-live="polite"></div></div>`,
+  scl: () => `<div class="spcalc" data-calc="scl"><h4>Vault calculator</h4>
+    <div class="spfs">${field('sc-m', 'Measured central clearance', '450', 'µm')}
+      <div class="spf"><span id="sc-wl">When measured</span><span class="pills" role="radiogroup" aria-labelledby="sc-wl"><input type="radio" name="sc-w" id="sc-w0" value="0" checked><label for="sc-w0">At application</label><input type="radio" name="sc-w" id="sc-w1" value="1"><label for="sc-w1">After settling</label></span></div>
+      ${field('sc-s', 'Expected settling', '100', 'µm', 'average 76–146 µm')}${field('sc-t', 'Goal after settling', '200', 'µm', 'acceptable 100–250 µm')}${field('sc-step', 'Fitting-set sag step', '100', 'µm')}</div>
+    <div class="spout" id="sc-out" aria-live="polite"></div></div>`,
+  hyb: () => `<div class="spcalc" data-calc="hyb"><h4>UltraHealth FC vault and power</h4>
+    <div class="spfs"><label class="spf"><span>Current vault</span><select id="hy-v0" class="sel">${UH_CHART.map(([v]) => `<option${v === 255 ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
+      <label class="spf"><span>New vault</span><select id="hy-v1" class="sel">${UH_CHART.map(([v]) => `<option${v === 305 ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
+      ${field('hy-pw', 'Current lens power', '-3.50', 'D')}${field('hy-or', 'Over-refraction', '0', 'D', 'sphere, optional')}</div>
+    <div class="spout" id="hy-out" aria-live="polite"></div></div>`,
+  ok: () => `<div class="spcalc" data-calc="ok"><h4>Base curve check from the over-refraction</h4>
+    <div class="spfs">${field('ok-bc', 'Lens base curve (BOZR)', '8.40', 'mm')}${field('ok-or', 'Over-refraction, lens on', '0', 'D')}${field('ok-res', 'Distance from target after wear', '0', 'D', 'optional, e.g. −1.25 if 1.25 D short')}</div>
+    <div class="spout" id="ok-out" aria-live="polite"></div></div>`,
+};
+function runCalc() {
+  const out = (id, html) => { const el = $(id); if (el) el.innerHTML = html; };
+  if ($('#gp-out')) {
+    const bc0 = num('#gp-bc0'), bc1 = num('#gp-bc1'), pw = num('#gp-pw'), or = num('#gp-or') || 0;
+    if (!(bc0 > 5 && bc0 < 10 && bc1 > 5 && bc1 < 10) || pw == null) out('#gp-out', '<p class="e">Type base curves in mm (5–10) and the lens power.</p>');
+    else {
+      const r = gpTearLens({ bcOld: bc0, bcNew: bc1, power: pw, or, dmm: parseFloat($('#vd').value) || 12 });
+      out('#gp-out', `<p>Tear lens changes by <b>${fD(r.tear)}</b> (${r.dOld.toFixed(2)} → ${r.dNew.toFixed(2)} D). ${r.steeper ? 'Steeper: add minus (SAM).' : bc1 === bc0 ? 'Same base curve.' : 'Flatter: add plus (FAP).'}${or ? ` Over-refraction at the eye ${fD(r.orEye)}.` : ''}</p>
+        <p class="big">Order <b>${fD(r.power)}</b> <span>exact ${fD(r.exact)}</span></p>`);
+    }
+  }
+  if ($('#sc-out')) {
+    const m = num('#sc-m'), settle = num('#sc-s'), target = num('#sc-t'), step = num('#sc-step');
+    if (m == null || settle == null || target == null || !(step > 0)) out('#sc-out', '<p class="e">Fill in every field in µm.</p>');
+    else {
+      const r = scleralVault({ measured: m, settled: document.querySelector('input[name=sc-w]:checked').value === '1', settle, target, step });
+      const v = { low: 'below 100 µm: too little', high: 'above 250 µm: too much', ok: 'within 100–250 µm' }[r.verdict];
+      out('#sc-out', `<p>Expected clearance after settling: <b>${r.after} µm</b> (${v}).</p>
+        <p class="big">${r.sagChange === 0 ? 'Keep this sag' : `${r.sagChange > 0 ? 'Deepen' : 'Reduce'} sag by <b>${Math.abs(r.sagChange)} µm</b>`} <span>${r.sagChange ? `${Math.abs(r.steps)} step${Math.abs(r.steps) === 1 ? '' : 's'} of ${step} µm; exact change ${r.change > 0 ? '+' : ''}${r.change} µm` : `exact change ${r.change > 0 ? '+' : ''}${r.change} µm`}</span></p>`);
+    }
+  }
+  if ($('#hy-out')) {
+    const v0 = +$('#hy-v0').value, v1 = +$('#hy-v1').value, pw = num('#hy-pw'), or = num('#hy-or') || 0;
+    const p = v => UH_CHART.find(x => x[0] === v)[1];
+    if (pw == null) out('#hy-out', '<p class="e">Type the current lens power.</p>');
+    else {
+      const d = p(v1) - p(v0), q = x => Math.round(x * 4) / 4;
+      out('#hy-out', `<p>The chart's diagnostic power changes ${fD(p(v0))} → ${fD(p(v1))}: <b>${fD(d)}</b> for ${v1 - v0 > 0 ? '+' : ''}${v1 - v0} µm vault.${or ? ` Plus the over-refraction ${fD(or)}.` : ''}</p>
+        <p class="big">New power about <b>${fD(q(pw + d + or))}</b> <span>check with SynergEyes consultation</span></p>`);
+    }
+  }
+  if ($('#ok-out')) {
+    const bc = num('#ok-bc'), or = num('#ok-or'), res = num('#ok-res') || 0;
+    if (!(bc > 6 && bc < 11) || or == null) out('#ok-out', '<p class="e">Type the base curve in mm and the over-refraction.</p>');
+    else {
+      const r = okBaseCurve({ bc, or });
+      const far = Math.abs(res) > 1 + 1e-9 ? '<p class="w">More than 1.00 D from target: usually the sag, not the base curve.</p>' : '';
+      out('#ok-out', r.change ? `<p>Over-refraction ${fD(or)}: the base curve is too ${r.steepen ? 'flat (excess plus)' : 'steep (excess minus)'}.</p>
+        <p class="big">${r.steepen ? 'Steepen' : 'Flatten'} the BC by <b>${Math.abs(or).toFixed(2)} D</b> <span>${bc.toFixed(2)} → about ${r.bcNew.toFixed(2)} mm</span></p>${far}`
+        : `<p class="big">Leave the base curve <span>over-refraction within ±0.50 D</span></p>${res && Math.abs(res) > 0 ? `<p>Target not reached with a plano over-refraction: the lens sag is the likely cause.</p>` : ''}${far}`);
+    }
+  }
+}
+function seeCard(x) {
+  return `<article class="spcard" aria-labelledby="sp-h"><div class="sphead"><h3 id="sp-h" tabindex="-1">${esc(x.title)}</h3>${x.good ? '<span class="badge t-g">Target</span>' : ''}</div>
+    <div class="spdias">${x.dia.map(d => `<figure>${SPEC_DIA.draw(d)}<figcaption>${SPEC_DIA.label(d[0])}</figcaption></figure>`).join('')}</div>
+    <dl class="spdl"><div><dt>What you see</dt><dd>${esc(x.what)}</dd></div>${x.cause ? `<div><dt>Cause</dt><dd>${esc(x.cause)}</dd></div>` : ''}
+      <div><dt>${x.good ? 'What to do' : 'Fix'}</dt><dd><ol class="spfix">${x.fix.map(f => `<li>${esc(f)}</li>`).join('')}</ol></dd></div></dl>
+    ${x.calc ? CALC[x.calc]() : ''}${srcList(x.src)}</article>`;
+}
+function saysCard(c) {
+  return `<article class="spcard" aria-labelledby="sp-h"><div class="sphead"><h3 id="sp-h" tabindex="-1">${esc(c.title)}</h3></div>
+    ${c.note ? `<p class="spnote">${esc(c.note)}</p>` : ''}
+    ${c.causes.length ? `<p class="splbl">Likely findings, most likely first</p><div class="sptiles">${c.causes.map(id => tile(byId[id])).join('')}</div>` : ''}
+    ${srcList(c.src)}</article>`;
+}
+const tile = x => `<button class="sptile" type="button" data-see="${x.id}" aria-pressed="${st.sel === 'see:' + x.id}">${SPEC_DIA.draw(x.dia[0])}<span>${esc(x.title)}</span></button>`;
+function render(focus) {
+  $('#sp-types').innerHTML = SPEC_TYPES.map(([k, l]) => `<button class="chip" type="button" data-t="${k}" aria-pressed="${st.t === k}">${l}</button>`).join('');
+  $('#sp-see').innerHTML = SPEC_SEE.filter(x => x.t === st.t).map(tile).join('');
+  const says = SPEC_SAYS.filter(c => c.t === st.t);
+  $('#sp-says').innerHTML = says.map((c, i) => `<button class="spsay" type="button" data-say="${SPEC_SAYS.indexOf(c)}" aria-pressed="${st.sel === 'say:' + SPEC_SAYS.indexOf(c)}"><span>${esc(c.title)}</span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>`).join('');
+  const [k, v] = (st.sel || '').split(':');
+  $('#sp-card').innerHTML = k === 'see' ? seeCard(byId[v]) : k === 'say' ? saysCard(SPEC_SAYS[+v]) : '<p class="spempty">Tap a drawing for what you see, or a complaint for what the patient says.</p>';
+  runCalc();
+  if (focus && st.sel) { const h = $('#sp-h'); h.focus({ preventScroll: true }); $('#sp-card').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+}
+$('#p-sp').addEventListener('click', e => {
+  const t = e.target.closest('[data-t]'); if (t) { st.t = t.dataset.t; st.sel = null; render(); return; }
+  const s = e.target.closest('[data-see]'); if (s) { st.sel = 'see:' + s.dataset.see; render(true); return; }
+  const c = e.target.closest('[data-say]'); if (c) { st.sel = 'say:' + c.dataset.say; render(true); }
+});
+$('#p-sp').addEventListener('input', e => { if (e.target.closest('.spcalc')) runCalc(); });
+$('#p-sp').addEventListener('change', e => { if (e.target.closest('.spcalc')) runCalc(); });
+render();
+})();
+
 /* ===== Tabs: Contact lenses · Eye meds · ToriTrack ===== */
 (() => {
 const tabs = [...document.querySelectorAll('[role=tab]')];
-const SKIP = { 't-cl': ['#cols', 'Skip to lens results'], 't-meds': ['#mq', 'Skip to med search'], 't-tt': ['#tt-cols', 'Skip to ToriTrack'] };
+const SKIP = { 't-cl': ['#cols', 'Skip to lens results'], 't-sp': ['#sp-types', 'Skip to specialty lenses'], 't-meds': ['#mq', 'Skip to med search'], 't-tt': ['#tt-cols', 'Skip to ToriTrack'] };
 function show(id, focus) {
   for (const t of tabs) {
     const on = t.id === id;
