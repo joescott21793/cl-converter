@@ -1,6 +1,6 @@
 {
-  "name": "CL Rx Converter",
-  "short_name": "CL Rx",
+  "name": "Optometry Tools",
+  "short_name": "Opto Tools",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

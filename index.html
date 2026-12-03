@@ -7,21 +7,22 @@
 <!-- Hard privacy rule: the page may not send anything anywhere. -->
 <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Glasses Rx to soft contact lens: vertex conversion, toric and multifocal lens matching by brand, for chairside use.">
+<meta name="description" content="Chairside optometry tools: glasses Rx to soft contact lens by brand, an eye-med lookup with sig and est. cost, and a ToriTrack toric over-refraction calculator.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230D1416'/%3E%3Cpath d='M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z' fill='none' stroke='%23EEF3F2' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='12' r='2.6' fill='none' stroke='%23F2B544' stroke-width='1.6'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#0D1416">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="CL Rx">
-<title>CL Rx Converter</title>
+<meta name="apple-mobile-web-app-title" content="Opto Tools">
+<title>Optometry Tools</title>
 <style>
 /* Layout: compact Rx entry, one filter bar, then OD and OS lens columns that scroll on their own (one column + switch on phones). */
 :root{
   --bg:#0D1416; --panel:#121B1D; --panel2:#18242A; --line:#22302F; --line2:#2E3E3D;
   --text:#EEF3F2; --muted:#9DB0AE; --dim:#7F9391;
-  --accent:#F2B544; --white:#FFFFFF; --ink:#0D1416; --bad:#FF7A85; --warn:#FFB27A;
+  --accent:#F2B544; --white:#FFFFFF; --ink:#0D1416; --bad:#FF7A85; --warn:#FFB27A; --good:#5FD99A;
   --r:14px; --sans:-apple-system,"SF Pro Display","SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;
+  --serif:ui-serif,"New York","Iowan Old Style",Georgia,serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   color-scheme:dark;
 }
@@ -39,9 +40,32 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 /* top bar */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(13,20,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:14px;min-height:52px}
-.brand{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:8px;font:700 1.15rem var(--serif);letter-spacing:-.01em;white-space:nowrap}
+.brand svg{color:var(--accent)}
 .priv{margin-left:auto;color:var(--muted);font-size:.85rem;display:flex;align-items:center;gap:6px}
-@media (max-width:560px){.priv span{display:none}}
+@media (max-width:1100px){.priv span{display:none}}
+/* tabs: in the header on wide screens, a bottom bar on phones */
+.tabs{display:flex;align-self:stretch;gap:2px;margin-left:18px}
+.tab{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--muted);font:650 .95rem var(--sans);cursor:pointer;transition:color .15s}
+.tab:hover{color:var(--text)}
+.tab[aria-selected=true]{color:var(--white)}
+.tab[aria-selected=true] svg{color:var(--accent)}
+.tab::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--accent);transform:scaleX(0);transition:transform .2s}
+.tab[aria-selected=true]::after{transform:scaleX(1)}
+.tab:focus-visible{outline-offset:-4px}
+@media (max-width:640px){
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  /* backdrop-filter on the header would pin the fixed tab bar inside the header */
+  .top{backdrop-filter:none;background:var(--bg)}
+  .tabs{position:fixed;z-index:11;left:0;right:0;bottom:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(13,20,22,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line2);padding-bottom:env(safe-area-inset-bottom,0px)}
+  .tab{flex-direction:column;justify-content:center;gap:3px;min-height:64px;padding:6px 4px;font-size:.8rem}
+  .tab svg{width:22px;height:22px}
+  .tab::after{top:-1px;bottom:auto;left:28%;right:28%;border-radius:0 0 3px 3px}
+}
+@media (prefers-reduced-motion:reduce){.tab::after{transition:none}}
+.ptitle{margin:22px 0 2px;font:700 1.75rem/1.15 var(--serif);letter-spacing:-.01em;color:var(--white)}
+.psub{margin:0;color:var(--muted);font-size:.95rem;max-width:70ch}
+.psub b{color:var(--text);font-weight:600}
 /* entry */
 .entry{display:grid;grid-template-columns:minmax(0,1fr) 190px;margin-top:16px;border:1px solid var(--line2);border-radius:var(--r);background:var(--panel);overflow:hidden}
 .eyerow{display:grid;grid-template-columns:92px minmax(0,1fr) 120px 150px}
@@ -190,18 +214,115 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 .empty{padding:28px 16px;color:var(--muted)}
 footer{border-top:1px solid var(--line);margin-top:28px;padding-block:16px 36px;color:var(--muted);font-size:.85rem}
 footer p{margin:4px 0}
+footer [data-tab][hidden]{display:none}
+/* ===== Eye meds ===== */
+.mbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 10px}
+.msearch{flex:1 1 320px;max-width:560px;min-height:52px;border-radius:14px;padding:0 8px 0 16px;background:var(--panel);font-size:1rem}
+.msearch svg{width:20px;height:20px}
+.msearch input{font-size:1.05rem;min-height:48px}
+.xbtn{min-width:44px;min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.xbtn:hover{color:var(--text);background:var(--panel2)}
+.mcount{color:var(--muted);font-size:.9rem}
+.mchips{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:4px}
+.mchips .chip small{font-weight:700;opacity:.65;font-variant-numeric:tabular-nums}
+@media (max-width:900px){.mchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.mchips::-webkit-scrollbar{display:none}}
+.mlist{margin-top:12px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.mlist .grp:first-child{border-top:0}
+.med{border-bottom:1px solid var(--line)}
+.med:last-child{border-bottom:0}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px 16px;cursor:pointer;transition:background .15s}
+.mrow:hover,.mrow[aria-expanded=true]{background:var(--panel)}
+.mrow .nm{font-size:1.05rem}
+.mrow .r1{gap:6px 8px}
+.mgen{grid-column:1;color:var(--muted);font-size:.92rem}
+.mgen i{font-style:normal;color:var(--dim)}
+.msig{grid-column:1;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.92rem;color:var(--text)}
+.msig span{display:inline-flex;gap:6px}
+.msig em{font-style:normal;color:var(--dim);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;align-self:center}
+.mcost{grid-column:2;grid-row:1/span 3;align-self:center;text-align:right;font:600 .95rem var(--mono);color:var(--white);white-space:nowrap;display:flex;align-items:center;gap:10px}
+.mcost .est{color:var(--muted);font:600 .75rem var(--sans);margin-right:4px}
+.mcost.none{color:var(--dim);font:500 .85rem var(--sans)}
+.mrow[aria-expanded=true] .chev{transform:rotate(90deg);color:var(--text)}
+@media (max-width:560px){.mrow{grid-template-columns:minmax(0,1fr)}.mcost{grid-column:1;grid-row:auto;justify-content:space-between;text-align:left}}
+.t-g{color:var(--good);border-color:rgba(95,217,154,.4)} .t-pf{color:var(--text)} .t-disc{color:var(--bad);border-color:rgba(255,122,133,.35)} .t-cmp{color:var(--accent);border-color:rgba(242,181,68,.35)}
+.mdet{padding:4px 16px 16px;background:var(--panel)}
+.mdet .dl{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.alt{display:block;color:var(--muted);font-size:.85rem}
+.rxbox{margin-top:14px;padding:12px;border:1px solid var(--line2);border-radius:12px;background:var(--bg)}
+.rxbox .pills label{min-height:44px;padding:0 16px}
+.rxline{margin:10px 0 0;font:.95rem var(--mono);color:var(--white);word-break:break-word}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px}
+.links a{display:inline-flex;align-items:center;min-height:44px;color:var(--text);text-underline-offset:3px}
+.links a:hover{color:var(--accent)}
+.mempty{padding:24px 16px;color:var(--muted)}
+.mempty .btn{margin-top:10px}
+/* ===== ToriTrack ===== */
+.ttset{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:14px 0 12px;color:var(--muted);font-size:.9rem}
+.ttset > span{display:inline-flex;align-items:center;gap:8px}
+.ttcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:899px){.ttcols{grid-template-columns:minmax(0,1fr)}.ttcard[hidden]{display:none}}
+.ttcard{border:1px solid var(--line2);border-radius:var(--r);background:var(--panel);overflow:hidden}
+.tthead{display:flex;align-items:baseline;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.tthead h3{margin:0;font-size:1.35rem;letter-spacing:-.02em}
+.tthead span{color:var(--muted);font-weight:600}
+.tthead .src{margin-left:auto;font-size:.82rem;font-weight:600;color:var(--accent);text-align:right}
+.ttf{padding:10px 16px;border-bottom:1px solid var(--line)}
+.ttf:focus-within{background:var(--panel2)}
+.ttf label,.ttf .lab{display:block;font-size:.82rem;color:var(--muted)}
+.ttf .pills label{display:inline-flex;font-size:.9rem;color:var(--text)}
+.ttf .pills input:checked+label{color:var(--ink)}
+.ttf .rxin{font-size:1.1rem}
+.ttf .hintl{display:block;font-size:.8rem;color:var(--dim)}
+.rotrow{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:12px;align-items:center}
+.rotin{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.rotin input{width:84px;min-height:44px;border:1px solid var(--line2);border-radius:999px;background:var(--bg);color:var(--white);font:600 1.05rem var(--mono);text-align:center}
+.rotin input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lars{margin:8px 0 0;font-size:.82rem;color:var(--muted)}
+.lars b{color:var(--accent)}
+.dia{width:104px;height:104px}
+.dia .ring{fill:var(--bg);stroke:var(--line2);stroke-width:2}
+.dia .ref{stroke:var(--dim);stroke-width:2;stroke-dasharray:3 4}
+.dia .mark{stroke:var(--accent);stroke-width:4;stroke-linecap:round}
+.dia .arc{fill:none;stroke:var(--accent);stroke-width:1.6;opacity:.7}
+.dia .mk{transition:transform .25s}
+@media (prefers-reduced-motion:reduce){.dia .mk{transition:none}}
+.ttres{padding:14px 16px 16px}
+.ttres .k{margin:0;font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.ttres .big{margin:2px 0 0;font:800 1.7rem/1.2 var(--mono);color:var(--white);letter-spacing:-.01em}
+.ttres .exact{margin:2px 0 0;color:var(--muted);font:.9rem var(--mono)}
+.verdict{display:flex;align-items:flex-start;gap:10px;margin-top:12px;padding:10px 12px;border-radius:12px;border:1px solid}
+.verdict.ok{color:var(--good);border-color:rgba(95,217,154,.4);background:rgba(95,217,154,.08)}
+.verdict.no{color:var(--warn);border-color:rgba(255,178,122,.45);background:rgba(255,178,122,.08)}
+.verdict p{margin:0;color:var(--text);font-size:.9rem}
+.verdict strong{display:block;font-size:.98rem}
+.verdict.ok strong{color:var(--good)} .verdict.no strong{color:var(--warn)}
+.deltas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.deltas div{padding:8px 10px;border:1px solid var(--line2);border-radius:10px;background:var(--bg)}
+.deltas dt{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.deltas dd{margin:0;font:600 1rem var(--mono);color:var(--white)}
+.deltas .over dd{color:var(--warn)}
+.ttempty{padding:16px;color:var(--muted)}
+.ttempty .e{color:var(--bad)}
+.usett{margin-top:10px;background:transparent;color:var(--text);border:1px solid var(--line2)}
+.usett:hover{border-color:var(--accent);color:var(--white)}
 </style>
 </head>
 <body>
 <a class="skip" href="#cols">Skip to lens results</a>
 <header class="top">
   <div class="wrap">
-    <div class="brand"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>CL Rx Converter</div>
+    <div class="brand"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Optometry Tools</div>
+    <nav class="tabs" role="tablist" aria-label="Tools">
+      <button class="tab" role="tab" type="button" id="t-cl" aria-controls="p-cl" aria-selected="true"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.5 15.5c1.8 1.6 4 2.5 6.5 2.5s4.7-.9 6.5-2.5"/></svg>Contact lenses</button>
+      <button class="tab" role="tab" type="button" id="t-meds" aria-controls="p-meds" aria-selected="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><path d="M12 2.7l5.7 5.8a8 8 0 1 1-11.4 0z"/></svg>Eye meds</button>
+      <button class="tab" role="tab" type="button" id="t-tt" aria-controls="p-tt" aria-selected="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/><path d="M12 12V7"/></svg>ToriTrack</button>
+    </nav>
     <div class="priv"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Nothing typed leaves this page</span></div>
   </div>
 </header>
 
 <main class="wrap">
+<section id="p-cl" role="tabpanel" aria-labelledby="t-cl">
   <section class="entry" aria-label="Prescription">
     <div>
       <div class="eyerow">
@@ -246,12 +367,37 @@ footer p{margin:4px 0}
 
   <div class="switch" id="switch" role="group" aria-label="Eye"></div>
   <div class="cols" id="cols" tabindex="-1"></div>
+</section>
+
+<section id="p-meds" role="tabpanel" aria-labelledby="t-meds" hidden>
+  <h2 class="ptitle">Eye meds</h2>
+  <p class="psub">Brand, generic, usual sig, sizes and est. cost from the ODspecs med tables. Tap a drug for a Rx line to copy.</p>
+  <div class="mbar">
+    <label class="search msearch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr">Search brand, generic or class</span><input type="search" id="mq" placeholder="Search brand, generic or class" autocomplete="off" spellcheck="false"><button class="xbtn" id="mqx" type="button" aria-label="Clear search" hidden><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></label>
+    <span class="mcount" id="mcount" aria-live="polite"></span>
+  </div>
+  <div class="mchips" id="mchips" role="group" aria-label="Drug group"></div>
+  <div class="mlist" id="mlist"></div>
+</section>
+
+<section id="p-tt" role="tabpanel" aria-labelledby="t-tt" hidden>
+  <h2 class="ptitle">ToriTrack</h2>
+  <p class="psub">Over-refract over a toric trial lens, note how far it rotated, and get the new lens power. Same math as CooperVision OptiExpert: the over-refraction is vertexed to the eye, crossed with the lens, and the axis moves by <b>LARS</b>.</p>
+  <div class="ttset" id="ttset">
+    <span><label for="tt-vd">Vertex (mm)</label><input id="tt-vd" class="vin" type="text" inputmode="decimal" value="12"></span>
+    <span>Glasses Rx fills in from the Contact lenses tab. You can change it here.</span>
+  </div>
+  <div class="switch" id="ttswitch" role="group" aria-label="Eye"></div>
+  <div class="ttcols" id="tt-cols" tabindex="-1"></div>
+</section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p><strong style="color:var(--text)">Starting trial lens tool for personal clinical use. The fitting doctor verifies the final prescription on eye.</strong></p>
-    <p>Lens data from <a href="https://odspecs.com/" target="_blank" rel="noopener noreferrer">ODspecs</a>, corrected with manufacturer values where they disagree, checked 19 Nov 2026. Multifocal ADDs follow each maker's fitting guide. Yearly prices are rough estimates for both eyes from US retailer prices (Nov 2026). Target base curve comes from the average K table (40.00–47.00 D → 8.9–8.3 mm).</p>
+    <p><strong style="color:var(--text)">Chairside tools for personal clinical use. The doctor verifies every prescription.</strong></p>
+    <p data-tab="t-cl">Lens data from <a href="https://odspecs.com/" target="_blank" rel="noopener noreferrer">ODspecs</a>, corrected with manufacturer values where they disagree, checked 19 Nov 2026. Multifocal ADDs follow each maker's fitting guide. Yearly prices are rough estimates for both eyes from US retailer prices (Nov 2026). Target base curve comes from the average K table (40.00–47.00 D → 8.9–8.3 mm).</p>
+    <p data-tab="t-meds" hidden>Drug list, sig, sizes and prices from the <a href="https://www.odspecs.com/medtable.html" target="_blank" rel="noopener noreferrer">ODspecs med tables</a>, copied <span id="mdate"></span>. Costs are ODspecs' listed retail prices (mostly GoodRx) and are estimates. Sigs are typical starting doses; check the package insert.</p>
+    <p data-tab="t-tt" hidden>Checked against CooperVision OptiExpert ToriTrack on 29 cases (Dec 2026). "Agrees with glasses Rx" means sphere and cylinder are each within 1.50 D of the glasses Rx and the axis within 30°, the same limits OptiExpert gave on those cases.</p>
   </div>
 </footer>
 
@@ -742,6 +888,43 @@ function nearestBC(bc, mm) {
   return best;
 }
 
+/* ---------- ToriTrack: new toric lens from trial lens + over-refraction + rotation ---------- */
+// Power vectors (M, J0, J45): adding two vectors combines obliquely crossed cylinders exactly.
+const toVec = (s, c, a) => { const r = a * Math.PI / 90; return { M: s + c / 2, J0: -c / 2 * Math.cos(r), J45: -c / 2 * Math.sin(r) }; };
+function fromVec(v) {
+  const c = -2 * Math.hypot(v.J0, v.J45);
+  const a = Math.atan2(v.J45, v.J0) * 90 / Math.PI;
+  return { sph: v.M - c / 2, cyl: c, ax: ((a % 180) + 180) % 180 };
+}
+const minusCyl = r => r.cyl > 0 ? { sph: r.sph + r.cyl, cyl: -r.cyl, ax: r.ax + 90 } : { sph: r.sph, cyl: r.cyl || 0, ax: r.cyl ? r.ax : 180 };
+// Matches CooperVision OptiExpert ToriTrack on 25 test cases (Dec 2026):
+// lens on eye = labeled axis − rotation (clockwise/left) or + rotation (counter-clockwise/right);
+// over-refraction is vertexed to the cornea per meridian, then added as crossed cylinders;
+// LARS: the new lens axis = resulting axis + rotation (left) or − rotation (right).
+// "Agrees with glasses Rx" (inferred from those cases): sphere and cylinder each within 1.50 D of the
+// glasses Rx as written (not vertexed), axis within 30°. The axis is not checked when either cylinder is under 0.25 D.
+function toriTrack({ spec, lens, or, rot, dir, dmm }) {
+  const L = minusCyl(lens), O = minusCyl(or), sign = dir === 'ccw' ? -1 : 1;
+  const m1 = vtx(O.sph, dmm), m2 = vtx(O.sph + O.cyl, dmm);
+  const sum = [toVec(L.sph, L.cyl, L.ax - sign * rot), toVec(m1, m2 - m1, O.ax)].reduce((a, b) => ({ M: a.M + b.M, J0: a.J0 + b.J0, J45: a.J45 + b.J45 }));
+  const r = fromVec(sum), flat = Math.abs(r.cyl) < 0.005;
+  const exact = { sph: r.sph, cyl: flat ? 0 : r.cyl, ax: flat ? 180 : axNorm(r.ax + sign * rot) };
+  const r25 = x => { const v = Math.round(x * 4) / 4; return v === 0 ? 0 : v; };
+  const rounded = { sph: r25(exact.sph), cyl: r25(exact.cyl), ax: exact.ax };
+  if (rounded.cyl === 0) rounded.ax = 180;
+  let check = null;
+  if (spec) {
+    const S = minusCyl(spec);
+    const dS = exact.sph - S.sph, dC = exact.cyl - S.cyl;
+    const axOk = Math.abs(exact.cyl) < 0.25 || Math.abs(S.cyl) < 0.25;
+    const dA = axOk ? 0 : axDiff(exact.ax, axNorm(S.ax));
+    // Compared at the 2 decimals shown, so -3.0001 vs -1.50 counts as exactly 1.50.
+    const in150 = d => Math.abs(Math.round(d * 100)) <= 150;
+    check = { dS, dC, dA, axSkipped: axOk, ok: in150(dS) && in150(dC) && dA <= 30 };
+  }
+  return { exact, rounded, onEye: { ...r, ax: flat ? 180 : axNorm(r.ax) }, check };
+}
+
 /* ---------- Formatting ---------- */
 const MINUS = '−';
 function fD(x, dec = 2, ascii = false) {
@@ -756,7 +939,7 @@ function rxStr(sph, cyl, ax, ascii) {
   return cyl ? `${s} ${fD(cyl, 2, ascii)} x ${pad(ax)}` : `${s} DS`;
 }
 
-return { P, ADD, ADD_FLAGS, GUIDE_OF, rq, vtx, convert, powers, matchProduct, matchesFor, analyze, analyzeEye, rank, fD, rxStr, pad, axNorm, A10, LIM, parseRx, parseAdd, parseK, targetBC, bcList, nearestBC };
+return { P, ADD, ADD_FLAGS, GUIDE_OF, rq, vtx, convert, powers, matchProduct, matchesFor, analyze, analyzeEye, rank, fD, rxStr, pad, axNorm, A10, LIM, parseRx, parseAdd, parseK, targetBC, bcList, nearestBC, toriTrack, axDiff };
 })();
 if (typeof module !== 'undefined') module.exports = E;
 </script>
@@ -972,7 +1155,8 @@ function details(row, r) {
       <div><dt>Yearly price, both eyes (est.)</dt><dd>${esc(priceText(p, true))}</dd></div>
     </dl>${mf}${bothEyes(row, r)}
     ${notes.length ? `<ul class="notes">${notes.map(t => `<li class="${/UNVERIFIED|isagree/.test(t) ? 'w' : ''}">${esc(t)}</li>`).join('')}</ul>` : ''}
-    <div class="copyrow"><button class="btn" type="button" data-copy="${esc(line)}">${svg('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>')}Copy</button><span class="preview">${esc(line)}</span><span class="copied" aria-live="polite"></span></div></div>`;
+    <div class="copyrow"><button class="btn" type="button" data-copy="${esc(line)}">${svg('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>')}Copy</button><span class="preview">${esc(line)}</span><span class="copied" aria-live="polite"></span></div>
+    ${m.cyl ? `<button class="btn usett" type="button" data-tori="${r.eye}" data-sph="${m.sph}" data-cyl="${m.cyl}" data-ax="${m.ax}" data-name="${esc(p.nm)}">${svg('<path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/>')}Use as ToriTrack trial lens</button>` : ''}</div>`;
 }
 function lensRow(row, r) {
   const p = row.p, m = row.m, key = `${r.eye}:${p.id}`, open = state.open.has(key);
@@ -1103,6 +1287,7 @@ function toggle(row) {
 }
 $('#cols').addEventListener('click', e => {
   const c = e.target.closest('[data-copy]'); if (c) { copyText(c.dataset.copy, c.parentElement.querySelector('.copied')); return; }
+  const t = e.target.closest('[data-tori]'); if (t) { window.OT.useTrial(t.dataset.tori, { sph: +t.dataset.sph, cyl: +t.dataset.cyl, ax: +t.dataset.ax }, t.dataset.name); return; }
   if (e.target.closest('a,.det')) return;
   const row = e.target.closest('.row'); if (row) toggle(row);
 });
@@ -1111,6 +1296,443 @@ $('#cols').addEventListener('keydown', e => {
   if (row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(row); }
 });
 render();
+})();
+
+/* Eye meds: generated by scripts/meds_import.py from ODspecs med tables (2 Dec 2026). Do not edit by hand; re-run the import. */
+const MEDS_DATE = "2 Dec 2026";
+const MEDS = [{"n":"Alaway","cls":"Combination","gen":"ketotifen 0.025%, 0.035%","sig":"bid","qty":"10ml","cost":"12.50","tags":["g","otc"],"grp":["Allergy"],"md":"alaway.html","gx":"alaway","po":false},
+{"n":"Alocril","cls":"Mast Cell Stabilizer","gen":"nedocromil sodium 2.0%","sig":"bid","qty":"5ml","cost":"250.00","tags":[],"grp":["Allergy"],"md":"alocril.html","gx":"alocril","po":false},
+{"n":"Alomide","cls":"Mast Cell Stabilizer","gen":"lodoxamide tromethamine 0.1%","sig":"qid","qty":"10ml","cost":"225.94","tags":[],"grp":["Allergy"],"md":"alomide.html","gx":"alomide","po":false},
+{"n":"Alrex","cls":"Steroid","gen":"loteprednol etabonate 0.2%","sig":"qid","qty":"5, 10ml","cost":"141.00 / 5ml","tags":["g"],"grp":["Allergy","Steroid"],"md":"alrex.html","gx":"alrex","po":false,"alt":["293.10 / 5ml"]},
+{"n":"Bepreve","cls":"Combination","gen":"bepotastine besilate 1.5%","sig":"bid","qty":"5, 10ml","cost":"93.00 / 5ml","tags":[],"grp":["Allergy"],"md":"bepreve.html","gx":"bepreve","po":false},
+{"n":"Crolom","cls":"Mast Cell Stabilizer","gen":"cromolyn sodium 4.0%","sig":"qid","qty":"10, 15ml","cost":"26.00 / 10ml","tags":["g"],"grp":["Allergy"],"md":"crolom.html","gx":"crolom","po":false},
+{"n":"Elestat","cls":"Combination","gen":"epinastine HCL 0.05%","sig":"bid","qty":"5ml","cost":"53.00 / 5ml","tags":["g"],"grp":["Allergy"],"md":"elestat.html","gx":"elestat","po":false},
+{"n":"Lastacaft","cls":"Combination","gen":"alcaftadine 0.25%","sig":"qd","qty":"3ml","cost":"262.00","tags":["otc"],"grp":["Allergy"],"md":"lastacaft.html","gx":"lastacaft","po":false},
+{"n":"Lotemax ointment","cls":"steroid","gen":"loteprednol etabonate 0.5%","sig":"qid","qty":"3.5 gm tube","cost":"250.63","tags":[],"grp":["Allergy","Steroid"],"md":"lotemaxointment.html","gx":"lotemax-gel","po":false},
+{"n":"Optivar","cls":"Combination","gen":"azelastine HCL 0.05%","sig":"bid","qty":"6ml","cost":"29.00","tags":["g"],"grp":["Allergy"],"md":"optivar.html","gx":"optivar","po":false},
+{"n":"Pataday Once Daily Relief","cls":"Combination","gen":"olopatadine HCL 0.2%","sig":"qd","qty":"2.5ml","cost":"17.50","tags":["g","otc"],"grp":["Allergy"],"md":"pataday.html","gx":"pataday","po":false},
+{"n":"Pataday Twice Daily Relief","cls":"Combination","gen":"olopatadine HCL 0.1%","sig":"bid","qty":"5ml","cost":"15.00","tags":["g","otc"],"grp":["Allergy"],"md":"patanol.html","gx":"patanol","po":false},
+{"n":"Pataday Extra Strength Once Daily Relief","cls":"Combination","gen":"olopatadine HCL 0.7%","sig":"qd","qty":"2.5ml","cost":"493.00","tags":["otc"],"grp":["Allergy"],"md":"pazeo.html","gx":"pazeo","po":false},
+{"n":"Zaditor","cls":"Combination","gen":"ketotifen 0.025%","sig":"bid","qty":"5ml","cost":"8.50","tags":["g","otc"],"grp":["Allergy"],"md":"zaditor.html","gx":"zaditor","po":false},
+{"n":"Zerviate","cls":"Antihistamine","gen":"cetirizine 0.24%","sig":"bid","qty":"5ml, 7.5ml, 30 0.2 mL units","cost":"150.00 (30 unit)","tags":[],"grp":["Allergy"],"md":"Zerviate.html","gx":"zerviate","po":false},
+{"n":"Opcon-A / Naphcon-A / Visine-A","cls":"","gen":"naphazoline 0.025% / pheniramine 0.3%","sig":"qid","qty":"0.5 fl. oz.","cost":"7.00","tags":["g","otc"],"grp":["Allergy"],"md":"opcona.html","gx":null,"po":false},
+{"n":"AzaSite","cls":"","gen":"azithromycin 1%","sig":"bid x 2d then qd x 5d","qty":"2.5ml","cost":"224.00","tags":[],"grp":["Anti-infective"],"md":"azasite.html","gx":"azasite","po":false},
+{"n":"Bacitracin (ung)","cls":"","gen":"500 units bacitracin per gram","sig":"ung tid x 7d","qty":"1gm, 3.5gm","cost":"122.00/3.5g","tags":["g"],"grp":["Anti-infective"],"md":"bacitacin.html","gx":"bacitracin","po":false},
+{"n":"Besivance","cls":"","gen":"besifloxacin 0.6%","sig":"tid x 7d","qty":"5ml","cost":"241.45","tags":[],"grp":["Anti-infective"],"md":"besivance.html","gx":"besivance","po":false},
+{"n":"Ciloxan","cls":"","gen":"ciprofloxacin HCL 0.3%","sig":"q15min x 6hr, then q30min 1st day / then qhr x 1dy, then q4hr to 14d (ulcer)","qty":"2.5, 5, 10ml","cost":"23.83/5ml","tags":["g"],"grp":["Anti-infective"],"md":"ciloxan.html","gx":"ciloxan","po":false},
+{"n":"Ciloxan (ung)","cls":"","gen":"ciprofloxacin HCL 0.3%","sig":"ung 1-3x/d","qty":"3.5 gm tube","cost":"277.77","tags":["disc"],"grp":["Anti-infective"],"md":"ciloxanung.html","gx":"ciloxan","po":false},
+{"n":"Fortisite","cls":"","gen":"tobramycin 1.5%, vancomycin 5%","sig":"q15min x 1hr, then qh 1st day / then q1or2hr till resolved","qty":"7ml","cost":"299.00","tags":[],"grp":["Anti-infective"],"md":"fortisite.html","gx":null,"po":false},
+{"n":"Ilotycin (ung)","cls":"","gen":"erythromycin 0.5%","sig":"ung bid-qid","qty":"3.5 gm tube","cost":"19.11","tags":["g"],"grp":["Anti-infective"],"md":"erythromycin.html","gx":"erythromycin","po":false},
+{"n":"Garamycin","cls":"","gen":"gentamicin 0.3%","sig":"qid x 7-10d","qty":"5ml, 15ml","cost":"26.79","tags":["g"],"grp":["Anti-infective"],"md":"garamycin.html","gx":"gentamicin","po":false},
+{"n":"Ocuflox","cls":"","gen":"ofloxacin 0.3%","sig":"q2-4 hr x 2d, qid next 5d","qty":"5, 10ml","cost":"15.00/5ml","tags":["g"],"grp":["Anti-infective"],"md":"ocuflox.html","gx":"ocuflox","po":false},
+{"n":"Neosporin","cls":"","gen":"neomycin, polymyxin b, gramicidin","sig":"qid x 7-10d","qty":"10ml","cost":"41.00","tags":["g"],"grp":["Anti-infective"],"md":"neosporin.html","gx":"neomycin-polymyxin-b-gramicidin","po":false},
+{"n":"Polysporin (Polycin ung)","cls":"","gen":"bacitracin zinc, polymixin b","sig":"q 3-4hr x 7d (or often qhs)","qty":"3.5 gm","cost":"27.00","tags":["g"],"grp":["Anti-infective"],"md":"polysporin.html","gx":"polycin","po":false},
+{"n":"Polytrim","cls":"","gen":"trimethoprim 0.1% polymixin b","sig":"q 3hr","qty":"10ml","cost":"17.99","tags":["g"],"grp":["Anti-infective"],"md":"polytrim.html","gx":"polytrim","po":false},
+{"n":"Quixin","cls":"","gen":"levofloxacin 0.5%","sig":"q2hr x 2d, q4hr x 5d","qty":"5ml","cost":"75.00","tags":["g"],"grp":["Anti-infective"],"md":"quixin.html","gx":"quixin","po":false},
+{"n":"Tobrex","cls":"","gen":"tobramycin 0.3%","sig":"q 4hr","qty":"5ml","cost":"14.00","tags":["g"],"grp":["Anti-infective"],"md":"tobrex.html","gx":"tobrex","po":false},
+{"n":"Tobrex (ung)","cls":"","gen":"tobramycin 0.3%","sig":"ung bid or tid","qty":"3.5 gm tube","cost":"283.00","tags":[],"grp":["Anti-infective"],"md":"tobrexung.html","gx":"tobrex","po":false},
+{"n":"Fortified Vancomycin","cls":"","gen":"vancomycin 5%","sig":"qhr 1st day then adjust","qty":"10ml/500mg","cost":"866.38","tags":["g"],"grp":["Anti-infective"],"md":"vancomycin.html","gx":"vancomycin","po":false},
+{"n":"Vigamox","cls":"","gen":"moxifloxacin 0.5%","sig":"tid x 7 d","qty":"3ml","cost":"21.00","tags":["g"],"grp":["Anti-infective"],"md":"vigamox.html","gx":"vigamox","po":false},
+{"n":"Zymaxid","cls":"","gen":"gatifloxacin 0.5%","sig":"q2-3 hr, qid","qty":"5ml/2.5ml","cost":"38.00","tags":["g"],"grp":["Anti-infective"],"md":"zymaxid.html","gx":"zymaxid","po":false},
+{"n":"Natacyn","cls":"Anti-fungal","gen":"natamycin 5%","sig":"q1-2hrx3d then q2-3hr","qty":"15ml","cost":"956.00","tags":[],"grp":["Anti-infective"],"md":"natacyn.html","gx":"natacyn","po":false},
+{"n":"Famvir","cls":"","gen":"famciclovir","sig":"500mg po tid x 7d, zoster / 250mg po tid x 7d, simplex","qty":"125, 250, 500mg","cost":"28.00/21tab/500mg","tags":["g"],"grp":["Anti-viral","Oral"],"md":"famvir.html","gx":"famvir","po":true,"alt":["34.00 / 21 / 500mg"]},
+{"n":"Valtrex","cls":"","gen":"valacyclovir","sig":"1000mg po tid x 7d, zoster / 500mg po tid x 7d, simplex","qty":"500mg, 1g","cost":"30.00 / 30 / 1g","tags":["g"],"grp":["Anti-viral","Oral"],"md":"valtrex.html","gx":"valtrex","po":true},
+{"n":"Viroptic","cls":"","gen":"trifluridine 1.0%","sig":"q 2hr x 24-48hr then qid","qty":"7.5ml","cost":"135.00","tags":["g"],"grp":["Anti-viral"],"md":"viroptic.html","gx":"viroptic","po":false},
+{"n":"Zirgan (gel)","cls":"","gen":"ganciclovir 0.15%","sig":"1gt 5x/d then tidx7d","qty":"5gm tube","cost":"463.00","tags":[],"grp":["Anti-viral"],"md":"zirgan.html","gx":"zirgan","po":false},
+{"n":"Zovirax","cls":"","gen":"acyclovir","sig":"800mg po 5x/d zoster x 7d / 400mg po 5x/d simplex x 7d","qty":"200, 400, 800mg","cost":"24.78/30tab/400mg","tags":["g"],"grp":["Anti-viral","Oral"],"md":"zovirax.html","gx":"zovirax","po":true,"alt":["24.26/60tab/400mg"]},
+{"n":"Blephamide","cls":"","gen":"sulfacetamide 10% + prednisolone acetate 0.2%","sig":"q4hr","qty":"5, 10ml","cost":"180.00/5ml","tags":["g"],"grp":["Antibiotic + steroid"],"md":"blephamide.html","gx":"blephamide","po":false},
+{"n":"Cortisporin","cls":"","gen":"neomycin 0.35%, polymyxin B + hydrocortisone 1%","sig":"q3-4hr","qty":"7.5ml","cost":"156.33","tags":["g"],"grp":["Antibiotic + steroid"],"md":"cortisporin.html","gx":"cortisporin","po":false},
+{"n":"Maxitrol","cls":"","gen":"neomycin 0.35%, polymyxin B + dexamethasone 0.1%","sig":"qhr","qty":"2.5, 5ml","cost":"22.5/5ml","tags":["g"],"grp":["Antibiotic + steroid"],"md":"maxitrol.html","gx":"maxitrol","po":false},
+{"n":"Maxitrol (ung)","cls":"","gen":"neomycin 0.35%, polymyxin B + dexamethasone 0.1%","sig":"ung tid or qid","qty":"3.5g","cost":"18.00","tags":["g"],"grp":["Antibiotic + steroid"],"md":"maxitrolointment.html","gx":"maxitrol","po":false},
+{"n":"Pred-G","cls":"","gen":"gentamicin sulfate 0.3% + prednisolone acetate 1%","sig":"qhr then 2-4x/dy","qty":"5ml","cost":"182.00","tags":[],"grp":["Antibiotic + steroid"],"md":"predg.html","gx":"pred-g","po":false},
+{"n":"Pred-G (ung)","cls":"","gen":"gentamicin sulfate 0.3% + prednisolone acetate 1%","sig":"ung 1-3x/dy","qty":"3.5g","cost":"182.00","tags":[],"grp":["Antibiotic + steroid"],"md":"pred-g-ointment.html","gx":"pred-g","po":false},
+{"n":"Tobradex","cls":"","gen":"tobramycin 0.3% + dexamethasone 0.1%","sig":"q4-6 hrs","qty":"2.5, 5, 10ml","cost":"37.00/5ml","tags":["g"],"grp":["Antibiotic + steroid"],"md":"tobradex.html","gx":"tobradex","po":false},
+{"n":"Tobradex ST","cls":"","gen":"tobramycin 0.3% + dexamethasone 0.05%","sig":"q4-6 hrs","qty":"2.5, 5, 10ml","cost":"149.00/5ml","tags":[],"grp":["Antibiotic + steroid"],"md":"tobradexst.html","gx":"tobradex-st","po":false},
+{"n":"Tobradex (ung)","cls":"","gen":"tobramycin 0.3% + dexamethasone 0.1%","sig":"ung tid or qid","qty":"3.5 gm tube","cost":"289.11","tags":["g"],"grp":["Antibiotic + steroid"],"md":"tobradexung.html","gx":"tobradex","po":false},
+{"n":"Vasocidin","cls":"","gen":"sulfacetamide 10% + prednisolone phosphate 0.23%","sig":"q4hr","qty":"5ml","cost":"21.44","tags":["g"],"grp":["Antibiotic + steroid"],"md":"vasocidin.html","gx":"vasocidin","po":false},
+{"n":"Zylet","cls":"","gen":"tobramycin 0.3% + loteprednol etabonate 0.5%","sig":"q4-6 hr","qty":"2.5, 5, 10ml","cost":"349.00/5ml","tags":["g"],"grp":["Antibiotic + steroid"],"md":"zylet.html","gx":"zylet","po":false},
+{"n":"Latisse","cls":"prostaglandin analog","gen":"bimatoprost 0.03%","sig":"1 gt qhs","qty":"3ml, 5ml(generic)","cost":"180.00/5ml","tags":["g"],"grp":["Cosmetic","Misc"],"md":"latisse.html","gx":"latisse","po":false,"alt":["136.00/5ml"]},
+{"n":"Lumify","cls":"alpha-2 agonist","gen":"brimonidine 0.025%","sig":"1 gt q 6-8 hr","qty":"2.5, 7.5ml","cost":"25.00/2.5ml","tags":["otc"],"grp":["Cosmetic","Misc"],"md":"lumify.html","gx":"lumify","po":false,"alt":["15.74/2.5ml"]},
+{"n":"Upneeq","cls":"alpha agonist","gen":"oxymetazoline HCL 0.1%","sig":"qd","qty":"30/bx","cost":"155.00 / box","tags":[],"grp":["Cosmetic","Misc"],"md":"upneeq.html","gx":"upneeq","po":false,"alt":["223.00 / box"]},
+{"n":"Atropine (myopia control)","cls":"","gen":"atropine sulfate 0.025% to 0.05%","sig":"qhs","qty":"3.5, 5ml","cost":"45.00/3.5ml","tags":["g"],"grp":["Cycloplegic"],"md":"atropine.html","gx":null,"po":false},
+{"n":"Atropine (cycloplegia etc.)","cls":"","gen":"atropine sulfate 0.5%, 1%, 2%","sig":"bid or qhs","qty":"2,5,15ml","cost":"42.00/1%/5ml","tags":["g"],"grp":["Cycloplegic"],"md":"atropine_cycloplegia.html","gx":"atropine","po":false},
+{"n":"Atropine OSRX ® Prepared","cls":"","gen":"atropine sulfate 0.01%, 0.025%, 0.05%","sig":"qhs","qty":"3.5ml","cost":"45.00/3.5ml","tags":["cmp"],"grp":["Cycloplegic"],"md":"atropineosrx_prepared.html","gx":null,"po":false},
+{"n":"Atropine Ung","cls":"","gen":"atropine sulfate 1%","sig":"bid","qty":"3.5gm","cost":null,"tags":["disc","g"],"grp":["Cycloplegic"],"md":"atropineung.html","gx":null,"po":false},
+{"n":"Cyclogyl","cls":"","gen":"cyclopentolate 0.5%, 1%, 2%","sig":"bid","qty":"2, 5, 15ml","cost":"42.00/1%/15ml","tags":["g"],"grp":["Cycloplegic"],"md":"cyclogyl.html","gx":"cyclogyl","po":false},
+{"n":"Mydriacyl","cls":"","gen":"tropicamide 0.5, 1%","sig":"1 or 2gtt","qty":"2, 3, 15ml","cost":"33.00/1%/15ml","tags":["g"],"grp":["Cycloplegic"],"md":"tropicamide.html","gx":"mydriacyl","po":false},
+{"n":"Paremyd","cls":"","gen":"hydroxyamphetamine1%/tropicamide0.25%","sig":"1 or 2gtt","qty":"15ml","cost":null,"tags":["disc","g"],"grp":["Cycloplegic"],"md":"paremyd.html","gx":null,"po":false},
+{"n":"Fluress","cls":"","gen":"fluorescein sodium 0.25%/ Benoxinate HCL 0.4%","sig":"1 or 2gtt","qty":"5ml","cost":"43.00","tags":["g"],"grp":["Diagnostic"],"md":"fluress.html","gx":null,"po":false},
+{"n":"Fluor-I-Strip","cls":"","gen":"1 mg fluorescein sodium strip","sig":"Touch moistened tip to lower fornix.","qty":"300 strips / box","cost":"60.00","tags":["g"],"grp":["Diagnostic"],"md":"fluoristrip.html","gx":null,"po":false},
+{"n":"Lissamine Green Strip","cls":"","gen":"1.5 mg lissamine green dye / strip","sig":"Touch moistened tip to lower fornix.","qty":"100 strips / box","cost":"25.00","tags":["g"],"grp":["Diagnostic"],"md":"lissamine.html","gx":null,"po":false},
+{"n":"Proparacaine","cls":"","gen":"proparacaine HCL 0.5%","sig":"1-2gtt","qty":"15ml","cost":"25.00","tags":["g"],"grp":["Diagnostic","Misc"],"md":"proparacaine.html","gx":"proparacaine","po":false},
+{"n":"Tetracaine","cls":"","gen":"tetracaine HCL 0.5%","sig":"1-2gtt","qty":"4ml(unit dose), 5ml, 15ml","cost":"75.00 (15ml)","tags":["g"],"grp":["Diagnostic"],"md":"tetracaine.html","gx":null,"po":false},
+{"n":"Cequa","cls":"immunomodulator","gen":"cyclosporine 0.09%","sig":"q 12hr","qty":"0.25 ml (60 vial box)","cost":"645.00 / box(60)","tags":[],"grp":["Dry eye","Misc"],"md":"cequa.html","gx":"cequa","po":false},
+{"n":"Eysuvis","cls":"steroid","gen":"loteprednol etabonate 0.25%","sig":"qid x 2wks","qty":"8.3ml","cost":"534.00","tags":[],"grp":["Dry eye","Steroid"],"md":"eysuvis.html","gx":"eysuvis","po":false,"alt":["500.82"]},
+{"n":"Klarity-C (503-B)","cls":"immunomodulator","gen":"cyclosporine 0.1%","sig":"q 12hr","qty":"5.5 ml (10 bottles/box)","cost":"480.00 / box","tags":["cmp"],"grp":["Dry eye"],"md":"klarity-c.html","gx":null,"po":false},
+{"n":"HYLO night","cls":"lubricant","gen":"petrolatum, parafin, vitamin A","sig":"qhs","qty":"5gm tube","cost":"17.00","tags":["otc"],"grp":["Dry eye"],"md":"hylo.html","gx":null,"po":false},
+{"n":"Miebo","cls":"anti evaporative","gen":"perfluorohexyloctane 100%","sig":"qid","qty":"3 ml","cost":"814.00","tags":[],"grp":["Dry eye"],"md":"miebo.html","gx":"miebo","po":false},
+{"n":"Restasis","cls":"immunomodulator","gen":"cyclosporine 0.05%","sig":"q 12hr","qty":".04ml in .09ml vial 30 or 60 pkg","cost":"94.00 / 30 vials 0.4ml / 610.00 / 5.5ml","tags":["g"],"grp":["Dry eye"],"md":"restasis.html","gx":"restasis","po":false},
+{"n":"Tryptyr","cls":"TRPM8 agonist","gen":"acoltremon 0.03%","sig":"bid","qty":"60 vials / ctn","cost":"918.00 / carton","tags":[],"grp":["Dry eye"],"md":"tryptyr.html","gx":"tryptyr","po":false},
+{"n":"Tyrvaya","cls":"cholinergic agonist","gen":"varenicline 0.06%","sig":"bid","qty":"2 (4.2ml)spray bottles/ctn","cost":"700.00 / carton","tags":[],"grp":["Dry eye"],"md":"tyrvaya.html","gx":"tyrvaya","po":false},
+{"n":"Vevye","cls":"calcineurin inhibitor","gen":"0.1% cyclosporine","sig":"bid","qty":"2 ml","cost":"299.00 ?","tags":[],"grp":["Dry eye"],"md":"vevye.html","gx":"vevye","po":false},
+{"n":"Xiidra","cls":"LFA-1 antagonist","gen":"lifitegrast 5%","sig":"bid","qty":"60/box","cost":"743.00 / 60","tags":[],"grp":["Dry eye"],"md":"xiidra.html","gx":"xiidra","po":false},
+{"n":"Alphagan-P","cls":"alpha-2 agonist","gen":"brimonidine 0.1, 0.15% (0.2%)","sig":"tid or bid(adj)","qty":"5, 10, 15ml","cost":"74.00/15ml","tags":["g","pf"],"grp":["Glaucoma"],"md":"alphaganp.html","gx":"alphagan-p","po":false},
+{"n":"Azopt (suspension)","cls":"cai","gen":"brinzolamide 1%","sig":"tid","qty":"10, 15ml","cost":"153.00/10ml","tags":[],"grp":["Glaucoma"],"md":"azopt.html","gx":"azopt","po":false},
+{"n":"Betagan","cls":"beta blocker","gen":"levobunolol HCL 0.25, 0.5%","sig":"bid or qd","qty":"5, 10, 15ml","cost":"27.12/5ml","tags":["g"],"grp":["Glaucoma"],"md":"betagan.html","gx":"betagan","po":false},
+{"n":"Betoptic-S","cls":"beta blocker","gen":"betaxolol 0.25%","sig":"bid","qty":"5, 10, 15ml","cost":"428.00/10ml","tags":[],"grp":["Glaucoma"],"md":"betoptics.html","gx":"Betoptic-S","po":false},
+{"n":"Combigan","cls":"alpha-2 agonist/beta blocker","gen":"brimonidine0.2%/timolol0.5%","sig":"bid","qty":"5, 10ml","cost":"44.00/5ml","tags":[],"grp":["Glaucoma"],"md":"combigan.html","gx":"combigan","po":false},
+{"n":"Cosopt (and PF)","cls":"cai/beta blocker","gen":"dorzolamide 2%/timolol 0.5%","sig":"bid","qty":"5, 10ml","cost":"12.00/10ml","tags":["g","pf"],"grp":["Glaucoma"],"md":"cosopt.html","gx":"cosopt","po":false},
+{"n":"Diamox","cls":"oral cai","gen":"acetazolamide","sig":"500mg po","qty":"125, 250mg","cost":"14.00/250/30tab","tags":["g"],"grp":["Glaucoma","Oral"],"md":"diamox.html","gx":"diamox","po":true,"alt":["26.00 / 30 / 250mg"]},
+{"n":"Iopidine","cls":"alpha agonist","gen":"apraclonidine 0.5%","sig":"tid","qty":"5, 10ml","cost":"38.00/5ml","tags":["g"],"grp":["Glaucoma"],"md":"iopidine.html","gx":"iopidine","po":false},
+{"n":"Iyuzeh","cls":"prostaglandin","gen":"latanoprost 0.005%","sig":"qpm","qty":"30 pk","cost":"285.00","tags":["pf"],"grp":["Glaucoma"],"md":"iyuzeh.html","gx":"iyuzeh","po":false},
+{"n":"Lumigan","cls":"prostaglandin","gen":"bimatoprost 0.01%,0.03%","sig":"qhs","qty":"2.5, 5, 7.5ml","cost":"290.00/2.5ml","tags":["g"],"grp":["Glaucoma"],"md":"lumigan.html","gx":"lumigan","po":false},
+{"n":"Neptazane","cls":"oral cai","gen":"methazolamide","sig":"50mg po","qty":"25, 50mg tab","cost":"52.00/30/50tab","tags":["g"],"grp":["Glaucoma"],"md":"neptazane.html","gx":"neptazane","po":true},
+{"n":"Ocupress","cls":"beta blocker","gen":"carteolol HCL 1%","sig":"bid","qty":"5, 10, 15ml","cost":"21.00/5ml","tags":["g"],"grp":["Glaucoma"],"md":"ocupress.html","gx":"ocupress","po":false},
+{"n":"Pilocarpine","cls":"cholinergic agonist","gen":"pilocarpine HCL 1%, 2%, 4%","sig":"qid","qty":"15ml","cost":"35.00","tags":["g"],"grp":["Glaucoma"],"md":"pilocarpine.html","gx":"pilocarpine","po":false},
+{"n":"Rhopressa","cls":"rho kinase inhibitor","gen":"netarsudil dimesylate 0.02%","sig":"qpm","qty":"2.5ml","cost":"333.01","tags":[],"grp":["Glaucoma"],"md":"rhopressa.html","gx":"rhopressa","po":false},
+{"n":"Rocklatan","cls":"rho kinase inhibitor/prostaglandin","gen":"netarsudil 0.02%/latanoprost 0.005%","sig":"qpm","qty":"2.5ml","cost":"370.00","tags":[],"grp":["Glaucoma"],"md":"rocklatan.html","gx":"rocklatan","po":false},
+{"n":"Simbrinza","cls":"cai/alpha 2 agonist","gen":"brinzolamide 1%/brimonidine 0.2%","sig":"tid","qty":"8ml","cost":"211.75","tags":[],"grp":["Glaucoma"],"md":"simbrinza.html","gx":"simbrinza","po":false},
+{"n":"Timoptic (and Ocudose)","cls":"beta blocker","gen":"timolol maleate 0.25, 0.5%","sig":"bid or qd","qty":"5, 10, 15ml","cost":"10.00/5ml","tags":["g","pf"],"grp":["Glaucoma"],"md":"timoptic.html","gx":"timoptic","po":false},
+{"n":"Timoptic XE gel","cls":"beta blocker","gen":"timolol maleate 0.25, 0.5%","sig":"qd","qty":"2.5, 5ml","cost":"90.00/0.5%/5ml","tags":["pf"],"grp":["Glaucoma"],"md":"timopticxe.html","gx":"timoptic-xe","po":false},
+{"n":"Travatan z","cls":"prostaglandin","gen":"travoprost 0.004%","sig":"qhs","qty":"2.5 5ml","cost":"38.00 / 2.5ml","tags":["pf"],"grp":["Glaucoma"],"md":"travatan.html","gx":"travatan-z","po":false},
+{"n":"Trusopt (solution)","cls":"cai","gen":"dorzolamide 2.0%","sig":"tid or bid(adj)","qty":"5, 10ml","cost":"18.00 / 10ml","tags":["g"],"grp":["Glaucoma"],"md":"trusopt.html","gx":"trusopt","po":false},
+{"n":"Vyzulta","cls":"prostaglandin / NO donor","gen":"latanoprostene bunod 0.024%","sig":"qhs","qty":"5ml","cost":"248.93","tags":[],"grp":["Glaucoma"],"md":"vyzulta.html","gx":"vyzulta","po":false},
+{"n":"Xalatan","cls":"prostaglandin","gen":"latanoprost 0.005%","sig":"qpm","qty":"2.5ml","cost":"14.00","tags":["g"],"grp":["Glaucoma"],"md":"xalatan.html","gx":"xalatan","po":false},
+{"n":"Xelpros","cls":"prostaglandin","gen":"latanoprost 0.005%","sig":"qpm","qty":"2.5ml","cost":"75.63","tags":["pf"],"grp":["Glaucoma"],"md":"xelpros.html","gx":"xelpros","po":false},
+{"n":"Zioptan","cls":"prostaglandin","gen":"tafluprost 0.0015%","sig":"qhs","qty":"30 90 pk","cost":"54.00","tags":["pf"],"grp":["Glaucoma"],"md":"zioptan.html","gx":"zioptan","po":false},
+{"n":"OSRX® Timolol + Bimatoprost","cls":"beta blocker / prostaglandin analog","gen":"timolol 0.5% / bimatoprost 0.01%","sig":"qpm","qty":"5ml","cost":"20.00","tags":["cmp"],"grp":["Glaucoma"],"md":"timbim.html","gx":null,"po":false},
+{"n":"OSRX® Timolol + Brimonidine + Dorzolamide","cls":"beta blocker / alpha-2 agonist / cai","gen":"timolol 0.5% / brimonidine tartrate 0.1% / dorzolamide 2%","sig":"bid","qty":"5ml","cost":"25.00","tags":["cmp"],"grp":["Glaucoma"],"md":"timobrimodor.html","gx":null,"po":false},
+{"n":"OSRX® Timolol + Brimonidine + Dorzolamide + Bimatoprost","cls":"beta blocker / alpha-2 agonist / cai / prostaglandin analog","gen":"timolol 0.5% / brimonidine tartrate 0.1% / / dorzolamide 2% / bimatoprost 0.01%","sig":"qpm","qty":"5ml","cost":"27.00","tags":["cmp"],"grp":["Glaucoma"],"md":"timbrimdorzbim.html","gx":null,"po":false},
+{"n":"OSRX® Brimonidine + Dorzolamide","cls":"alpha-2 agonist / cai","gen":"brimonidine tartrate 0.1% / dorzolamide 2%","sig":"bid","qty":"5ml","cost":"25.00","tags":["cmp"],"grp":["Glaucoma"],"md":"brimdor.html","gx":null,"po":false},
+{"n":"OSRX® Bimatoprost + Dorzolamide + Timolol","cls":"prostaglandin analog / cai / beta blocker","gen":"bimatoprost 0.01% / dorzolamide 2% / timolol 0.5%","sig":"qpm","qty":"5ml","cost":"25.00","tags":["cmp"],"grp":["Glaucoma"],"md":"bimdortim.html","gx":null,"po":false},
+{"n":"OSRX® Bimatoprost + Brimonidine + Dorzolamide","cls":"beta blocker / alpha-2 agonist / cai","gen":"bimatoprost 0.01% / brimonidine Tartrate 0.1% / dorzolamide 2%","sig":"qam","qty":"5ml","cost":"25.00","tags":["cmp"],"grp":["Glaucoma"],"md":"bimbrimdor.html","gx":null,"po":false},
+{"n":"Betadine 5%","cls":"microbicide","gen":"povidone-iodine 5%","sig":"4-5gtt","qty":"1 oz (30ml)","cost":"20.00","tags":["g"],"grp":["Misc"],"md":"betadine.html","gx":null,"po":false},
+{"n":"Lacrisert","cls":"tear film stabilizer","gen":"hydroxypropyl cellulose","sig":"1 rod qd","qty":"60/bx","cost":"635.55","tags":[],"grp":["Misc"],"md":"lacrisert.html","gx":"Lacrisert","po":false},
+{"n":"Mucomyst compounded","cls":"mucolytic","gen":"acetylcysteine 2-20%","sig":"qid","qty":"4, 10, 30ml","cost":"37.98/20%/30ml","tags":["cmp","g"],"grp":["Misc"],"md":"mucomyst.html","gx":"Mucomyst","po":false},
+{"n":"Muro-128","cls":"hyperosmotic","gen":"sodium chloride 2%, 5% sol/ung","sig":"q 3-4 hr","qty":"15, 30ml / 3.5, 7gm ung","cost":"28.43 / 15ml","tags":["otc"],"grp":["Misc"],"md":"muro.html","gx":null,"po":false},
+{"n":"Oxervate","cls":"recombinant NGF","gen":"cenegermin-bkbj 0.002%","sig":"6x/day x 8 wks","qty":"7 vials / weekly ctn","cost":"29,000.00 / 8ctn","tags":[],"grp":["Misc"],"md":"Oxervate.html","gx":"oxervate","po":false},
+{"n":"phenylephrine","cls":"alpha-1 agonist","gen":"phenylephrine 2.5%, 10%","sig":"1 or 2 gt q3-5 min","qty":"10ml,15ml (2.5%), 5ml, (10%)","cost":"42.00 / 10ml","tags":["g"],"grp":["Misc"],"md":"phenylephrine.html","gx":"phenylephrine","po":false},
+{"n":"Pontocaine (Altacaine)","cls":"topical anesthetic","gen":"tetracaine 0.5%","sig":"1-2 gtt","qty":"15ml, 5ml, 4ml(single use)","cost":"36.00 / 15ml","tags":["g"],"grp":["Misc"],"md":"tetracaine.html","gx":"tetracaine","po":false},
+{"n":"Qlosi","cls":"cholinergic agonist","gen":"pilocarpine HCL 0.4%","sig":"1 gt 2x/day;","qty":"30, 60 vials/ctn","cost":"79.00/30 vials","tags":[],"grp":["Misc","Presbyopia"],"md":"qlosi.html","gx":"qlosi","po":false,"alt":["86.00"]},
+{"n":"Ryzumvi","cls":"alpha 1, 2 antagonist","gen":"phentolamine 0.75%","sig":"1 or 2 gtt","qty":"30 vials / box","cost":"290.00","tags":[],"grp":["Misc"],"md":"ryzumvi.html","gx":null,"po":false},
+{"n":"Yuvezzi","cls":"cholinergic agonist / alpha agonist","gen":"carbachol 2.75% / brimonidine 0.1%","sig":"1gt / day","qty":"30 Vials / box","cost":"79.99 / box","tags":[],"grp":["Misc","Presbyopia"],"md":"yuvezzi.html","gx":"yuvezzi","po":false,"alt":["80.00"]},
+{"n":"Verkazia","cls":"immunomodulator","gen":"0.1% cyclosporine emulsion","sig":"qid","qty":"120/bx","cost":"1880.00 / box","tags":[],"grp":["Misc"],"md":"verkazia.html","gx":"verkazia","po":false},
+{"n":"Vizz","cls":"cholinergic agonist","gen":"aceclidine HCL 1.44%","sig":"2gtt separated by 2 minutes","qty":"25 Vials / box","cost":"79.99","tags":[],"grp":["Misc","Presbyopia"],"md":"vizz.html","gx":"vizz","po":false,"alt":["80.00"]},
+{"n":"Vuity","cls":"cholinergic agonist","gen":"pilocarpine HCL 1.25%","sig":"qd","qty":"2.5ml","cost":"96.00","tags":[],"grp":["Misc","Presbyopia"],"md":"vuity.html","gx":"vuity","po":false,"alt":["80.00"]},
+{"n":"Xdemvy","cls":"chloride channel inhibitor","gen":"lotilaner 0.25%","sig":"bid","qty":"10ml","cost":"2,092.00","tags":[],"grp":["Misc"],"md":"xdemvy.html","gx":"xdemvy","po":false},
+{"n":"Acular","cls":"","gen":"ketorolac tromethamin 0.5%","sig":"qid","qty":"5ml","cost":"21.00 / 5ml","tags":["g"],"grp":["NSAID / pain"],"md":"acular.html","gx":"acular","po":false},
+{"n":"Acular LS","cls":"","gen":"ketorolac tromethamin 0.4%","sig":"qid","qty":"5ml","cost":"44.00 / 5ml","tags":["g"],"grp":["NSAID / pain"],"md":"acularls.html","gx":"acular-ls","po":false},
+{"n":"Acuvail","cls":"","gen":"ketorolac tromethamin 0.45%","sig":"bid","qty":"30 x 0.4ml vial","cost":"354.00","tags":[],"grp":["NSAID / pain"],"md":"acuvail.html","gx":"Acuvail","po":false},
+{"n":"Bromday","cls":"","gen":"bromfenac 0.09%","sig":"qd","qty":"1.7, 2.5, 5ml","cost":"43.00 / 1.7ml","tags":["g"],"grp":["NSAID / pain"],"md":"bromday.html","gx":"bromday","po":false},
+{"n":"BromSite","cls":"","gen":"bromfenac 0.075%","sig":"bid","qty":"5ml","cost":"96.00","tags":["g"],"grp":["NSAID / pain"],"md":"bromsite.html","gx":"Bromsite","po":false},
+{"n":"indomethacin","cls":"","gen":"indomethacin","sig":"75mg er po bid x14d","qty":"25, 50, 75, 75mg","cost":"15.32/ 30/50mg","tags":["g"],"grp":["NSAID / pain","Oral"],"md":"indomethacin.html","gx":"indomethacin","po":true,"alt":["15.30 / 30 / 50mg"]},
+{"n":"Ilevro","cls":"","gen":"nepafenac suspension 0.3%","sig":"qd","qty":"1.7ml, 3ml","cost":"149.00 / 1.7ml","tags":[],"grp":["NSAID / pain"],"md":"ilevro.html","gx":"Ilevro","po":false},
+{"n":"Nevanac","cls":"","gen":"nepafenac suspension 0.1%","sig":"tid","qty":"3ml","cost":"337.06","tags":[],"grp":["NSAID / pain"],"md":"nevanac.html","gx":"nevanac","po":false},
+{"n":"Prolensa","cls":"","gen":"bromfenac 0.07%","sig":"qd","qty":"1.6, 3ml","cost":"342.68 / 3ml","tags":[],"grp":["NSAID / pain"],"md":"prolensa.html","gx":"prolensa","po":false},
+{"n":"Voltaren","cls":"","gen":"diclofenac sodium 0.1%","sig":"qid","qty":"2.5, 5ml","cost":"24.00 / 5ml","tags":["g"],"grp":["NSAID / pain"],"md":"voltaren.html","gx":"voltaren","po":false},
+{"n":"Tylenol #3","cls":"Oral pain","gen":"30mg codeine, 300mg acetaminophen","sig":"1 or 2 q4hr to q6hr","qty":"12-24(typical)","cost":"20.15 / 20","tags":["g"],"grp":["NSAID / pain","Oral"],"md":"tylenol3.html","gx":"tylenol-with-codeine","po":true,"alt":["14.78 / 20"]},
+{"n":"Lortab / Norco","cls":"Oral pain","gen":"5mg hydrocodone / 325 acetaminophen","sig":"1 or 2 po q4hr to q6hr","qty":"5,7.5,10 / 325mg","cost":"23.20 / 20 / 5/325mg","tags":["g"],"grp":["NSAID / pain","Oral"],"md":"lortab.html","gx":"lortab","po":true,"alt":["14.00 / 20 / 5,325mg"]},
+{"n":"Ultracet","cls":"Oral pain","gen":"37.5 mg tramadol / 325 mg acetaminophen","sig":"1 tablet po q4hr to q6hr","qty":"12-24(typical)","cost":"23.00 / 20","tags":["g"],"grp":["NSAID / pain","Oral"],"md":"ultracet.html","gx":"ultracet","po":true,"alt":["24.00 / 20"]},
+{"n":"Ultram","cls":"Oral pain","gen":"tramadol hydrochloride","sig":"25 or 50mg po q4hr to q6hr","qty":"12-24(typical)","cost":"24.00 / 60","tags":["g"],"grp":["NSAID / pain","Oral"],"md":"ultram.html","gx":"ultram","po":true,"alt":["19.00 / 60"]},
+{"n":"Vicodin","cls":"Oral pain","gen":"5mg hydrocodone, 300mg acetaminophen","sig":"1 or 2 q4hr to q6hr","qty":"8-16(typical)","cost":"17.00 / 12","tags":["g"],"grp":["NSAID / pain","Oral"],"md":"vn.html","gx":"vicodin","po":true},
+{"n":"Amoxil","cls":"","gen":"amoxicillin","sig":"500mg po bid or tid x 10d","qty":"250, 500, 875mg","cost":"12.12 / 30 /500mg","tags":["g"],"grp":["Oral"],"md":"amoxil.html","gx":"amoxicillin","po":true},
+{"n":"Augmentin","cls":"","gen":"amoxicillin / clavulanate","sig":"500mg po bid or tid x 10d","qty":"250, 500, 875 mg","cost":"23.00/20/875mg","tags":["g"],"grp":["Oral"],"md":"augmentin.html","gx":"Augmentin","po":true},
+{"n":"azithromycin","cls":"","gen":"azithromycin","sig":"500mg po then 250mg x 4d","qty":"250mg","cost":"12.00 / 6 / 250mg","tags":["g"],"grp":["Oral"],"md":"azithromycin.html","gx":"azithromycin","po":true},
+{"n":"Ceclor","cls":"","gen":"cefaclor","sig":"500mg po q12hr","qty":"250, 500mg, suspn","cost":"42.00 / 30 / 500mg","tags":["g"],"grp":["Oral"],"md":"cefaclor.html","gx":"cefaclor","po":true},
+{"n":"doxycycline","cls":"","gen":"doxycycline","sig":"100mg po bid","qty":"20, 100mg","cost":"41.19 / 20 / 100mg","tags":["g"],"grp":["Oral"],"md":"vibramycin.html","gx":"doxycycline-monohydrate","po":true},
+{"n":"Dynapen","cls":"","gen":"dicloxacillin","sig":"250mg po q6hr","qty":"250 500mg","cost":"40.00 / 30 / 500mg","tags":["g"],"grp":["Oral"],"md":"dynapen .html","gx":"dicloxacillin","po":true},
+{"n":"Keflex","cls":"","gen":"cephalexin","sig":"500mg po q12hr x 5d","qty":"250, 500, 750mg","cost":"17.11 / 20 / 500mg","tags":["g"],"grp":["Oral"],"md":"keflex.html","gx":"keflex","po":true},
+{"n":"prednisone","cls":"","gen":"prednisone","sig":"10-20 mg bid x 5 dy","qty":"5, 10, 20,50mg","cost":"9.55/ 10 / 20mg","tags":["g"],"grp":["Oral","Steroid"],"md":"prednisone.html","gx":"prednisone","po":true,"alt":["9.58/ 10 / 20mg"]},
+{"n":"Septra DS / (Bactrim)","cls":"","gen":"800mg sulfamethoxazole / 160 trimethoprim","sig":"1 tab po q12hr x 10d","qty":"DS 800/160mg","cost":"16.93 / 20","tags":["g"],"grp":["Oral"],"md":"septra.html","gx":"septra","po":true},
+{"n":"Zmax","cls":"","gen":"azithromycin","sig":"single dose po","qty":"1.0 gm","cost":"30.71 / 1g packet","tags":["g"],"grp":["Oral"],"md":"zmax.html","gx":"azithromycin","po":true},
+{"n":"Z-Pak","cls":"","gen":"azithromycin","sig":"2 tabs po then 1tb x 4d","qty":"6 x 250mg","cost":"12.00 / 6 / 250g","tags":["g"],"grp":["Oral"],"md":"zpak.html","gx":"azithromycin","po":true},
+{"n":"Dextenza (insert)","cls":"","gen":"dexamethasone 0.4mg","sig":"1 insert / 30 days","qty":"0.4mg","cost":"630.00","tags":[],"grp":["Steroid"],"md":"dextenza.html","gx":"dextenza","po":false},
+{"n":"Durezol (emulsion)","cls":"","gen":"difluprednate 0.05%","sig":"qid x14 dy, taper","qty":"5 ml","cost":"72.00","tags":["g"],"grp":["Steroid"],"md":"durezol.html","gx":"durezol","po":false},
+{"n":"Flarex (suspension)","cls":"","gen":"fluorometholone acetate 0.1%","sig":"qid, taper","qty":"5 ml","cost":"119.71","tags":[],"grp":["Steroid"],"md":"flarex.html","gx":"flarex","po":false},
+{"n":"FML (suspension)","cls":"","gen":"fluorometholone alcohol 0.1%","sig":"qid-bid, taper","qty":"5,10,15ml","cost":"98.66 / 5ml","tags":["g"],"grp":["Steroid"],"md":"fml.html","gx":"fml","po":false},
+{"n":"FML ointment","cls":"","gen":"fluorometholone alcohol 0.1%","sig":"ung 1-3 x/dy","qty":"3.5 gm tube","cost":null,"tags":["disc"],"grp":["Steroid"],"md":"fmlung.html","gx":"fml","po":false},
+{"n":"FML Forte (suspension)","cls":"","gen":"fluorometholone alcohol 0.25%","sig":"q 4hrs, taper","qty":"5,10,15ml","cost":"199.81 / 5ml","tags":[],"grp":["Steroid"],"md":"fmlforte.html","gx":"fml-forte","po":false},
+{"n":"Inflamase Forte (solution)","cls":"","gen":"prednisolone sodium phosphate 1.0%","sig":"qhr to tid, taper","qty":"5,10,15ml","cost":"67.33 / 10ml","tags":["g"],"grp":["Steroid"],"md":"inflamaseforte.html","gx":"inflamase-forte","po":false},
+{"n":"Inveltys (micro particle suspension)","cls":"","gen":"loteprednol etabonate 1%","sig":"bid, taper","qty":"2.8ml","cost":"332.50","tags":[],"grp":["Steroid"],"md":"inveltys.html","gx":"inveltys","po":false},
+{"n":"Lotemax (drops) (suspension)","cls":"","gen":"loteprednol etabonate 0.5%","sig":"qid, taper","qty":"2.5, 5, 10, 15ml","cost":"198.97 / 5ml","tags":["g"],"grp":["Steroid"],"md":"lotemaxsol.html","gx":"lotemax","po":false},
+{"n":"Lotemax gel","cls":"","gen":"loteprednol etabonate 0.38%, 0.5%","sig":"tid, qid, taper","qty":"5ml gel","cost":"84.81 gel","tags":["g"],"grp":["Steroid"],"md":"lotemaxgel.html","gx":"lotemax-gel","po":false},
+{"n":"Lotemax SM (gel)","cls":"","gen":"loteprednol etabonate 0.38%","sig":"tid, taper","qty":"3.5gm ung / 5ml gel","cost":"84.31 gel","tags":[],"grp":["Steroid"],"md":"lotemaxsm.html","gx":"lotemax-sm","po":false},
+{"n":"Maxidex (suspension)","cls":"","gen":"dexamethasone 0.1%","sig":"4-6 x/dy, taper","qty":"5ml","cost":"69.00 / 5ml","tags":["g"],"grp":["Steroid"],"md":"maxidex.html","gx":"dexamethasone","po":false},
+{"n":"Pred Forte (suspension)","cls":"","gen":"prednisolone acetate 1.0%","sig":"2-4 x/dy, taper","qty":"5,10,15ml","cost":"43.28 / 5ml","tags":["g"],"grp":["Steroid"],"md":"predforte.html","gx":"prednisolone-acetate","po":false},
+{"n":"Triamcinolone (cream)","cls":"","gen":"triamcinolone 0.1%","sig":"tid","qty":"15,80gm","cost":"14.00 / 15g","tags":["g"],"grp":["Steroid"],"md":"triamcinolone.html","gx":"triamcinolone-non-prescription","po":false}];
+
+/* ===== Eye meds tab ===== */
+(() => {
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const svg = d => `<svg class="i" viewBox="0 0 24 24">${d}</svg>`;
+const COPY_ICON = '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>';
+const GROUPS = ['Allergy', 'Anti-infective', 'Anti-viral', 'Antibiotic + steroid', 'Steroid', 'NSAID / pain', 'Glaucoma', 'Dry eye', 'Cycloplegic', 'Diagnostic', 'Presbyopia', 'Cosmetic', 'Oral', 'Misc'];
+const TAG = { g: ['t-g', 'Generic'], otc: ['t-otc', 'OTC'], pf: ['t-pf', 'BAK-free option'], disc: ['t-disc', 'Discontinued'], cmp: ['t-cmp', 'Compounded'] };
+const st = { grp: '', open: new Set(), eye: {} };
+const hay = MEDS.map(m => [m.n, m.gen, m.cls, m.grp.join(' ')].join(' ').toLowerCase());
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+const cost = c => c ? esc(c.replace(/\s*\?$/, ' (unsure)')) : '';
+const pretty = s => esc(s).replace(/\s\/\s/g, ' / ');
+// Chart line from ODspecs' own words; the doctor edits the dose in the chart if needed.
+const rxLine = (m, eye) => `Rx${m.po ? '' : ' ' + eye}: ${m.n} (${m.gen}) - ${m.sig}`;
+
+$('#mdate').textContent = MEDS_DATE;
+
+function matches(q) {
+  const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+  return MEDS.map((m, i) => ({ m, i })).filter(x => terms.every(t => hay[x.i].includes(t)));
+}
+function details({ m, i }) {
+  const eye = st.eye[i] || 'OU', line = rxLine(m, eye);
+  const eyes = m.po ? '' : `<span class="pills" role="radiogroup" aria-label="Eye">${['OD', 'OS', 'OU'].map(e => `<input type="radio" name="meye-${i}" id="meye-${i}-${e}" value="${e}" data-i="${i}"${e === eye ? ' checked' : ''}><label for="meye-${i}-${e}">${e}</label>`).join('')}</span>`;
+  const links = [m.md && `<a href="https://www.odspecs.com/meddetails/${encodeURI(m.md)}" target="_blank" rel="noopener noreferrer">ODspecs drug page ↗</a>`,
+    m.gx && `<a href="https://www.goodrx.com/${encodeURI(m.gx)}" target="_blank" rel="noopener noreferrer">GoodRx prices ↗</a>`].filter(Boolean).join('');
+  return `<div class="mdet"><dl class="dl">
+      <div><dt>Class / action</dt><dd>${esc(cap(m.cls) || 'Not listed by ODspecs')}</dd></div>
+      <div><dt>Group</dt><dd>${esc(m.grp.join(', '))}</dd></div>
+      <div><dt>Usual sig</dt><dd>${pretty(m.sig)}</dd></div>
+      <div><dt>Sizes</dt><dd>${pretty(m.qty)}</dd></div>
+      <div><dt>Cost (est.)</dt><dd>${m.cost ? '$' + cost(m.cost) : 'No price listed'}${(m.alt || []).map(a => `<span class="alt">Also listed at $${cost(a)}</span>`).join('')}</dd></div>
+    </dl>
+    <div class="rxbox">${eyes}<p class="rxline">${esc(line)}</p>
+      <div class="copyrow"><button class="btn" type="button" data-copy="${esc(line)}">${svg(COPY_ICON)}Copy Rx line</button><span class="copied" aria-live="polite"></span></div></div>
+    ${links ? `<div class="links">${links}</div>` : ''}</div>`;
+}
+function row(x) {
+  const { m, i } = x, open = st.open.has(i);
+  const tags = m.tags.map(t => `<span class="badge ${TAG[t][0]}">${TAG[t][1]}</span>`).join('');
+  return `<div class="med"><div class="mrow" role="button" tabindex="0" data-i="${i}" aria-expanded="${open}">
+      <div class="r1"><span class="nm">${esc(m.n)}</span>${tags}</div>
+      <div class="mgen">${pretty(m.gen)}${m.cls ? ` <i>· ${esc(cap(m.cls))}</i>` : ''}</div>
+      <div class="msig"><span><em>Sig</em>${pretty(m.sig)}</span><span><em>Size</em>${pretty(m.qty)}</span></div>
+      <div class="mcost${m.cost ? '' : ' none'}">${m.cost ? `<span><span class="est">est.</span>$${cost(m.cost)}</span>` : 'No price'}<span class="chev">${svg('<path d="M9 6l6 6-6 6"/>')}</span></div>
+    </div>${open ? details(x) : ''}</div>`;
+}
+function render() {
+  const q = $('#mq').value.trim(), hits = matches(q);
+  $('#mqx').hidden = !q;
+  const n = g => hits.filter(x => x.m.grp.includes(g)).length;
+  $('#mchips').innerHTML = [['', 'All', hits.length], ...GROUPS.map(g => [g, g, n(g)])]
+    .map(([v, l, c]) => `<button class="chip" type="button" data-g="${esc(v)}" aria-pressed="${st.grp === v}">${esc(l)} <small>${c}</small></button>`).join('');
+  const shown = hits.filter(x => !st.grp || x.m.grp.includes(st.grp));
+  $('#mcount').textContent = `${shown.length} drug${shown.length === 1 ? '' : 's'}`;
+  if (!shown.length) {
+    $('#mlist').innerHTML = `<div class="mempty">No drug matches${q ? ` “${esc(q)}”` : ''}${st.grp ? ` in ${esc(st.grp)}` : ''}.<br><button class="btn" type="button" id="mreset">Show all drugs</button></div>`;
+    return;
+  }
+  // One heading per group. With a group chip on, everything sits under that group.
+  let html = '';
+  for (const g of st.grp ? [st.grp] : GROUPS) {
+    const xs = st.grp ? shown : shown.filter(x => x.m.grp[0] === g);
+    if (!xs.length) continue;
+    html += `<div class="grp">${esc(g)}<span class="gc">${xs.length}</span></div>` + xs.map(row).join('');
+  }
+  $('#mlist').innerHTML = html;
+}
+
+async function copyText(text, out) {
+  try { await navigator.clipboard.writeText(text); out.textContent = 'Copied.'; }
+  catch {
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); out.textContent = 'Copied.'; } catch { out.textContent = 'Copy was blocked. Select the text by hand.'; }
+    ta.remove();
+  }
+  setTimeout(() => { out.textContent = ''; }, 2500);
+}
+function toggle(el) {
+  const i = +el.dataset.i;
+  st.open.has(i) ? st.open.delete(i) : st.open.add(i);
+  render();
+  const again = $(`.mrow[data-i="${i}"]`); if (again) again.focus({ preventScroll: true });
+}
+$('#mq').addEventListener('input', render);
+$('#mqx').addEventListener('click', () => { $('#mq').value = ''; render(); $('#mq').focus(); });
+$('#mchips').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) { st.grp = b.dataset.g; render(); } });
+$('#mlist').addEventListener('click', e => {
+  const c = e.target.closest('[data-copy]'); if (c) { copyText(c.dataset.copy, c.parentElement.querySelector('.copied')); return; }
+  if (e.target.id === 'mreset') { $('#mq').value = ''; st.grp = ''; render(); return; }
+  if (e.target.closest('a,.mdet')) return;
+  const r = e.target.closest('.mrow'); if (r) toggle(r);
+});
+$('#mlist').addEventListener('keydown', e => {
+  const r = e.target.closest('.mrow');
+  if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(r); }
+});
+$('#mlist').addEventListener('change', e => {
+  if (e.target.name && e.target.name.startsWith('meye-')) {
+    const i = +e.target.dataset.i; st.eye[i] = e.target.value;
+    const box = e.target.closest('.rxbox'), line = rxLine(MEDS[i], st.eye[i]);
+    box.querySelector('.rxline').textContent = line; box.querySelector('[data-copy]').dataset.copy = line;
+  }
+});
+render();
+})();
+
+/* ===== ToriTrack tab ===== */
+(() => {
+const { parseRx, toriTrack, rxStr, fD } = E;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const svg = d => `<svg class="i" viewBox="0 0 24 24">${d}</svg>`;
+const EYES = ['OD', 'OS'], NAME = { OD: 'Right eye', OS: 'Left eye' };
+const st = { eye: 'OD', dir: { OD: 'cw', OS: 'cw' }, trial: { OD: '', OS: '' } };
+const phone = matchMedia('(max-width:899px)');
+
+function field(e, k, label, ph, hint) {
+  return `<div class="ttf"><label for="tt-${k}-${e}">${label}</label><input id="tt-${k}-${e}" class="rxin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${ph}"><span class="echo" id="tt-${k}e-${e}"></span>${hint ? `<span class="hintl" id="tt-${k}h-${e}">${hint}</span>` : ''}</div>`;
+}
+// The lens drawn from the examiner's side: dashed line = where the toric mark should sit (6 o'clock).
+const DIAGRAM = `<svg class="dia" viewBox="0 0 104 104" aria-hidden="true"><circle class="ring" cx="52" cy="52" r="46"/><line class="ref" x1="52" y1="62" x2="52" y2="102"/><path class="arc" d=""/><g class="mk"><line class="mark" x1="52" y1="74" x2="52" y2="96"/></g></svg>`;
+function card(e) {
+  return `<section class="ttcard" id="tt-card-${e}" aria-label="${NAME[e]} ToriTrack">
+    <div class="tthead"><h3>${e}</h3><span>${NAME[e]}</span><span class="src" id="tt-src-${e}"></span></div>
+    ${field(e, 'spec', 'Glasses Rx', '-3.00 -1.25 x 180')}
+    ${field(e, 'lens', 'Trial lens on eye', '-2.75 -1.25 x 180')}
+    ${field(e, 'or', 'Over-refraction', '+0.25 -0.50 x 090', 'Plano works: type pl. Sphere only is fine.')}
+    <div class="ttf"><div class="rotrow"><div>
+      <span class="lab" id="tt-rl-${e}">Lens rotation</span>
+      <div class="rotin"><input id="tt-rot-${e}" type="text" inputmode="numeric" placeholder="0" aria-labelledby="tt-rl-${e}" aria-describedby="tt-lars-${e}"><span aria-hidden="true">°</span>
+        <span class="pills" role="radiogroup" aria-label="Rotation direction"><input type="radio" name="tt-dir-${e}" id="tt-cw-${e}" value="cw" checked><label for="tt-cw-${e}">Left · CW</label><input type="radio" name="tt-dir-${e}" id="tt-ccw-${e}" value="ccw"><label for="tt-ccw-${e}">Right · CCW</label></span></div>
+      <p class="lars" id="tt-lars-${e}">As you see it. <b>LARS</b>: left adds to the axis, right subtracts.</p>
+    </div><div id="tt-dia-${e}">${DIAGRAM}</div></div></div>
+    <div id="tt-res-${e}" aria-live="polite"></div>
+  </section>`;
+}
+$('#tt-cols').innerHTML = EYES.map(card).join('');
+
+const val = (e, k) => $(`#tt-${k}-${e}`).value;
+// Glasses Rx follows the Contact lenses tab until the doctor types their own here.
+function syncSpec() {
+  for (const e of EYES) {
+    const f = $(`#tt-spec-${e}`), from = $(`#rx-${e}`).value;
+    if (!f.dataset.own) f.value = from;
+    $(`#tt-src-${e}`).textContent = st.trial[e] ? `Trial: ${st.trial[e]}` : '';
+  }
+}
+function readRot(e) {
+  const s = val(e, 'rot').trim();
+  if (!s) return { v: 0 };
+  if (!/^\d{1,3}$/.test(s) || +s > 180) return { err: 'Type degrees, 0 to 180' };
+  return { v: +s };
+}
+function drawDia(e, rot) {
+  const dir = st.dir[e], deg = dir === 'cw' ? rot : -rot;
+  const box = $(`#tt-dia-${e}`);
+  box.querySelector('.mk').style.transform = `rotate(${deg}deg)`;
+  box.querySelector('.mk').style.transformOrigin = '52px 52px';
+  // Arc from 6 o'clock to the mark, radius 40.
+  const a0 = Math.PI / 2, a1 = a0 + deg * Math.PI / 180, R = 40;
+  const p = a => `${(52 + R * Math.cos(a)).toFixed(1)} ${(52 + R * Math.sin(a)).toFixed(1)}`;
+  box.querySelector('.arc').setAttribute('d', rot ? `M ${p(a0)} A ${R} ${R} 0 ${Math.abs(deg) > 180 ? 1 : 0} ${deg > 0 ? 1 : 0} ${p(a1)}` : '');
+}
+const vd = () => { const d = parseFloat(($('#tt-vd').value || '').replace(',', '.')); return isNaN(d) || d < 0 || d > 25 ? 12 : d; };
+const ax3 = a => String(a).padStart(3, '0');
+const near10 = a => { const n = Math.round(a / 10) * 10; return n === 0 ? 180 : n; };
+
+function result(e) {
+  const out = $(`#tt-res-${e}`);
+  const rd = k => { const s = val(e, k); const r = parseRx(s); $(`#tt-${k}e-${e}`).innerHTML = r && r.err ? `<span class="e">${esc(r.err)}</span>` : ''; return r && !r.err ? r : null; };
+  const spec = rd('spec'), lens = rd('lens'), or = rd('or'), rot = readRot(e);
+  if (spec && !$(`#tt-spec-${e}`).dataset.own) $(`#tt-spece-${e}`).textContent = 'From the Contact lenses tab';
+  drawDia(e, rot.v || 0);
+  if (!lens || !or || rot.err) {
+    const need = [!lens && 'the trial lens', !or && 'the over-refraction'].filter(Boolean).join(' and ');
+    out.innerHTML = `<p class="ttempty">${rot.err ? `<span class="e">${rot.err}.</span>` : `Type ${need} to get the new lens power.`}</p>`;
+    return;
+  }
+  const r = toriTrack({ spec, lens, or, rot: rot.v, dir: st.dir[e], dmm: vd() });
+  const R = r.rounded, X = r.exact;
+  const big = rxStr(R.sph, R.cyl, R.ax), dirTxt = st.dir[e] === 'cw' ? 'left/CW' : 'right/CCW';
+  const line = `${e} CL TORITRACK: ${rxStr(R.sph, R.cyl, R.ax, true)} (trial ${rxStr(lens.sph, lens.cyl, lens.ax, true)}, over-refraction ${rxStr(or.sph, or.cyl, or.ax, true)}, rotation ${rot.v}° ${dirTxt})`;
+  let verdict = '';
+  if (r.check) {
+    const c = r.check, over = (d, lim) => Math.abs(Math.round(d * 100)) > lim * 100;
+    verdict = `<div class="verdict ${c.ok ? 'ok' : 'no'}">${svg(c.ok ? '<path d="M20 6L9 17l-5-5"/>' : '<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>')}
+      <div><strong>${c.ok ? 'Agrees with glasses Rx' : 'Does not agree with glasses Rx'}</strong>
+      <p>${c.ok ? 'Sphere and cylinder within 1.50 D, axis within 30°.' : 'Re-check the lens fit and the over-refraction before ordering.'}</p></div></div>
+      <dl class="deltas"><div class="${over(c.dS, 1.5) ? 'over' : ''}"><dt>Sphere vs Rx</dt><dd>${fD(c.dS)}</dd></div><div class="${over(c.dC, 1.5) ? 'over' : ''}"><dt>Cyl vs Rx</dt><dd>${fD(c.dC)}</dd></div><div class="${c.dA > 30 ? 'over' : ''}"><dt>Axis vs Rx</dt><dd>${c.axSkipped ? '—' : Math.round(c.dA) + '°'}</dd></div></dl>`;
+  } else verdict = `<p class="lars">Add the glasses Rx to check the result against it.</p>`;
+  out.innerHTML = `<div class="ttres"><p class="k">New lens power · 0.25 D steps</p><p class="big">${big}</p>
+    <p class="exact">Exact ${fD(X.sph)} ${X.cyl ? `${fD(X.cyl)} x ${ax3(X.ax)}` : 'DS'}${R.cyl && R.ax % 10 ? ` · nearest 10° axis ${ax3(near10(R.ax))}` : ''}</p>
+    ${verdict}
+    <div class="copyrow"><button class="btn" type="button" data-copy="${esc(line)}">${svg('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>')}Copy</button><span class="preview">${esc(line)}</span><span class="copied" aria-live="polite"></span></div></div>`;
+}
+function renderSwitch() {
+  $('#ttswitch').innerHTML = EYES.map(e => `<button type="button" data-eye="${e}" aria-pressed="${st.eye === e}">${e} ${NAME[e].split(' ')[0]}</button>`).join('');
+  for (const e of EYES) $(`#tt-card-${e}`).hidden = phone.matches && e !== st.eye;
+}
+function renderAll() { syncSpec(); EYES.forEach(result); renderSwitch(); }
+
+$('#tt-cols').addEventListener('input', e => {
+  const m = e.target.id.match(/^tt-(spec|lens|or|rot)-(OD|OS)$/); if (!m) return;
+  if (m[1] === 'spec') e.target.dataset.own = e.target.value.trim() ? '1' : '';
+  if (m[1] === 'lens') { st.trial[m[2]] = ''; syncSpec(); }
+  if (m[1] === 'spec' && !e.target.value.trim()) { syncSpec(); }
+  result(m[2]);
+});
+$('#tt-cols').addEventListener('change', e => { const m = e.target.name && e.target.name.match(/^tt-dir-(OD|OS)$/); if (m) { st.dir[m[1]] = e.target.value; result(m[1]); } });
+$('#tt-cols').addEventListener('click', e => { const c = e.target.closest('[data-copy]'); if (c) copyText(c.dataset.copy, c.parentElement.querySelector('.copied')); });
+$('#ttswitch').addEventListener('click', e => { const b = e.target.closest('[data-eye]'); if (b) { st.eye = b.dataset.eye; renderSwitch(); } });
+phone.addEventListener('change', renderSwitch);
+// One vertex for the whole app: the Contact lenses tab field and this one stay the same.
+$('#tt-vd').addEventListener('input', () => { $('#vd').value = $('#tt-vd').value; $('#vd').dispatchEvent(new Event('input', { bubbles: true })); EYES.forEach(result); });
+$('#vd').addEventListener('input', () => { if ($('#tt-vd').value !== $('#vd').value) { $('#tt-vd').value = $('#vd').value; EYES.forEach(result); } });
+document.querySelector('.entry').addEventListener('input', renderAll);
+$('#clear').addEventListener('click', renderAll);
+$('#copyeye').addEventListener('click', renderAll);
+window.addEventListener('ot:tab', ev => { if (ev.detail === 't-tt') renderAll(); });
+
+async function copyText(text, out) {
+  try { await navigator.clipboard.writeText(text); out.textContent = 'Copied.'; }
+  catch {
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); out.textContent = 'Copied.'; } catch { out.textContent = 'Copy was blocked. Select the text by hand.'; }
+    ta.remove();
+  }
+  setTimeout(() => { out.textContent = ''; }, 2500);
+}
+// From a toric lens in the Contact lenses tab: it becomes this eye's trial lens.
+function useTrial(eye, m, name) {
+  $(`#tt-lens-${eye}`).value = rxStr(m.sph, m.cyl, m.ax, true).replace(/ DS$/, '');
+  st.trial[eye] = name; st.eye = eye;
+  window.OT.show('t-tt');
+  renderAll();
+  const f = $(`#tt-or-${eye}`); f.focus(); f.scrollIntoView({ block: 'center' });
+}
+window.OT = Object.assign(window.OT || {}, { useTrial });
+renderAll();
+})();
+
+/* ===== Tabs: Contact lenses · Eye meds · ToriTrack ===== */
+(() => {
+const tabs = [...document.querySelectorAll('[role=tab]')];
+const SKIP = { 't-cl': ['#cols', 'Skip to lens results'], 't-meds': ['#mq', 'Skip to med search'], 't-tt': ['#tt-cols', 'Skip to ToriTrack'] };
+function show(id, focus) {
+  for (const t of tabs) {
+    const on = t.id === id;
+    t.setAttribute('aria-selected', on);
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    if (on && focus) t.focus();
+  }
+  document.querySelectorAll('footer [data-tab]').forEach(p => { p.hidden = p.dataset.tab !== id; });
+  const skip = document.querySelector('.skip'); skip.href = SKIP[id][0]; skip.textContent = SKIP[id][1];
+  // Remembered on this device only, so the app reopens on the last tool used.
+  try { localStorage.setItem('ot-tab', id); } catch {}
+  window.dispatchEvent(new CustomEvent('ot:tab', { detail: id }));
+}
+document.querySelector('.tabs').addEventListener('click', e => { const t = e.target.closest('[role=tab]'); if (t) show(t.id); });
+document.querySelector('.tabs').addEventListener('keydown', e => {
+  const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+  const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+  if (j == null) return;
+  e.preventDefault(); show(tabs[(j + tabs.length) % tabs.length].id, true);
+});
+window.OT = Object.assign(window.OT || {}, { show });
+let start = 't-cl';
+try { const s = localStorage.getItem('ot-tab'); if (SKIP[s]) start = s; } catch {}
+show(start);
 })();
 </script>
 <script>
