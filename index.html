@@ -283,6 +283,48 @@ footer [data-tab][hidden]{display:none}
 .malert.bad{background:#FBE3E4;border-color:#E3A7AD;color:#7E1C25}
 .malert.warn{background:#FBEBD6;border-color:#E2BE8A;color:#6E4A10}
 .malert span{font-size:.95rem}
+/* By condition */
+.mmode{display:inline-flex;gap:4px;padding:4px;margin-top:14px;border:1px solid var(--line2);border-radius:999px}
+.mmode button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:transparent;color:var(--text);font:700 .98rem var(--sans);cursor:pointer}
+.mmode button[aria-pressed=true]{background:var(--accent);color:var(--ink)}
+.mmode button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.malert.review{background:#EFE7D6;border-color:#CDBFA9;color:var(--p-ink)}
+.tsteps{margin:0;padding:0 0 0 22px;display:grid;gap:16px}
+.tsteps li::marker{font-weight:700;color:var(--p-acc)}
+.tsteps strong{color:var(--p-ink)}
+.tsteps p{margin:2px 0 0;max-width:68ch}
+.tdrugs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tdrug{min-height:44px;padding:4px 14px;display:inline-flex;align-items:center;gap:8px;border-radius:10px;border:1px solid #CDBFA9;background:#FFFDF8;color:#7A4A00;font:600 .95rem var(--sans);cursor:pointer;text-align:left}
+.tdrug:hover{background:#fff;color:var(--p-ink)}
+.tdrug:focus-visible,.tback:focus-visible,.mcard select:focus-visible,.mcard input[type=number]:focus-visible{outline:2px solid var(--p-acc);outline-offset:2px}
+.tdrug .aflag{margin:0}
+.tdrug.flagged{opacity:.75}
+.mcard .aflag.bad{color:#7E1C25;background:#FBE3E4;border-color:#E3A7AD}
+.mcard .aflag.warn{color:#6E4A10;background:#FBEBD6;border-color:#E2BE8A}
+.tnote{margin:12px 0 0;color:var(--p-soft);font-size:.95rem}
+.tback{min-height:44px;margin:-6px 0 6px;padding:0 10px 0 4px;display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;color:#7A4A00;font:600 .95rem var(--sans);cursor:pointer}
+.tback svg{width:20px;height:20px}
+.mcbody h4{margin:14px 0 4px;font:700 1rem var(--sans);color:var(--p-ink)}
+.mcbody h4:first-child{margin-top:0}
+.pwt{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.pfield{display:flex;flex-direction:column;gap:4px;font-size:.92rem;font-weight:650;color:var(--p-soft)}
+.pfield input,.pfield select{min-height:44px;padding:0 12px;border:1px solid #CDBFA9;border-radius:10px;background:#FFFDF8;color:var(--p-ink);font:1rem var(--sans)}
+.pfield input{width:120px}
+.pfields{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;align-items:flex-end}
+.pdrug{margin-top:18px;padding-top:14px;border-top:1px solid var(--p-line)}
+.pdrug h4{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:700 1.1rem var(--serif)}
+.pind{margin:4px 0 0;font-size:.95rem;color:var(--p-soft);max-width:68ch}
+.pone{margin:0;font-weight:600}
+.pout{margin-top:12px}
+.pres{margin:0 0 8px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.pph{font-weight:700;color:var(--p-acc)}
+.pday{color:var(--p-soft)}
+.pml{font-size:1.1rem}
+.pcap{flex-basis:100%;color:#6E4A10;font-weight:600}
+.pnote{margin:0;color:var(--p-soft)}
+.psrc{margin:10px 0 0;font-size:.95rem}
+.psrc a,.tsrc a{color:#7A4A00;font-weight:600;text-underline-offset:3px}
+.tsrc{flex-direction:column;gap:0}
 .mcsec{border-bottom:1px solid var(--p-line)}
 .mcsec summary{display:flex;align-items:center;justify-content:space-between;min-height:52px;cursor:pointer;list-style:none;font:700 1.15rem var(--serif);color:var(--p-acc)}
 .mcsec summary::-webkit-details-marker{display:none}
@@ -536,7 +578,8 @@ footer [data-tab][hidden]{display:none}
 
 <section id="p-meds" role="tabpanel" aria-labelledby="t-meds" hidden>
   <h2 class="ptitle">Eye meds</h2>
-  <p class="psub">Every drug from the ODspecs med tables. Pick one to read its drug card. Search by drug, class or disease (pink eye, shingles and stye work too), and add patient allergies to flag drugs to avoid.</p>
+  <p class="psub">Every drug from the ODspecs med tables. Pick one to read its drug card. Search by drug, class or disease (pink eye, shingles and stye work too), and add patient allergies to flag drugs to avoid. "By condition" shows treatment steps and child oral doses.</p>
+  <div class="mmode" id="mmode" role="group" aria-label="View"><button type="button" data-mode="drugs" aria-pressed="true">Drugs</button><button type="button" data-mode="cond" aria-pressed="false">By condition</button></div>
   <div class="mbar">
     <label class="search msearch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr">Search drug, class or disease</span><input type="search" id="mq" placeholder="Search drug, class or disease" autocomplete="off" spellcheck="false"><button class="xbtn" id="mqx" type="button" aria-label="Clear search" hidden><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></label>
     <button class="chip malgbtn" id="malgbtn" type="button" aria-expanded="false" aria-controls="malgpanel"><svg class="i" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Allergies <small></small></button>
@@ -824,6 +867,21 @@ function okBaseCurve({ bc, or }) {
   if (Math.abs(or) <= 0.5 + EPS) return { change: false };
   const d = 337.5 / bc + or, nbc = 337.5 / d;
   return { change: true, steepen: or > 0, bcNew: Math.round(nbc * 100) / 100, dChange: or };
+}
+
+/* ---------- Child oral dose from weight ---------- */
+// mgkg is per DAY, split into div equal doses. max is per dose, maxDay per day (from the source). conc = [mg, mL] of the liquid.
+// Liquid volume is rounded to 0.05 mL so the chart shows what an oral syringe can measure.
+function kgOf(v, unit) { return unit === 'lb' ? v / 2.20462 : v; }
+function pedsDose({ kg, mgkg, div, max, maxDay, conc }) {
+  if (!(kg > 0) || !(mgkg > 0) || !(div > 0)) return null;
+  let day = mgkg * kg, capped = false;
+  if (maxDay && day > maxDay) { day = maxDay; capped = true; }
+  let dose = day / div;
+  if (max && dose > max) { dose = max; day = max * div; capped = true; }
+  const r1 = x => Math.round(x * 10) / 10;
+  const ml = conc ? Math.round(dose / conc[0] * conc[1] / 0.05) * 0.05 : null;
+  return { day: r1(day), dose: r1(dose), capped, ml: ml == null ? null : Math.round(ml * 100) / 100 };
 }
 
 /* ---------- Multifocal troubleshooting: the next step from each maker's guide ---------- */
@@ -1225,7 +1283,7 @@ function rxStr(sph, cyl, ax, ascii) {
   return cyl ? `${s} ${fD(cyl, 2, ascii)} x ${pad(ax)}` : `${s} DS`;
 }
 
-return { P, ADD, ADD_FLAGS, GUIDE_OF, rq, vtx, convert, powers, matchProduct, matchesFor, analyze, analyzeEye, rank, fD, rxStr, pad, axNorm, A10, LIM, parseRx, parseAdd, parseK, targetBC, bcList, nearestBC, toriTrack, axDiff, mfTrouble, gpTearLens, scleralVault, okBaseCurve };
+return { P, ADD, ADD_FLAGS, GUIDE_OF, rq, vtx, convert, powers, matchProduct, matchesFor, analyze, analyzeEye, rank, fD, rxStr, pad, axNorm, A10, LIM, parseRx, parseAdd, parseK, targetBC, bcList, nearestBC, toriTrack, axDiff, mfTrouble, gpTearLens, scleralVault, okBaseCurve, kgOf, pedsDose };
 })();
 if (typeof module !== 'undefined') module.exports = E;
 </script>
@@ -1974,6 +2032,160 @@ const ALLERGY_CROSS = [
   ['sulfa', 'cai', 'Sulfa allergy: CAIs are sulfonamides; cross-reaction is uncommon but possible'],
 ];
 
+/* Eye meds, "By condition": treatment steps and child oral doses.
+   Written by Claude (Dec 2026) as short paraphrases of the cited sources. NOT a copy of them. Every line needs Dr. Nguyen's review.
+   Drug names in d:[] must match meds-data.js exactly. tag: pulls the drug list from TAGS_BY in meds-tags.js (Claude's search tags). */
+const TREAT_SRC = {
+  conj: ['AAO PPP: Conjunctivitis (2023)', 'https://www.aao.org/education/preferred-practice-pattern/conjunctivitis-ppp-2023'],
+  bk: ['AAO PPP: Bacterial Keratitis (2023)', 'https://www.aao.org/education/preferred-practice-pattern/bacterial-keratitis-ppp-2023'],
+  dry: ['AAO PPP: Dry Eye Syndrome (2023), Table 3 (from TFOS DEWS II)', 'https://www.aao.org/education/preferred-practice-pattern/dry-eye-syndrome-ppp-2023'],
+  sb: ['AAO PPP Summary Benchmarks: Cornea/External Disease (Dec 2023)', 'https://aao.org/Assets/647d86f9-24ef-4547-8769-10c7fe52fee0/638441992408730000/ppp-summary-benchmarks-23-cornea-pdf'],
+  hsv: ['AAO / OMIG: Herpes Simplex Virus Keratitis, A Treatment Guideline (2014)', 'https://www.aao.org/education/clinical-statement/herpes-simplex-virus-keratitis-treatment-guideline'],
+  ods: ['ODspecs drug pages (usage and dosing, as shown on each drug card)', 'https://www.odspecs.com/medtable.html'],
+};
+const dmUrl = id => 'https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=' + id;
+
+const TREAT_GROUPS = ['Infections', 'Inflammation & allergy', 'Lids & adnexa', 'Dry eye & other'];
+// rank:false = the sources used here give no order of treatment; the card says so.
+const TREAT = [
+  { id: 'bc', g: 'Infections', n: 'Bacterial conjunctivitis', syn: 'pink eye mucopurulent discharge', src: ['conj', 'sb'], rank: true,
+    steps: [
+      { h: 'Mild', t: 'Often clears on its own. A 5 to 7 day broad-spectrum topical antibiotic shortens it. No topical antibiotic has been shown better than another.', d: ['Polytrim', 'Vigamox', 'Besivance', 'Zymaxid', 'Ocuflox', 'Tobrex', 'AzaSite', 'Ilotycin (ung)'] },
+      { h: 'Moderate to severe', t: 'Culture before treatment. Think of MRSA (nursing home residents, rising community cases).' },
+      { h: 'Hyperacute (gonococcal)', t: 'Needs systemic treatment now. PPP adult dose: ceftriaxone 500 mg IM once. Children 45 kg or less: 25 to 50 mg/kg IM, max 250 mg. Treat partners and refer.' },
+    ],
+    avoid: ['Antibiotics or steroids used without a clear reason (viral cases do not respond to antibiotics).'] },
+  { id: 'bk', g: 'Infections', n: 'Bacterial keratitis / CL ulcer', syn: 'corneal ulcer contact lens infiltrate', src: ['bk', 'sb'], rank: true,
+    steps: [
+      { h: 'Most ulcers', t: 'Topical fluoroquinolone alone works as well as fortified combination therapy.', d: ['Vigamox', 'Zymaxid', 'Besivance', 'Quixin', 'Ciloxan', 'Ocuflox'] },
+      { h: 'Central or severe', t: 'Deep stroma or infiltrate over 2 mm: loading dose (for example every 5 to 15 minutes), then about every hour. See daily until stable.' },
+      { h: 'Large or visually significant, hypopyon, or no response', t: 'Consider fortified antibiotics, alone or combined.', d: ['Fortisite', 'Fortified Vancomycin'] },
+      { h: 'At 48 hours', t: 'No improvement or stabilization: change the regimen.' },
+      { h: 'Steroid (optional)', t: 'Only when the visual axis is involved, after at least 2 to 3 days of steady improvement on antibiotics, usually once the organism is known. Recheck in 1 to 2 days and watch IOP.' },
+    ],
+    avoid: ['Steroids the patient is already using: reduce or stop until the infection is controlled.'],
+    refer: ['Gonococcal keratitis needs systemic therapy.'] },
+  { id: 'hsve', g: 'Infections', n: 'HSV keratitis: epithelial', syn: 'herpes simplex dendrite dendritic ulcer', src: ['hsv', 'conj'], rank: true,
+    steps: [
+      { h: 'Antiviral alone', t: 'Topical or oral antiviral. The two topicals have about equal effect. Oral antivirals are off-label for the eye.', d: ['Zirgan (gel)', 'Viroptic', 'Zovirax', 'Valtrex', 'Famvir'] },
+      { h: 'Doses in the PPP (HSV conjunctivitis)', t: 'Ganciclovir gel 3 to 5 times a day, or trifluridine 5 to 8 times a day. Oral: acyclovir 200 to 400 mg 5 times a day, valacyclovir 500 mg 2 to 3 times a day, or famciclovir 250 mg twice a day.' },
+      { h: 'Frequent recurrences', t: 'One year of acyclovir 400 mg twice a day or valacyclovir 500 mg once a day lowers recurrences.' },
+    ],
+    avoid: ['Topical steroids in the first treatment of epithelial disease.'], peds: ['acy', 'vala'] },
+  { id: 'hsvs', g: 'Infections', n: 'HSV keratitis: stromal', syn: 'herpes simplex stromal keratitis disciform', src: ['hsv'], rank: true,
+    steps: [
+      { h: 'Steroid plus oral antiviral', t: 'Topical steroid with an oral antiviral for at least 10 weeks. Taper the steroid over more than 10 weeks. Balance the two by whether the epithelium is ulcerated.', d: ['Zovirax', 'Valtrex', 'Famvir', 'Pred Forte (suspension)'] },
+      { h: 'After it settles', t: 'Long-term low-dose antiviral (acyclovir 400 mg twice a day or valacyclovir 500 mg once a day) lowers recurrences.' },
+    ], peds: ['acy', 'vala'] },
+  { id: 'hzo', g: 'Infections', n: 'Herpes zoster ophthalmicus', syn: 'shingles hzo varicella zoster', src: ['conj'], rank: true,
+    steps: [
+      { h: 'Oral antiviral, 7 days', t: 'Acyclovir 800 mg 5 times a day, valacyclovir 1 g every 8 hours, or famciclovir 500 mg 3 times a day.', d: ['Zovirax', 'Valtrex', 'Famvir'] },
+      { h: 'Prevention', t: 'Zoster vaccine is strongly recommended at age 50 and older, and at 19 and older when immunocompromised.' },
+    ], peds: ['acy', 'vala'] },
+  { id: 'adeno', g: 'Infections', n: 'Adenoviral conjunctivitis', syn: 'viral pink eye ekc epidemic keratoconjunctivitis', src: ['conj', 'sb'], rank: true,
+    steps: [
+      { h: 'Comfort care', t: 'No treatment clears adenovirus. Artificial tears, topical antihistamines, oral pain relievers or cold compresses can ease symptoms.' },
+      { h: 'Severe', t: 'Topical steroids can ease symptoms. If used, check IOP and the lens at baseline and over time.' },
+      { h: 'Spread', t: 'Limit close contact with others for 10 to 14 days from onset.' },
+    ],
+    avoid: ['Antibiotics: no benefit and possible harm.'] },
+  { id: 'chlam', g: 'Infections', n: 'Chlamydial conjunctivitis', syn: 'chlamydia trachoma inclusion', src: ['conj'], rank: true,
+    steps: [
+      { h: 'Systemic treatment (adults)', t: 'Azithromycin 1 g once, or doxycycline 100 mg twice a day for 7 days, or levofloxacin 500 mg once a day for 7 days.', d: ['azithromycin', 'Z-Pak', 'doxycycline'] },
+      { h: 'Pregnancy', t: 'Azithromycin 1 g once, or amoxicillin 500 mg 3 times a day for 7 days.', d: ['azithromycin', 'Amoxil'] },
+      { h: 'Children', t: 'Under 45 kg: erythromycin 50 mg/kg/day in 4 doses for 14 days. 45 kg or more but under 8 years: azithromycin 1 g once. 8 years and older: azithromycin 1 g once or doxycycline 100 mg twice a day for 7 days. Newborns: erythromycin as above, or azithromycin 20 mg/kg/day for 3 days.' },
+    ],
+    refer: ['Treat sexual partners. Refer the patient and partners to a medical specialist.'], peds: ['ery_ch', 'azi_neo'] },
+  { id: 'fung', g: 'Infections', n: 'Fungal keratitis', syn: 'fusarium candida fungal ulcer', src: ['ods'], rank: false,
+    steps: [{ h: 'FDA-labeled drug', t: 'Natamycin is the drug ODspecs lists for fungal keratitis. The sources used here give no treatment order.', d: ['Natacyn'] }] },
+
+  { id: 'ac', g: 'Inflammation & allergy', n: 'Allergic conjunctivitis', syn: 'itchy eyes hay fever seasonal allergy', src: ['conj', 'sb'], rank: true,
+    steps: [
+      { h: 'Mild', t: 'OTC antihistamine/vasoconstrictor, or a second-generation H1 antihistamine drop. Cold compresses and tears help.', d: ['Pataday Once Daily Relief', 'Zaditor', 'Alaway', 'Lastacaft', 'Bepreve', 'Zerviate', 'Opcon-A / Naphcon-A / Visine-A'] },
+      { h: 'Recurrent or persistent', t: 'Mast-cell stabilizer, or a combined antihistamine/mast-cell drop.', d: ['Alocril', 'Alomide', 'Crolom'] },
+      { h: 'Not controlled', t: 'A brief (1 to 2 week) course of a low side-effect topical steroid.', d: ['Alrex', 'Lotemax (drops) (suspension)'] },
+      { h: 'Home', t: 'Hypoallergenic bedding, lid cleansers, frequent clothes washing, shower before bed. Allergen immunotherapy helps, more in children.' },
+    ] },
+  { id: 'uv', g: 'Inflammation & allergy', n: 'Anterior uveitis', syn: 'iritis', src: ['ods'], rank: false, tag: 'UV' },
+  { id: 'epi', g: 'Inflammation & allergy', n: 'Episcleritis', syn: 'scleritis', src: ['ods'], rank: false, tag: 'SCL' },
+  { id: 'post', g: 'Inflammation & allergy', n: 'Post-op inflammation', syn: 'after cataract surgery', src: ['ods'], rank: false, tag: 'POST' },
+
+  { id: 'bleph', g: 'Lids & adnexa', n: 'Blepharitis', syn: 'lid margin crusting', src: ['sb'], rank: true,
+    steps: [
+      { h: 'First', t: 'Warm compresses and lid cleansing.' },
+      { h: 'Next', t: 'Bacitracin or erythromycin ointment on the lid margins, once or more a day or at bedtime, for a few weeks.', d: ['Bacitracin (ung)', 'Ilotycin (ung)'] },
+      { h: 'Inflamed lids or surface', t: 'A brief topical steroid at the lowest dose that works (marginal keratitis, phlyctenules). Avoid long-term use. Recheck in a few weeks and measure IOP.', d: ['Lotemax (drops) (suspension)', 'FML (suspension)'] },
+    ],
+    refer: ['Atypical lid-margin disease or no response: suspect a lid tumor. Biopsy asymmetric or recurrent chalazia that do not respond.'] },
+  { id: 'demo', g: 'Lids & adnexa', n: 'Demodex blepharitis', syn: 'collarettes cylindrical dandruff mites', src: ['dry', 'ods'], rank: true,
+    steps: [{ h: 'Dry eye step 2', t: 'Tea tree oil or lotilaner drops. Ivermectin 1% cream is an off-label option.', d: ['Xdemvy'] }] },
+  { id: 'mgd', g: 'Lids & adnexa', n: 'MGD / ocular rosacea', syn: 'meibomian gland dysfunction rosacea', src: ['sb', 'dry'], rank: true,
+    steps: [
+      { h: 'First', t: 'Warm compresses, lid cleansing and gland expression.' },
+      { h: 'Not controlled', t: 'Oral tetracyclines (or macrolides) and topical antibiotics. In-office heating and expression of the glands.', d: ['doxycycline', 'azithromycin', 'AzaSite'] },
+      { h: 'Systemic rosacea', t: 'Topical azelaic acid, topical ivermectin, brimonidine, doxycycline and isotretinoin are effective.' },
+    ], peds: ['doxy'] },
+  { id: 'hord', g: 'Lids & adnexa', n: 'Hordeolum / chalazion', syn: 'stye', src: ['sb'], rank: false,
+    steps: [{ h: 'Lid tumor check', t: 'Biopsy recurrent chalazia that do not respond to treatment, or marked asymmetry, to rule out carcinoma.' }], tag: 'HORD' },
+  { id: 'pres', g: 'Lids & adnexa', n: 'Preseptal cellulitis', syn: 'periorbital cellulitis lid swelling', src: ['ods'], rank: false, tag: 'PRES', peds: ['amox', 'amoxclav', 'ceph', 'diclox'] },
+  { id: 'dacry', g: 'Lids & adnexa', n: 'Dacryocystitis', syn: 'tear sac infection', src: ['ods'], rank: false, tag: 'DACRY', peds: ['amoxclav', 'tmp'] },
+
+  { id: 'dry', g: 'Dry eye & other', n: 'Dry eye', syn: 'ded keratoconjunctivitis sicca', src: ['dry'], rank: true,
+    steps: [
+      { h: 'Step 1', t: 'Teach about the disease, change the environment, review diet (omega-3) and drying medicines. Lubricants (lipid drops if MGD). Lid hygiene and warm compresses.' },
+      { h: 'Step 2', t: 'Preservative-free tears. Treat Demodex. Punctal plugs, moisture goggles, night ointment. In-office gland heating. Prescription options: short lid-margin antibiotic or steroid, short topical steroid, secretagogues, cyclosporine, lifitegrast, perfluorohexyloctane, varenicline nasal spray, oral macrolide or tetracycline.', d: ['Restasis', 'Cequa', 'Vevye', 'Xiidra', 'Miebo', 'Tyrvaya', 'Eysuvis', 'Xdemvy', 'HYLO night'] },
+      { h: 'Step 3', t: 'Oral secretagogues, autologous or allogeneic serum, platelet-rich plasma drops, bandage soft lenses (with caution) or scleral lenses.' },
+      { h: 'Step 4', t: 'Longer topical steroid, amniotic membrane, punctal cautery, other surgery (tarsorrhaphy, gland transplant).' },
+    ],
+    note: 'Steps are not strict: pick from more than one step by severity. Options inside a step are not ranked.' },
+  { id: 'abr', g: 'Dry eye & other', n: 'Corneal abrasion', syn: 'scratch epithelial defect', src: ['bk'], rank: true,
+    steps: [{ h: 'Contact lens wearer or trauma', t: 'Broad-spectrum topical antibiotic, started within 24 hours, to prevent bacterial (and fungal) keratitis.', d: ['Vigamox', 'Zymaxid', 'Besivance', 'Polytrim', 'Tobrex'] }],
+    avoid: ['Patching or a bandage contact lens for a contact lens related abrasion (higher risk of bacterial keratitis).'] },
+  { id: 'rce', g: 'Dry eye & other', n: 'Recurrent corneal erosion', syn: 'rce erosion', src: [], rank: false,
+    steps: [{ h: 'No source', t: 'None of the sources used here gives a treatment for recurrent erosion. ODspecs labels hypertonic saline for corneal edema, not erosion.', d: ['Muro-128'] }] },
+  { id: 'nk', g: 'Dry eye & other', n: 'Neurotrophic keratitis', syn: 'neurotrophic keratopathy', src: ['ods', 'dry'], rank: false,
+    steps: [{ h: 'FDA-labeled drug', t: 'Cenegermin is labeled for neurotrophic keratitis. Use contact lenses with caution in these eyes (Dry Eye PPP).', d: ['Oxervate'] }] },
+];
+
+/* Child oral doses. Numbers are copied from the FDA label (DailyMed setid shown) or the PPP. ind = what the source dose is for.
+   ph = phases (most have one). mgkg = mg/kg/DAY; div = doses a day; max = mg per dose; maxDay = mg per day.
+   conc = liquid strengths [mg, mL] of the dosing component. adultKg = at or above this weight the source says use the adult dose. */
+const PEDS = {
+  amox: { n: 'Amoxicillin', drug: 'Amoxil', set: '156ef8e9-b6e4-4512-865f-7139c90c8f9b', age: '3 months and older (under 3 months: max 30 mg/kg/day q12h)',
+    ind: 'Label dose for ear/nose/throat and skin infections', adultKg: 40, adult: '500 to 875 mg every 12 hours',
+    conc: [[125, 5], [200, 5], [250, 5], [400, 5]],
+    regs: [{ l: 'Mild/moderate, every 12 h', ph: [{ mgkg: 25, div: 2 }] }, { l: 'Mild/moderate, every 8 h', ph: [{ mgkg: 20, div: 3 }] },
+      { l: 'Severe, every 12 h', ph: [{ mgkg: 45, div: 2 }] }, { l: 'Severe, every 8 h', ph: [{ mgkg: 40, div: 3 }] }] },
+  amoxclav: { n: 'Amoxicillin/clavulanate', drug: 'Augmentin', set: '3ae0c95f-7ffa-4317-9fea-4d07b86bee72', age: '3 months and older (under 3 months: 30 mg/kg/day q12h, 125 mg/5 mL only)',
+    ind: 'Label dose (amoxicillin part), by infection severity', adultKg: 40, adult: 'Adult tablet dosing',
+    regs: [{ l: 'Mild/moderate, every 12 h', ph: [{ mgkg: 25, div: 2 }], conc: [[200, 5], [400, 5]] }, { l: 'Mild/moderate, every 8 h', ph: [{ mgkg: 20, div: 3 }], conc: [[125, 5], [250, 5]] },
+      { l: 'Severe, every 12 h', ph: [{ mgkg: 45, div: 2 }], conc: [[200, 5], [400, 5]] }, { l: 'Severe, every 8 h', ph: [{ mgkg: 40, div: 3 }], conc: [[125, 5], [250, 5]] }] },
+  ceph: { n: 'Cephalexin', drug: 'Keflex', set: 'bb28751c-bd1b-4e7f-8271-a14c1b4314e3', age: 'Over 1 year',
+    ind: 'Label dose, "equally divided doses" (the label does not set how many; pick below)', conc: [[125, 5], [250, 5]], pickDiv: [2, 3, 4],
+    regs: [{ l: 'Usual, 25 mg/kg/day', ph: [{ mgkg: 25, div: 4 }] }, { l: 'Usual, 50 mg/kg/day', ph: [{ mgkg: 50, div: 4 }] }, { l: 'Severe, 100 mg/kg/day', ph: [{ mgkg: 100, div: 4 }] }] },
+  diclox: { n: 'Dicloxacillin', drug: 'Dynapen', set: '9e2bbe03-44cb-45d1-acdb-b61d9016055e', age: 'No newborn dose in the label',
+    ind: 'Label dose for children under 40 kg', adultKg: 40, adult: '125 to 250 mg every 6 hours', conc: [], noLiquid: 'Capsules only in this label.',
+    regs: [{ l: 'Mild/moderate', ph: [{ mgkg: 12.5, div: 4 }] }, { l: 'Severe', ph: [{ mgkg: 25, div: 4 }] }] },
+  tmp: { n: 'Trimethoprim/sulfamethoxazole', drug: 'Septra DS / (Bactrim)', set: 'c6171b62-835c-465e-905e-97f70438186e', age: '2 months and older (contraindicated under 2 months)',
+    ind: 'Label dose for urinary tract infection and otitis media (label lists no skin or eye use). Dose is the trimethoprim part.', conc: [[40, 5]], max: 160, unit: 'mg TMP',
+    regs: [{ l: '8 mg/kg/day TMP, every 12 h, 10 days', ph: [{ mgkg: 8, div: 2, days: 10 }] }] },
+  doxy: { n: 'Doxycycline', drug: 'doxycycline', set: '3e7cf78f-3b48-4614-9fa4-c6d1e0c05a35', age: 'Over 8 years (tooth staining at 8 and under)',
+    ind: 'Label dose for less severe infections in children over 8 under 45 kg. The label sets no MGD dose.', adultKg: 45, adult: '100 mg every 12 hours on day 1, then 100 mg a day', conc: [[25, 5]],
+    regs: [{ l: 'Day 1, then daily', ph: [{ l: 'Day 1', mgkg: 4.4, div: 2, days: 1 }, { l: 'Then', mgkg: 2.2, div: 1 }] }] },
+  acy: { n: 'Acyclovir', drug: 'Zovirax', set: 'da5a809c-6ddc-4609-9a34-ccb3d2d43976', age: '2 years and older',
+    ind: 'Label child dose is for CHICKENPOX only. No label child dose for eye HSV or zoster.', adultKg: 40, adult: '800 mg 4 times a day for 5 days (chickenpox)', conc: [[200, 5]], max: 800,
+    regs: [{ l: 'Chickenpox, 20 mg/kg 4 times a day, 5 days', ph: [{ mgkg: 80, div: 4, days: 5 }] }] },
+  vala: { n: 'Valacyclovir', drug: 'Valtrex', set: '495f22cc-18d4-4264-9313-7ab20e7b5bc9', age: '2 to under 18 years',
+    ind: 'Label child dose is for CHICKENPOX only. No label child dose for eye HSV or zoster.', conc: [[25, 1], [50, 1]], max: 1000, liquidNote: 'Oral suspension is made from 500 mg tablets (label section 2.3).',
+    regs: [{ l: 'Chickenpox, 20 mg/kg 3 times a day, 5 days', ph: [{ mgkg: 60, div: 3, days: 5 }] }] },
+  ery_ch: { n: 'Erythromycin', drug: null, alg: 'Ilotycin (ung)', set: '581d7430-1a80-42a6-befb-4c3ae8140392', age: 'Newborns and children under 45 kg (PPP)',
+    ind: 'Chlamydial conjunctivitis dose from the AAO Conjunctivitis PPP. The PPP does not name the salt; liquids shown are erythromycin ethylsuccinate (label set).', conc: [[200, 5], [400, 5]], src: 'conj',
+    regs: [{ l: '50 mg/kg/day in 4 doses, 14 days', ph: [{ mgkg: 50, div: 4, days: 14 }] }] },
+  azi_neo: { n: 'Azithromycin', drug: 'azithromycin', set: '3209b147-11ce-4eeb-8427-5f8e6fb2c83d', age: 'Newborns (PPP)',
+    ind: 'Newborn chlamydial conjunctivitis dose from the AAO Conjunctivitis PPP. No max given there.', conc: [[100, 5], [200, 5]], src: 'conj',
+    regs: [{ l: '20 mg/kg once a day, 3 days', ph: [{ mgkg: 20, div: 1, days: 3 }] }] },
+};
+
 /* ===== Eye meds tab: calm list on the left, paper drug card on the right (a sheet on phones) ===== */
 (() => {
 const $ = s => document.querySelector(s);
@@ -1986,7 +2198,11 @@ const TAG = { g: ['t-g', 'Generic'], otc: ['t-otc', 'OTC'], pf: ['t-pf', 'BAK-fr
 const SAFETY = /warning|caution|adverse|term usage/i;
 const sheet = matchMedia('(max-width:899px)');
 // Allergies are patient data: kept in memory only, gone on reload.
-const st = { grp: '', sel: null, eye: {}, sec: new Set(['dose']), allergy: new Set() };
+// The child's weight is patient data too: memory only.
+const st = { grp: '', sel: null, eye: {}, sec: new Set(['dose', 'steps', 'peds']), allergy: new Set(),
+  mode: 'drugs', csel: null, cgrp: '', q: { drugs: '', cond: '' }, back: null, ped: { w: '', unit: 'kg', reg: {}, conc: {}, div: {} } };
+const cur = () => st.mode === 'cond' ? st.csel : st.sel;
+const medIdx = Object.fromEntries(MEDS.map((m, i) => [m.n, i]));
 const oralSub = {};
 for (const [k, names] of Object.entries(ORAL_SUB)) for (const n of names) oralSub[n] = k;
 // Subheading inside a group: Oral splits by drug type, NSAID / pain into topical and oral.
@@ -2049,7 +2265,8 @@ function card(i) {
     ...more.filter(x => SAFETY.test(x[0])).map(x => field(x[0], x[1]))].join('');
   const alg = al.hit.length ? `<div class="malert bad" role="alert"><strong>Allergy: ${esc(al.hit.map(a => ALG_LABEL[a]).join(', '))}</strong><span>This drug contains an allergen the patient listed.</span></div>`
     : al.warn.length ? `<div class="malert warn"><strong>Use caution</strong><span>${esc(al.warn.join('. '))}.</span></div>` : '';
-  return `<div class="mctop"><button class="xbtn mclose" type="button" id="mclose" aria-label="Close drug card">${svg('<path d="M18 6L6 18M6 6l12 12"/>')}</button>
+  const back = st.back ? `<button class="tback" type="button" data-back>${svg('<path d="M15 18l-6-6 6-6"/>')}Back to ${esc(TREAT_BY[st.back].n)}</button>` : '';
+  return `<div class="mctop">${back}<button class="xbtn mclose" type="button" id="mclose" aria-label="Close drug card">${svg('<path d="M18 6L6 18M6 6l12 12"/>')}</button>
       <h3 id="mc-title">${esc(m.n)}</h3>
       <p class="mcgen">${pretty(d.chem || m.gen)}</p>
       ${tags ? `<div class="mctags">${tags}</div>` : ''}${alg}</div>
@@ -2058,6 +2275,119 @@ function card(i) {
     ${sec('about', 'About', about || notes || dx ? `<dl>${about}${notes}${dx}</dl>${d.refs ? `<p class="mcrefs">${pretty(d.refs)}</p>` : ''}` : '')}
     ${sec('safety', 'Safety', safety ? `<dl>${safety}</dl>` : '')}`;
 }
+/* ----- By condition ----- */
+const TREAT_BY = Object.fromEntries(TREAT.map(c => [c.id, c]));
+const FREQ = { 1: 'daily', 2: 'BID', 3: 'TID', 4: 'QID' };
+const condDrugs = c => [...new Set([...(c.steps || []).flatMap(s => s.d || []), ...(c.tag ? TAGS_BY[c.tag] : [])])].filter(n => n in medIdx);
+const condHay = TREAT.map(c => [c.n, c.g, c.syn, ...condDrugs(c), ...(c.peds || []).map(k => PEDS[k].n)].join(' ').toLowerCase());
+const srcLink = k => `<a href="${esc(TREAT_SRC[k][1])}" target="_blank" rel="noopener noreferrer">${esc(TREAT_SRC[k][0])} ↗</a>`;
+function drugBtn(n) {
+  const i = medIdx[n], al = allergyOf(MEDS[i]);
+  const flag = al.hit.length ? `<span class="aflag bad">Allergy</span>` : al.warn.length ? '<span class="aflag warn">Caution</span>' : '';
+  return `<button class="tdrug${al.hit.length ? ' flagged' : ''}" type="button" data-drug="${i}">${esc(n)}${flag}</button>`;
+}
+const drugRow = ns => ns.length ? `<div class="tdrugs">${ns.map(drugBtn).join('')}</div>` : '';
+const fmt = x => String(+x.toFixed(2));
+// One child-dose result (both phases when the regimen has two), with its chart line.
+function pedOut(k) {
+  const p = PEDS[k], reg = p.regs[st.ped.reg[k] || 0], concs = reg.conc || p.conc;
+  const w = parseFloat(st.ped.w);
+  if (!(w > 0)) return '<p class="pnote">Enter the weight above.</p>';
+  const kg = E.kgOf(w, st.ped.unit), kgS = fmt(kg);
+  if (p.adultKg && kg >= p.adultKg) return `<p class="pnote">At ${p.adultKg} kg or more the ${p.src ? 'source' : 'label'} says use the adult dose: ${esc(p.adult)}.</p>`;
+  const ci = st.ped.conc[k] == null ? concs.length - 1 : st.ped.conc[k], conc = concs[ci];
+  const cS = conc ? `${conc[0]} mg/${conc[1]} mL` : '';
+  const unit = p.unit || 'mg';
+  const parts = reg.ph.map(ph => {
+    const div = p.pickDiv ? (st.ped.div[k] || ph.div) : ph.div;
+    const r = E.pedsDose({ kg, mgkg: ph.mgkg, div, max: p.max, maxDay: p.maxDay, conc });
+    return { ph, div, r };
+  });
+  const out = parts.map(({ ph, div, r }) => `<p class="pres">${ph.l ? `<span class="pph">${esc(ph.l)}</span>` : ''}<strong>${fmt(r.dose)} ${unit}</strong> per dose, ${FREQ[div]}${ph.days ? ` × ${ph.days} d` : ''}
+      <span class="pday">${fmt(r.day)} ${unit}/day</span>${r.ml != null ? `<strong class="pml">${fmt(r.ml)} mL</strong> of ${esc(cS)}` : ''}
+      ${r.capped ? `<span class="pcap">Capped at the max of ${p.max || p.maxDay} ${unit} per ${p.max ? 'dose' : 'day'}.</span>` : ''}</p>`).join('');
+  const line = p.n + (cS ? ' ' + cS : '') + ', ' + parts.map(({ ph, div, r }) => (ph.l ? ph.l + ': ' : '') + (r.ml != null ? `${fmt(r.ml)} mL` : `${fmt(r.dose)} ${unit}`)
+    + ` PO ${FREQ[div]}${ph.days ? ` x${ph.days}d` : ''}`).join('; ') + ` (${parts.map(x => x.ph.mgkg).join('/')} mg/kg/day${parts.some(x => x.r.capped) ? ', capped' : ''}, ${kgS} kg)`;
+  return `${out}<div class="rxbox"><p class="rxline">${esc(line)}</p>
+    <div class="copyrow"><button class="btn" type="button" data-copy="${esc(line)}">${svg(COPY_ICON)}Copy chart line</button><span class="copied" aria-live="polite"></span></div></div>`;
+}
+function pedBlock(k) {
+  const p = PEDS[k], reg = p.regs[st.ped.reg[k] || 0], concs = reg.conc || p.conc;
+  const am = p.drug ? MEDS[medIdx[p.drug]] : p.alg ? MEDS[medIdx[p.alg]] : null, al = am ? allergyOf(am) : { hit: [], warn: [] };
+  const opt = (v, l, on) => `<option value="${v}"${on ? ' selected' : ''}>${esc(l)}</option>`;
+  const ci = st.ped.conc[k] == null ? concs.length - 1 : st.ped.conc[k];
+  const sel = (id, label, html) => `<label class="pfield"><span>${label}</span><select data-p${id}="${k}">${html}</select></label>`;
+  return `<div class="pdrug"><h4>${esc(p.n)}${al.hit.length ? ' <span class="aflag bad">Allergy</span>' : al.warn.length ? ' <span class="aflag warn">Caution</span>' : ''}</h4>
+    <p class="pind">${esc(p.ind.replace(/\.$/, ''))}. Youngest age: ${esc(p.age)}.</p>
+    <div class="pfields">${p.regs.length > 1 ? sel('reg', 'Regimen', p.regs.map((r, i) => opt(i, r.l, i === (st.ped.reg[k] || 0))).join('')) : `<p class="pone">${esc(reg.l)}</p>`}
+      ${concs.length ? sel('conc', 'Liquid', concs.map((c, i) => opt(i, `${c[0]} mg/${c[1]} mL`, i === ci)).join('') + opt(-1, 'No liquid (mg only)', ci === -1)) : `<p class="pone">${esc(p.noLiquid || '')}</p>`}
+      ${p.pickDiv ? sel('div', 'Doses a day', p.pickDiv.map(d => opt(d, `${d} (${FREQ[d]})`, d === (st.ped.div[k] || 4))).join('')) : ''}</div>
+    ${p.liquidNote ? `<p class="pind">${esc(p.liquidNote)}</p>` : ''}
+    <div class="pout" data-pout="${k}">${pedOut(k)}</div>
+    <p class="psrc">${p.src ? srcLink(p.src) + ' · ' : ''}<a href="${dmUrl(p.set)}" target="_blank" rel="noopener noreferrer">FDA label (DailyMed) ↗</a></p></div>`;
+}
+function condCard(id) {
+  const c = TREAT_BY[id], drugs = condDrugs(c);
+  const hits = drugs.filter(n => allergyOf(MEDS[medIdx[n]]).hit.length);
+  const steps = (c.steps || []).map(s => `<li><strong>${esc(s.h)}</strong><p>${esc(s.t)}</p>${drugRow((s.d || []).filter(n => n in medIdx))}</li>`).join('');
+  const tagged = c.tag ? `<p class="tnote">Drugs tagged for this in the med list (Claude's search tags, built from ODspecs usage text). Not a ranking.</p>${drugRow(TAGS_BY[c.tag].filter(n => n in medIdx))}` : '';
+  const li = xs => (xs || []).map(x => `<li>${esc(x)}</li>`).join('');
+  const avoid = (c.avoid || []).length || (c.refer || []).length ? `${c.avoid ? `<h4>Avoid</h4><ul class="mcnotes">${li(c.avoid)}</ul>` : ''}${c.refer ? `<h4>Refer or co-manage</h4><ul class="mcnotes">${li(c.refer)}</ul>` : ''}` : '';
+  const peds = (c.peds || []).length ? `<div class="pwt"><label class="pfield"><span>Child's weight</span><input id="pkg" type="number" inputmode="decimal" min="0" step="0.1" value="${esc(st.ped.w)}" placeholder="0"></label>
+      <span class="pills" role="radiogroup" aria-label="Weight unit">${['kg', 'lb'].map(u => `<input type="radio" name="punit" id="punit-${u}" value="${u}"${st.ped.unit === u ? ' checked' : ''}><label for="punit-${u}">${u}</label>`).join('')}</span></div>
+    <p class="tnote">Not saved: clears on reload. Check every number against the label before you prescribe.</p>${c.peds.map(pedBlock).join('')}` : '';
+  const topi = drugs.map(n => MEDS[medIdx[n]]).filter(m => !m.po);
+  const kids = topi.length ? `<dl>${topi.map(m => field(m.n, m.d.peds || 'Not listed on ODspecs')).join('')}</dl><p class="tnote">From each ODspecs drug page.</p>` : '';
+  const srcs = c.src.length ? `<div class="links tsrc">${c.src.map(srcLink).join('')}</div>` : '<p>None of the sources used here covers this condition.</p>';
+  return `<div class="mctop"><button class="xbtn mclose" type="button" id="mclose" aria-label="Close condition card">${svg('<path d="M18 6L6 18M6 6l12 12"/>')}</button>
+      <h3 id="mc-title">${esc(c.n)}</h3><p class="mcgen">${esc(c.g)}</p>
+      <div class="malert review"><strong>Needs your review</strong><span>Written by Claude as a short summary of the sources at the bottom. Not a copy of them.</span></div>
+      ${c.rank ? '' : '<div class="malert warn"><strong>No treatment order</strong><span>The sources used here give no ranked treatment for this condition. Drugs are listed, not ranked.</span></div>'}
+      ${hits.length ? `<div class="malert bad" role="alert"><strong>Allergy</strong><span>${esc(hits.join(', '))} contain${hits.length === 1 ? 's' : ''} an allergen the patient listed.</span></div>` : ''}</div>
+    ${sec('steps', c.rank ? 'Treatment steps' : 'Drugs', `${steps ? `<ol class="tsteps">${steps}</ol>` : ''}${tagged}${c.note ? `<p class="tnote">${esc(c.note)}</p>` : ''}`)}
+    ${sec('avoid', 'Avoid and refer', avoid)}
+    ${sec('peds', 'Child doses (oral)', peds)}
+    ${sec('kids', 'Youngest labeled age (drops)', kids)}
+    ${sec('src', 'Sources', srcs)}`;
+}
+function condRow(c) {
+  const hit = condDrugs(c).some(n => allergyOf(MEDS[medIdx[n]]).hit.length);
+  return `<div class="med"><div class="mrow" role="button" tabindex="0" data-c="${c.id}" aria-controls="mcard" aria-current="${st.csel === c.id}">
+      <span class="nm">${esc(c.n)}</span><span class="mprice">${c.rank ? 'Steps' : 'Not ranked'}</span>
+      <span class="mgen">${esc(c.src.map(s => TREAT_SRC[s][0].split(':')[0].replace(' (usage and dosing, as shown on each drug card)', '')).filter((v, i, a) => a.indexOf(v) === i).join(' · ') || 'No source')}${(c.peds || []).length ? ' · Child doses' : ''}</span>
+      ${hit ? '<span class="aflag warn">Some drugs flagged</span>' : ''}</div></div>`;
+}
+function renderCond() {
+  const q = $('#mq').value.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean);
+  const hits = TREAT.filter((c, i) => words.every(w => condHay[i].includes(w) || (MED_SYN[w] || []).some(a => condHay[i].includes(a))));
+  $('#mchips').innerHTML = [['', 'All', hits.length], ...TREAT_GROUPS.map(g => [g, g, hits.filter(c => c.g === g).length])]
+    .map(([v, l, n]) => `<button class="chip" type="button" data-g="${esc(v)}" aria-pressed="${st.cgrp === v}">${esc(l)} <small>${n}</small></button>`).join('');
+  const shown = hits.filter(c => !st.cgrp || c.g === st.cgrp);
+  $('#mcount').textContent = `${shown.length} condition${shown.length === 1 ? '' : 's'}`;
+  if (!shown.length) { $('#mlist').innerHTML = `<div class="mempty">No condition matches${q ? ` “${esc(q)}”` : ''}.<br><button class="btn" type="button" id="mreset">Show all conditions</button></div>`; return; }
+  $('#mlist').innerHTML = TREAT_GROUPS.filter(g => !st.cgrp || g === st.cgrp).map(g => {
+    const xs = shown.filter(c => c.g === g).sort((a, b) => az(a.n, b.n));
+    return xs.length ? `<div class="grp">${esc(g)}<span class="gc">${xs.length}</span></div>${xs.map(condRow).join('')}` : '';
+  }).join('');
+}
+function setMode(m) {
+  if (m === st.mode) return;
+  st.q[st.mode] = $('#mq').value; st.mode = m; $('#mq').value = st.q[m];
+  document.querySelectorAll('#mmode [data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m));
+  $('#mq').placeholder = $('#mq').previousElementSibling.textContent = m === 'cond' ? 'Search condition or drug' : 'Search drug, class or disease';
+  render(); showCard();
+}
+// From a condition, open the drug card; "Back" returns to the condition.
+function openDrug(i) {
+  st.back = st.csel; st.q.drugs = ''; st.grp = '';
+  st.q[st.mode] = $('#mq').value; st.mode = 'drugs'; $('#mq').value = '';
+  document.querySelectorAll('#mmode [data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === 'drugs'));
+  $('#mq').placeholder = $('#mq').previousElementSibling.textContent = 'Search drug, class or disease';
+  render(); select(i, true);
+  const r = $(`.mrow[data-i="${i}"]`); if (r && !sheet.matches) r.scrollIntoView({ block: 'nearest' });
+}
+function updatePeds() { document.querySelectorAll('[data-pout]').forEach(el => { el.innerHTML = pedOut(el.dataset.pout); }); }
+
 function row(m, i) {
   const al = allergyOf(m);
   const flag = al.hit.length ? `<span class="aflag bad">Allergy: ${esc(al.hit.map(a => ALG_LABEL[a]).join(', '))}</span>` : al.warn.length ? '<span class="aflag warn">Caution</span>' : '';
@@ -2067,8 +2397,9 @@ function row(m, i) {
     </div></div>`;
 }
 function render() {
+  $('#mqx').hidden = !$('#mq').value.trim();
+  if (st.mode === 'cond') return renderCond();
   const q = $('#mq').value.trim(), hits = matches(q);
-  $('#mqx').hidden = !q;
   const n = g => hits.filter(x => x.m.grp.includes(g)).length;
   $('#mchips').innerHTML = [['', 'All', hits.length], ...GROUPS.map(g => [g, g, n(g)])]
     .map(([v, l, c]) => `<button class="chip" type="button" data-g="${esc(v)}" aria-pressed="${st.grp === v}">${esc(l)} <small>${c}</small></button>`).join('');
@@ -2097,9 +2428,11 @@ function render() {
 }
 function showCard() {
   const c = $('#mcard');
-  c.innerHTML = st.sel == null ? '<p class="mcempty">Pick a drug to read its ODspecs card.</p>' : card(st.sel);
-  c.classList.toggle('open', st.sel != null);
-  document.documentElement.classList.toggle('sheet-open', sheet.matches && st.sel != null);
+  const v = cur();
+  c.innerHTML = v == null ? `<p class="mcempty">${st.mode === 'cond' ? 'Pick a condition to see its treatment steps.' : 'Pick a drug to read its ODspecs card.'}</p>` : st.mode === 'cond' ? condCard(v) : card(v);
+  c.setAttribute('aria-label', st.mode === 'cond' ? 'Condition card' : 'Drug card');
+  c.classList.toggle('open', v != null);
+  document.documentElement.classList.toggle('sheet-open', sheet.matches && v != null);
   c.scrollTop = 0;
 }
 function select(i, fromRow) {
@@ -2107,15 +2440,22 @@ function select(i, fromRow) {
   document.querySelectorAll('.mrow').forEach(r => r.setAttribute('aria-current', +r.dataset.i === i));
   if (sheet.matches && fromRow) $('#mclose').focus();
 }
+function selectCond(id, fromRow) {
+  st.csel = id; showCard();
+  document.querySelectorAll('.mrow').forEach(r => r.setAttribute('aria-current', r.dataset.c === id));
+  if (sheet.matches && fromRow) $('#mclose').focus();
+}
 function closeSheet() {
-  const i = st.sel; st.sel = null; showCard();
+  const v = cur();
+  if (st.mode === 'cond') st.csel = null; else st.sel = null;
+  showCard();
   document.querySelectorAll('.mrow').forEach(r => r.setAttribute('aria-current', 'false'));
-  const r = $(`.mrow[data-i="${i}"]`); if (r) r.focus();
+  const r = $(st.mode === 'cond' ? `.mrow[data-c="${v}"]` : `.mrow[data-i="${v}"]`); if (r) r.focus();
 }
 function setAllergy(k, on) {
   on ? st.allergy.add(k) : st.allergy.delete(k);
   const box = $(`#malgpanel input[value="${k}"]`); if (box) box.checked = on;
-  render(); if (st.sel != null) showCard();
+  render(); if (cur() != null) showCard();
 }
 
 async function copyText(text, out) {
@@ -2129,33 +2469,43 @@ async function copyText(text, out) {
 }
 $('#mq').addEventListener('input', render);
 $('#mqx').addEventListener('click', () => { $('#mq').value = ''; render(); $('#mq').focus(); });
-$('#mchips').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) { st.grp = b.dataset.g; render(); } });
+$('#mchips').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) { st[st.mode === 'cond' ? 'cgrp' : 'grp'] = b.dataset.g; render(); } });
+$('#mmode').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) setMode(b.dataset.mode); });
 $('#malgbtn').addEventListener('click', e => { const p = $('#malgpanel'); p.hidden = !p.hidden; e.currentTarget.setAttribute('aria-expanded', !p.hidden); });
 $('#malgpanel').addEventListener('change', e => { if (e.target.type === 'checkbox') setAllergy(e.target.value, e.target.checked); });
 $('#malgpills').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) setAllergy(b.dataset.a, false); });
 $('#mlist').addEventListener('click', e => {
-  if (e.target.id === 'mreset') { $('#mq').value = ''; st.grp = ''; render(); return; }
-  const r = e.target.closest('.mrow'); if (r) select(+r.dataset.i, true);
+  if (e.target.id === 'mreset') { $('#mq').value = ''; st.grp = st.cgrp = ''; render(); return; }
+  const r = e.target.closest('.mrow'); if (!r) return;
+  if (r.dataset.c) selectCond(r.dataset.c, true); else { st.back = null; select(+r.dataset.i, true); }
 });
 $('#mlist').addEventListener('keydown', e => {
   const r = e.target.closest('.mrow');
-  if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(+r.dataset.i, true); }
+  if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); if (r.dataset.c) selectCond(r.dataset.c, true); else { st.back = null; select(+r.dataset.i, true); } }
 });
 $('#mcard').addEventListener('click', e => {
   const c = e.target.closest('[data-copy]'); if (c) { copyText(c.dataset.copy, c.parentElement.querySelector('.copied')); return; }
-  if (e.target.closest('#mclose')) closeSheet();
+  if (e.target.closest('#mclose')) { closeSheet(); return; }
+  const d = e.target.closest('[data-drug]'); if (d) { openDrug(+d.dataset.drug); return; }
+  if (e.target.closest('[data-back]')) { const id = st.back; st.back = null; setMode('cond'); selectCond(id, true); }
 });
+$('#mcard').addEventListener('input', e => { if (e.target.id === 'pkg') { st.ped.w = e.target.value; updatePeds(); } });
 // The card remembers which sections are open while you move between drugs.
 $('#mcard').addEventListener('toggle', e => { const d = e.target.closest('details[data-sec]'); if (d) d.open ? st.sec.add(d.dataset.sec) : st.sec.delete(d.dataset.sec); }, true);
 $('#mcard').addEventListener('change', e => {
-  if (e.target.name !== 'meye') return;
+  const t = e.target, ds = t.dataset;
+  if (t.name === 'punit') { st.ped.unit = t.value; updatePeds(); return; }
+  if (ds.preg) { st.ped.reg[ds.preg] = +t.value; const b = t.closest('.pdrug'); b.outerHTML = pedBlock(ds.preg); return; }
+  if (ds.pconc) { st.ped.conc[ds.pconc] = +t.value; updatePeds(); return; }
+  if (ds.pdiv) { st.ped.div[ds.pdiv] = +t.value; updatePeds(); return; }
+  if (t.name !== 'meye') return;
   st.eye[st.sel] = e.target.value;
   const box = e.target.closest('.rxbox'), line = rxLine(MEDS[st.sel], e.target.value);
   box.querySelector('.rxline').textContent = line; box.querySelector('[data-copy]').dataset.copy = line;
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.matches && st.sel != null) closeSheet(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.matches && cur() != null) closeSheet(); });
 // Crossing into phone width closes the card, so a sheet never pops up by itself.
-sheet.addEventListener('change', () => { if (sheet.matches) st.sel = null; render(); showCard(); });
+sheet.addEventListener('change', () => { if (sheet.matches) st.sel = st.csel = null; render(); showCard(); });
 window.addEventListener('ot:tab', ev => { if (ev.detail !== 't-meds') document.documentElement.classList.remove('sheet-open'); else showCard(); });
 render(); showCard();
 })();
