@@ -244,8 +244,10 @@ footer [data-tab][hidden]{display:none}
 @media (max-width:900px){.mchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.mchips::-webkit-scrollbar{display:none}}
 .mwrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:start;margin-top:12px}
 /* List: two calm lines per drug, one font, soft text colors. */
-.mlist{border:1px solid var(--line);border-radius:var(--r);overflow:auto;max-height:calc(100dvh - 76px);overscroll-behavior:contain;background:var(--bg)}
-.mlist .grp{position:sticky;top:0;z-index:1;box-shadow:none;background:var(--panel);color:var(--text);font-size:1.05rem;font-weight:700;padding:12px 16px}
+/* The list scrolls with the page; nothing traps the mouse wheel. */
+.mlist{border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}
+.mlist > .grp:first-child{border-radius:var(--r) var(--r) 0 0}
+.mlist .grp{position:sticky;top:52px;z-index:1;box-shadow:none;background:var(--panel);color:var(--text);font-size:1.05rem;font-weight:700;padding:12px 16px}
 .mlist .grp .gc{background:transparent;color:var(--muted);padding:0;font-weight:600}
 .mlist .grp:first-child{border-top:0}
 .msub{padding:10px 16px 4px;color:var(--muted);font-size:.9rem;font-weight:650}
@@ -266,7 +268,7 @@ footer [data-tab][hidden]{display:none}
 .mempty .btn{margin-top:10px}
 /* Card: warm paper for long reading. */
 .mcard{--p-bg:#F6F1E7;--p-ink:#2B2622;--p-soft:#6B625A;--p-line:#E2D8C8;--p-acc:#8A5A00;
-  position:sticky;top:64px;max-height:calc(100dvh - 76px);overflow:auto;overscroll-behavior:contain;border-radius:var(--r);background:var(--p-bg);color:var(--p-ink);padding:22px 24px 26px;font-size:1.06rem;line-height:1.6;color-scheme:light}
+  position:sticky;top:64px;max-height:calc(100dvh - 76px);overflow:auto;border-radius:var(--r);background:var(--p-bg);color:var(--p-ink);padding:22px 24px 26px;font-size:1.06rem;line-height:1.6;color-scheme:light}
 .mcard :focus-visible{outline-color:var(--p-acc)}
 .mcempty{margin:0;padding:48px 8px;color:var(--p-soft);text-align:center}
 .mctop{position:relative;padding-bottom:14px;border-bottom:1px solid var(--p-line)}
