@@ -372,6 +372,32 @@ footer [data-tab][hidden]{display:none}
 .lpbar strong{color:var(--accent)}
 .lpbar b{font-family:var(--mono);color:var(--white)}
 .ttfind{margin:10px 10px 0 0}
+/* MF troubleshooting panel, inside an opened multifocal lens */
+.mfw{margin-top:14px;padding:14px 16px;border:1px solid rgba(242,181,68,.5);border-radius:12px;background:var(--bg)}
+.mfwh{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;padding-right:48px;position:relative}
+.mfwh strong{font:700 1.05rem var(--serif);color:var(--accent)}
+.mfwh span{color:var(--muted);font-size:.88rem}
+.mfwh .xbtn{position:absolute;right:-8px;top:50%;transform:translateY(-50%)}
+.mfwnote{margin:6px 0 10px;color:var(--muted);font-size:.9rem}
+.mfcur,.mfnext{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:4px}
+.mfcur li,.mfnext li{font-size:.95rem}
+.mfcur i,.mfnext em{font-style:normal;color:var(--muted);font-size:.82rem}
+.mfcur .mono,.mfnext .mono{font-family:var(--mono);color:var(--white)}
+.mfc{flex-wrap:wrap;margin-bottom:8px}
+.mfeye{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0 10px;color:var(--muted);font-size:.9rem}
+.mfres{margin-top:6px;padding:12px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line2)}
+.mfres .k{margin:0 0 6px;color:var(--accent);font-weight:700}
+.mfnext li.chg .mono{color:var(--accent)}
+.mfwhy{margin:4px 0 0;font-size:.95rem}
+.mfwarn{margin:6px 0 0;color:var(--warn);font-size:.9rem}
+.mfnone{margin:8px 0 0;color:var(--warn)}
+.mfhist{margin-top:12px;font-size:.9rem;color:var(--muted)}
+.mfhist p{margin:0}
+.mfhist ol{margin:4px 0 8px;padding-left:1.3em;color:var(--text)}
+.mfsrc{margin:12px 0 0;font-size:.85rem;color:var(--muted)}
+.mfw-other{margin:12px 0 0;color:var(--muted);font-size:.9rem}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line2)}
+.btn.ghost:hover{border-color:var(--accent)}
 .ttempty .e{color:var(--bad)}
 .usett{margin-top:10px;background:transparent;color:var(--text);border:1px solid var(--line2)}
 .usett:hover{border-color:var(--accent);color:var(--white)}
@@ -702,7 +728,94 @@ const ADD = {
 const ADD_FLAGS = {
   t30mfa: 'UNVERIFIED ADD rule: the package insert points to a TOTAL30 family fitting guide edition that covers this lens, but that edition is not online (Alcon links an older edition without it). ADD table taken from the TOTAL30 Multifocal guide.',
 };
-const GUIDE_OF = { alcon: 'alcon', bl: 'bl', jj: 'jj', cvbf: 'cvbf', cvbtmf: 'cvbtmf', cvmyday: null, odsLMH: null, odsLH: null, revive: null };
+const GUIDE_OF = { alcon: 'alcon', bl: 'bl', jj: 'jj', cvbf: 'cvbf', cvbtmf: 'cvbtmf', cvmyday: 'cvmyday', odsLMH: null, odsLH: null, revive: null };
+
+/* ---------- Multifocal troubleshooting: the next step from each maker's guide ---------- */
+// eyes: { OD, OS } each { sph, cyl, ax, add (lens ADD label), sv (true = switched to single vision) }
+// o: { dom: 'OD'|'OS', specAdd, se: {OD, OS} (CL-plane spherical equivalent), base: start sphere per eye,
+//      hist: step ids already applied, complaint: 'dist'|'near'|'inter'|'ghost', eye: 'OD'|'OS'|'both'|'' (CooperVision only) }
+// Returns { id, step, why, next: {OD, OS}, eyes: [changed eyes] } or { none: reason }.
+// Guides read Dec 2026: Alcon TOTAL30 MF PFIG (Mar 2023), B+L Multifocal 2-Step (2022), CooperVision Biofinity MF (6/23),
+// Biofinity toric MF (02/20), MyDay MF v3 (02/22), ACUVUE OASYS MAX 1-Day MF insert (08/2024).
+function mfTrouble(guide, eyes, o) {
+  const D = o.dom, N = D === 'OD' ? 'OS' : 'OD', h = o.hist || [], c = o.complaint;
+  const next = { OD: { ...eyes.OD }, OS: { ...eyes.OS } };
+  const out = (id, step, why, changed) => ({ id, step, why, next, eyes: changed });
+  const bump = (e, d) => { next[e].sph = Math.round((next[e].sph + d) * 4) / 4; };
+  const noStep = what => ({ none: `This guide gives no step for ${what}.` });
+  if (c === 'inter' && guide !== 'alcon') return noStep('intermediate blur');
+  if (c === 'ghost' && guide !== 'alcon') return noStep('ghosting, halos or glare');
+  if (guide === 'alcon') {
+    const a = o.specAdd, band = a <= 1.25 + EPS ? 'LO' : a <= 2.0 + EPS ? 'MED' : 'HI';
+    if (c === 'near') {
+      if (!h.includes('a4A')) { bump(N, 0.5); return out('a4A', 'Step 4A', 'Near weak: first hold +0.50 over the non-dominant eye. If near improves and distance stays acceptable, give that eye +0.50 D on its distance power, same ADD.', [N]); }
+      if (!h.includes('a4B')) {
+        const t = { LO: ['MED', 'MED'], MED: ['MED', 'HI'], HI: ['HI', 'MED'] }[band];
+        next[D].add = t[0]; next[N].add = t[1]; next[N].sph = o.base[N];
+        return out('a4B', 'Step 4B', `Near still weak after +0.50: change ADD by the spectacle-ADD table (${band} row): dominant ${t[0]}, non-dominant ${t[1]}. The +0.50 from step 4A is taken back off.` + (band === 'HI' ? ' The guide says backing the non-dominant eye down to MED often relieves ghosting and improves near.' : ''), [D, N]);
+      }
+      return { none: 'The Alcon guide has no near step after Step 4B.' };
+    }
+    if (c === 'dist') {
+      if (h.includes('a5')) return { none: 'The Alcon guide has no distance step after Step 5.' };
+      if (band === 'LO') return { none: 'For spectacle ADD up to +1.25 the Alcon guide only uses the distance over-refraction (change sphere, keep ADD); its distance ADD table starts at +1.50.' };
+      const t = band === 'MED' ? ['LO', 'MED'] : ['HI', 'MED'];
+      next[D].add = t[0]; next[N].add = t[1];
+      return out('a5', 'Step 5', `Distance weak and the over-refraction did not help: ADD by the distance table (${band} row): dominant ${t[0]}, non-dominant ${t[1]}.`, [D, N]);
+    }
+    if (c === 'ghost') {
+      if (band === 'HI' && eyes[N].add !== 'MED') { next[N].add = 'MED'; return out('aG', 'Step 4B note', 'The guide notes ghosting is the next most common cause of blur in the HI range: backing the non-dominant eye down to MED often relieves it.', [N]); }
+      return { none: 'The Alcon guide only mentions ghosting for the HI ADD range (non-dominant eye to MED).' };
+    }
+    return noStep('intermediate blur');
+  }
+  if (guide === 'bl') {
+    const d = eyes[D], n = eyes[N];
+    if (c === 'near') {
+      if (d.add === 'Low' && n.add === 'Low') { next[N].add = 'High'; return out('blN1', 'Refine near, Refinement 1', 'Two Low ADDs: change the non-dominant eye to High ADD.', [N]); }
+      if (n.add === 'High' || (d.add === 'High' && n.add === 'High')) { bump(N, 0.25); return out('blN2', d.add === 'High' && !h.includes('blN2') ? 'Refine near, Refinement 1' : 'Refine near, Refinement 2', 'Add +0.25 D to the non-dominant eye (check with a hand-held lens first, binocular, room lights on). Repeat +0.25 at a time if needed.', [N]); }
+      return { none: 'The B+L guide has no near step for this lens pair.' };
+    }
+    if (c === 'dist') {
+      if (d.add === 'Low' && n.add === 'Low' && !d.sv) { next[D].sv = true; next[D].add = null; return out('blD1', 'Refine distance, Refinement 1', 'Two Low ADDs: change the dominant eye to a single-vision spherical lens (toric for a multifocal-for-astigmatism fit) at the same distance power.', [D]); }
+      if (d.sv || (d.add === 'Low' && n.add === 'High')) { bump(D, -0.25); return out('blD2', 'Refine distance, Refinement 2', 'Add −0.25 D to the dominant eye (check with a hand-held lens first). Repeat −0.25 at a time if needed.', [D]); }
+      if (d.add === 'High' && n.add === 'High') { next[D].add = 'Low'; return out('blD1h', 'Refine distance, Refinement 1', 'Two High ADDs: change the dominant eye to Low ADD.', [D]); }
+      return { none: 'The B+L guide has no distance step for this lens pair.' };
+    }
+  }
+  if (guide === 'cvbf' || guide === 'cvbtmf') {
+    const pick = o.eye || (c === 'near' ? N : D), list = pick === 'both' ? ['OD', 'OS'] : [pick];
+    const who = o.eye ? (pick === 'both' ? 'both eyes' : `${pick}`) : `${pick} (the guide says most likely the ${c === 'near' ? 'non-dominant' : 'dominant'} eye)`;
+    if (c === 'dist') {
+      if (guide === 'cvbf' && list.some(e => o.base[e] - eyes[e].sph >= 0.5 - EPS)) return { none: 'The Biofinity multifocal guide caps the distance change at ±0.50 D; it has no further distance step.' };
+      list.forEach(e => bump(e, -0.25));
+      return out('cvD', 'Step 3 / follow-up first option', `Modify distance power by 0.25 D in ${who}: −0.25 here (use +0.25 instead if the hand-held lens shows plus helps). ADD unchanged.`, list);
+    }
+    if (c === 'near') {
+      const first = guide === 'cvbf' ? list.every(e => eyes[e].sph - o.base[e] < 0.5 - EPS) : !h.includes('cvN1');
+      if (first) { list.forEach(e => bump(e, 0.25)); return out('cvN1', 'Step 3 / follow-up first option', `Modify distance power by +0.25 D in ${who} to improve near${guide === 'cvbf' ? ' (up to +0.50 D in total)' : ''}. ADD unchanged.`, list); }
+      const lens = e => { const m = String(eyes[e].add).match(/([\d.]+)\s*([DN])/); return m ? [+m[1], m[2]] : null; };
+      if (list.some(e => !lens(e) || lens(e)[0] >= 2.5 - EPS)) return { none: 'Second option needs a higher ADD, but +2.50 is the highest this lens is made in.' };
+      list.forEach(e => { const [a, dn] = lens(e); next[e].add = `+${(a + 0.5).toFixed(2)} ${dn}`; next[e].sph = o.base[e]; });
+      return out('cvN2', 'Follow-up second option', `Near still weak: add +0.50 D to the ADD of ${who}. The sphere goes back to its starting power.`, list);
+    }
+  }
+  if (guide === 'cvmyday') {
+    if (c === 'dist') { bump(D, -0.25); return out('mdD', 'Distance vision enhancement', 'Offer ±0.25 D on the dominant eye (−0.25 here; +0.25 if plus helps). If distance improves, check near is kept. Do not change ADD.', [D]); }
+    if (c === 'near') { bump(N, 0.25); return out('mdN', 'Near vision enhancement', 'Offer ±0.25 D on the non-dominant eye (+0.25 here; −0.25 if minus helps). If near improves, check distance is kept. Do not change ADD.', [N]); }
+  }
+  if (guide === 'jj') {
+    const d = eyes[D], n = eyes[N];
+    if (c === 'near') { bump(N, 0.25); return out('jjN', 'Unacceptable near vision', 'If the over-refraction needed no change: add +0.25 D to the spherical power of the non-dominant eye.', [N]); }
+    if (c === 'dist') {
+      if (d.add === 'LOW' && n.add === 'LOW' && !d.sv) { next[D].sv = true; next[D].add = null; next[D].sph = o.se[D]; return out('jjD1', 'Unacceptable distance vision', 'Two LOW ADDs: change the dominant eye to a single-vision sphere lens (the guide names ACUVUE OASYS MAX 1-Day) at the spherical-equivalent distance power.', [D]); }
+      if (d.add === 'MID' && n.add === 'MID') { next[D].add = 'LOW'; return out('jjD2', 'Unacceptable distance vision', 'Two MID ADDs: change the dominant eye to LOW ADD.', [D]); }
+      if (d.add === 'MID' && n.add === 'HIGH') { next[N].add = 'MID'; bump(N, 0.25); return out('jjD3', 'Unacceptable distance vision', 'MID dominant + HIGH non-dominant: change the non-dominant eye to MID ADD and add +0.25 D to its distance power.', [N]); }
+      return { none: 'The ACUVUE guide has no distance step for this lens pair.' };
+    }
+  }
+  return { none: 'No maker fitting guide with troubleshooting steps is on file for this lens.' };
+}
 
 /* ---------- Optics ---------- */
 // Round to 0.25 D. Ties go toward plus: less minus for myopes, more plus for hyperopes.
@@ -1016,7 +1129,7 @@ function rxStr(sph, cyl, ax, ascii) {
   return cyl ? `${s} ${fD(cyl, 2, ascii)} x ${pad(ax)}` : `${s} DS`;
 }
 
-return { P, ADD, ADD_FLAGS, GUIDE_OF, rq, vtx, convert, powers, matchProduct, matchesFor, analyze, analyzeEye, rank, fD, rxStr, pad, axNorm, A10, LIM, parseRx, parseAdd, parseK, targetBC, bcList, nearestBC, toriTrack, axDiff };
+return { P, ADD, ADD_FLAGS, GUIDE_OF, rq, vtx, convert, powers, matchProduct, matchesFor, analyze, analyzeEye, rank, fD, rxStr, pad, axNorm, A10, LIM, parseRx, parseAdd, parseK, targetBC, bcList, nearestBC, toriTrack, axDiff, mfTrouble };
 })();
 if (typeof module !== 'undefined') module.exports = E;
 </script>
@@ -1041,6 +1154,8 @@ const GUIDES = {
     tweak: 'Distance weak: ±0.25 D on the dominant eye. Near weak: ±0.25 D sphere on the non-dominant eye.' },
   jj: { name: 'ACUVUE OASYS MAX 1-Day fitting guide', url: 'https://assets.contentstack.io/v3/assets/bltc6e7ece114c6734f/blte2e1477264380f69/aomax1d_package_insert_fitting_guide.pdf',
     tweak: 'Near weak: +0.25 D on the non-dominant eye. Distance weak: lower the dominant eye one ADD step (MID/HIGH: non-dominant to MID with +0.25 D).' },
+  cvmyday: { name: 'CooperVision MyDay multifocal fitting guide', url: 'https://coopervision.co.uk/sites/coopervision.co.uk/files/myday-mf-fitting-guide-v3.pdf',
+    tweak: 'Distance weak: ±0.25 D on the dominant eye. Near weak: ±0.25 D on the non-dominant eye. Do not change the ADD.' },
 };
 
 const VIEWS = [['auto', 'Best fit'], ['sph', 'Spheres'], ['toric', 'Torics'], ['mf', 'Multifocals'], ['mft', 'MF torics']];
@@ -1050,7 +1165,8 @@ const repGroup = m => m === 'daily' ? 'daily' : m === '1wk' || m === '2wk' ? 'wk
 const BIG4 = ['Alcon', 'Bausch + Lomb', 'CooperVision', 'J&J Acuvue'];
 const EYE_NAME = { OD: 'Right eye', OS: 'Left eye' };
 // lp: lens power sent from ToriTrack per eye (already at the eye, so no vertex).
-const state = { view: 'auto', eye: 'OD', open: new Set(), lp: {} };
+// mf: the multifocal troubleshooting session (both eyes' current lenses and the guide steps applied).
+const state = { view: 'auto', eye: 'OD', open: new Set(), lp: {}, mf: null };
 
 /* ----- Inputs ----- */
 function readCtx() {
@@ -1189,10 +1305,72 @@ function cylText(p) {
   return `${cyls.join(', ')} · ${p.bands.some(b => b.ax.length < 18) ? 'some axes limited by power' : AX_DESC(p.bands[0].ax)}`;
 }
 const addText = p => ({ alcon: 'LO, MED, HI', bl: 'Low, High', jj: 'LOW, MID, HIGH', cvbf: '+1.00 to +2.50, D and N', cvbtmf: '+1.00 to +2.50, D and N', cvmyday: 'LOW, MED, HIGH', odsLMH: 'Low, Med, High', odsLH: 'Low, High', revive: '+0.50 to +3.00' }[p.add] || 'Not made');
+// After "Apply" in MF troubleshooting, that eye's row shows the adjusted lens.
+function effM(row, r) {
+  const mf = state.mf, o = mf && mf.hist && mf.hist.length && mf.pair[r.eye] && mf.pair[r.eye].id === row.p.id ? mf.cur[r.eye] : null;
+  if (!o) return row.m;
+  return { ...row.m, sph: o.sph, add: o.sv ? null : { ...row.m.add, lens: o.add }, sv: !!o.sv, adj: true };
+}
 // One-line chart note: "OD CL TRIAL: ACUVUE OASYS MAX 1-Day -2.00DS BC 8.5 mm Daily"
 function chartLine(r, row) {
-  const pw = lensRx(row.m, true).replace(/ DS$/, 'DS').replace(/ x /, 'x').replace(/ /g, '');
-  return `${r.eye} CL TRIAL: ${row.p.nm} ${pw}${row.m.add ? ` ADD ${row.m.add.lens}` : ''} BC ${bcUsed(row)} mm ${REP_LABEL[row.p.mod] || row.p.mod}`;
+  const m = effM(row, r), pw = lensRx(m, true).replace(/ DS$/, 'DS').replace(/ x /, 'x').replace(/ /g, '');
+  return `${r.eye} CL TRIAL: ${row.p.nm}${m.sv ? ' (single vision)' : ''} ${pw}${m.add ? ` ADD ${m.add.lens}` : ''} BC ${bcUsed(row)} mm ${REP_LABEL[row.p.mod] || row.p.mod}`;
+}
+
+/* ----- Multifocal troubleshooting (maker guides, engine E.mfTrouble) ----- */
+const MF_GUIDES = ['alcon', 'bl', 'cvbf', 'cvbtmf', 'cvmyday', 'jj'];
+const COMPLAINTS = [['dist', 'Distance blurry'], ['near', 'Near blurry'], ['inter', 'Intermediate blurry'], ['ghost', 'Ghosting, halos, glare']];
+const lensOf = m => ({ sph: m.sph, cyl: m.cyl || 0, ax: m.ax || 180, add: m.add.lens });
+function mfStart(key) {
+  const eye = key.slice(0, 2), other = eye === 'OD' ? 'OS' : 'OD', row = (lastRows[eye] || []).find(x => `${eye}:${x.p.id}` === key);
+  if (!row) return;
+  const pr = pairRow(other, row.p);
+  if (!pr || !pr.m.add) { state.mf = { keys: [key], err: `Troubleshooting needs a ${row.p.mk} multifocal in ${other} too. Type the ${other} Rx and ADD above.` }; return; }
+  const pair = { [eye]: row, [other]: pr };
+  state.mf = { keys: [`OD:${pair.OD.p.id}`, `OS:${pair.OS.p.id}`], guide: row.p.add, pair: { OD: pair.OD.p, OS: pair.OS.p },
+    base: { OD: lensOf(pair.OD.m), OS: lensOf(pair.OS.m) }, cur: { OD: lensOf(pair.OD.m), OS: lensOf(pair.OS.m) }, hist: [], complaint: '', eye: '' };
+  state.open.add(state.mf.keys[0]); state.open.add(state.mf.keys[1]);
+}
+function mfResult() {
+  const mf = state.mf;
+  if (!mf || !mf.complaint) return null;
+  const adds = ['OD', 'OS'].map(e => ctx.eyes[e].hasAdd ? ctx.eyes[e].rx.add : 0);
+  return E.mfTrouble(mf.guide, mf.cur, { dom: ctx.dom, specAdd: Math.max(...adds), se: { OD: ctx.eyes.OD.cl.se, OS: ctx.eyes.OS.cl.se },
+    base: { OD: mf.base.OD.sph, OS: mf.base.OS.sph }, hist: mf.hist.map(h => h.id), complaint: mf.complaint, eye: mf.eye });
+}
+const mfLens = (L, e) => `${L.sv ? 'single vision ' : ''}${L.cyl ? rxStr(L.sph, L.cyl, L.ax) : rxStr(L.sph, 0, 0)}${L.sv ? '' : ` ADD ${L.add}`}`;
+const mfLensAscii = (L, e) => `${L.sv ? 'single vision ' : ''}${(L.cyl ? rxStr(L.sph, L.cyl, L.ax, true) : rxStr(L.sph, 0, 0, true)).replace(/ DS$/, 'DS').replace(/ x /, 'x').replace(/ /g, '')}${L.sv ? '' : ` ADD ${L.add}`}`;
+function madeIn(p, sph) { const L = E.powers(p.sph || p.bands.flatMap(b => b.s)); return L.some(v => Math.abs(v - sph) < 1e-6); }
+function mfPanel(row, r) {
+  const mf = state.mf, key = `${r.eye}:${row.p.id}`;
+  if (!mf || !mf.keys.includes(key)) {
+    if (!row.m.add || !MF_GUIDES.includes(row.p.add)) return '';
+    return `<button class="btn usett" type="button" data-mf="${key}">${svg('<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8z"/>')}Troubleshoot multifocal</button>`;
+  }
+  if (r.eye !== mf.keys[0].slice(0, 2) && !mf.err) return '<p class="mfw-other">Troubleshooting is open on the OD lens.</p>';
+  if (mf.err) return `<div class="mfw"><div class="mfwh"><strong>Troubleshoot multifocal</strong><button class="xbtn" type="button" data-mfx aria-label="Close troubleshooting">${svg('<path d="M18 6L6 18M6 6l12 12"/>')}</button></div><p class="mfnone">${esc(mf.err)}</p></div>`;
+  const g = GUIDES[mf.guide], dom = ctx.dom, res = mfResult(), cv = mf.guide === 'cvbf' || mf.guide === 'cvbtmf';
+  const cur = ['OD', 'OS'].map(e => `<li><b>${e}</b> ${e === dom ? '<i>dominant</i>' : '<i>non-dominant</i>'} ${esc(mf.pair[e].nm)} <span class="mono">${esc(mfLens(mf.cur[e], e))}</span></li>`).join('');
+  let out = '';
+  if (res && res.none) out = `<p class="mfnone">${esc(res.none)}</p>`;
+  else if (res) {
+    const warn = res.eyes.filter(e => !res.next[e].sv && !madeIn(mf.pair[e], res.next[e].sph)).map(e => `${e} ${fD(res.next[e].sph)} may not be made in ${mf.pair[e].nm}; check the parameter guide.`);
+    const lines = ['OD', 'OS'].map(e => `${e} CL MF: ${mf.pair[e].nm} ${mfLensAscii(res.next[e], e)}`).join('\n') + `\n(${g.name}, ${res.step})`;
+    out = `<div class="mfres"><p class="k">Next: ${esc(res.step)}</p>
+      <ul class="mfnext">${['OD', 'OS'].map(e => `<li class="${res.eyes.includes(e) ? 'chg' : ''}"><b>${e}</b> <span class="mono">${esc(mfLens(res.next[e], e))}</span>${res.eyes.includes(e) ? ' <em>changed</em>' : ''}</li>`).join('')}</ul>
+      <p class="mfwhy">${esc(res.why)}</p>${warn.map(w => `<p class="mfwarn">${esc(w)}</p>`).join('')}
+      <div class="copyrow"><button class="btn" type="button" data-mfapply>Apply to both lens rows</button><button class="btn ghost" type="button" data-copy="${esc(lines)}">${svg('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>')}Copy</button><span class="copied" aria-live="polite"></span></div></div>`;
+  }
+  const hist = mf.hist.length ? `<div class="mfhist"><p>Applied</p><ol>${mf.hist.map(h => `<li>${esc(h.step)}: ${['OD', 'OS'].filter(e => h.eyes.includes(e)).join(' + ')}</li>`).join('')}</ol>
+    <button class="btn ghost" type="button" data-mfundo>Undo last step</button></div>` : '';
+  return `<div class="mfw" role="group" aria-label="Multifocal troubleshooting">
+    <div class="mfwh"><strong>Troubleshoot multifocal</strong><span>${esc(g.name)}</span><button class="xbtn" type="button" data-mfx aria-label="Close troubleshooting">${svg('<path d="M18 6L6 18M6 6l12 12"/>')}</button></div>
+    <p class="mfwnote">First do a binocular distance over-refraction with hand-held lenses. If it is not plano, change the sphere and keep the ADD. If vision is still not right, pick the complaint.</p>
+    <ul class="mfcur">${cur}</ul>
+    <div class="chips mfc" role="group" aria-label="Complaint">${COMPLAINTS.map(([k, l]) => `<button class="chip" type="button" data-mfc="${k}" aria-pressed="${mf.complaint === k}">${l}</button>`).join('')}</div>
+    ${cv && (mf.complaint === 'dist' || mf.complaint === 'near') ? `<div class="mfeye"><span>Eye that needs it</span><span class="pills" role="radiogroup" aria-label="Eye that needs it">${[['', 'Not sure'], ['OD', 'OD'], ['OS', 'OS'], ['both', 'Both']].map(([v, l]) => `<input type="radio" name="mfeye" id="mfeye-${v || 'x'}" value="${v}"${mf.eye === v ? ' checked' : ''}><label for="mfeye-${v || 'x'}">${l}</label>`).join('')}</span></div>` : ''}
+    ${out}${hist}
+    <p class="mfsrc">Steps from the <a href="${g.url}" target="_blank" rel="noopener noreferrer">${esc(g.name)} ↗</a>. Check each change binocularly with room lights on before ordering.</p></div>`;
 }
 
 // Same-brand lens in the other eye: the exact product, else the closest name from the same maker.
@@ -1235,16 +1413,17 @@ function details(row, r) {
     </dl>${mf}${bothEyes(row, r)}
     ${notes.length ? `<ul class="notes">${notes.map(t => `<li class="${/UNVERIFIED|isagree/.test(t) ? 'w' : ''}">${esc(t)}</li>`).join('')}</ul>` : ''}
     <div class="copyrow"><button class="btn" type="button" data-copy="${esc(line)}">${svg('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>')}Copy</button><span class="preview">${esc(line)}</span><span class="copied" aria-live="polite"></span></div>
+    ${mfPanel(row, r)}
     ${m.cyl ? `<button class="btn usett" type="button" data-tori="${r.eye}" data-sph="${m.sph}" data-cyl="${m.cyl}" data-ax="${m.ax}" data-id="${p.id}" data-name="${esc(p.nm)}">${svg('<path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/>')}Use as ToriTrack trial lens</button>` : ''}</div>`;
 }
 function lensRow(row, r) {
-  const p = row.p, m = row.m, key = `${r.eye}:${p.id}`, open = state.open.has(key);
-  const note = shortNote(m, r);
+  const p = row.p, m = effM(row, r), key = `${r.eye}:${p.id}`, open = state.open.has(key);
+  const note = m.adj ? 'Adjusted by a multifocal troubleshooting step' : shortNote(m, r);
   return `<div class="lens${key === state.snap ? ' snap' : ''}"><div class="row" role="button" tabindex="0" data-key="${key}" aria-expanded="${open}">
-      <div class="r1"><span class="nm">${esc(p.nm)}</span>${badges(p)}<span class="mk">${$('#grp').checked ? '' : esc(p.mk) + ' · '}${typeOf(p)}</span>${yearCost(p) ? `<span class="price" title="Estimated cost of a 1-year supply, both eyes">${priceText(p)}</span>` : ''}<span class="chev">${svg('<path d="M9 6l6 6-6 6"/>')}</span></div>
+      <div class="r1"><span class="nm">${esc(p.nm)}</span>${badges(p)}${m.adj ? '<span class="badge b-cust">Adjusted</span>' : ''}<span class="mk">${$('#grp').checked ? '' : esc(p.mk) + ' · '}${typeOf(p)}</span>${yearCost(p) ? `<span class="price" title="Estimated cost of a 1-year supply, both eyes">${priceText(p)}</span>` : ''}<span class="chev">${svg('<path d="M9 6l6 6-6 6"/>')}</span></div>
       <dl class="grid">
         <div><dt>Replace</dt><dd class="rep">${REP_LABEL[p.mod] || esc(p.mod)}</dd></div>
-        <div><dt>Lens power</dt><dd class="pw"><span class="v">${lensRx(m)}</span>${m.add ? ` <span class="add">ADD ${esc(m.add.lens)}</span>` : ''}</dd></div>
+        <div><dt>Lens power</dt><dd class="pw"><span class="v">${lensRx(m)}</span>${m.add ? ` <span class="add">ADD ${esc(m.add.lens)}</span>` : ''}${m.sv ? ' <span class="add">single vision</span>' : ''}</dd></div>
         <div><dt>BC mm</dt><dd>${esc(bcUsed(row))}</dd></div>
         <div><dt>DIA</dt><dd>${esc(p.dia.replace(/\s*\(.*\)/, '').replace(/\.0(?=–|$)/g, ''))}</dd></div>
         <div><dt>Dk</dt><dd>${p.dk}</dd></div>
@@ -1342,7 +1521,7 @@ $('#copyeye').addEventListener('click', () => {
   render();
 });
 $('#clear').addEventListener('click', () => {
-  state.lp = {};
+  state.lp = {}; state.mf = null;
   for (const f of ['rx', 'add', 'k']) for (const e of ['OD', 'OS']) $(`#${f}-${e}`).value = '';
   state.open.clear(); render(); $('#rx-OD').focus();
 });
@@ -1373,10 +1552,23 @@ function toggle(row) {
 }
 $('#cols').addEventListener('click', e => {
   const c = e.target.closest('[data-copy]'); if (c) { copyText(c.dataset.copy, c.parentElement.querySelector('.copied')); return; }
+  const mfb = e.target.closest('[data-mf],[data-mfc],[data-mfapply],[data-mfundo],[data-mfx]');
+  if (mfb) {
+    const mf = state.mf, d = mfb.dataset;
+    if (d.mf) mfStart(d.mf);
+    else if (d.mfc) { mf.complaint = d.mfc; }
+    else if ('mfapply' in d) { const res = mfResult(); if (res && !res.none) { mf.hist.push({ id: res.id, step: res.step, eyes: res.eyes, prev: mf.cur }); mf.cur = res.next; mf.complaint = ''; } }
+    else if ('mfundo' in d) { const h = mf.hist.pop(); if (h) mf.cur = h.prev; }
+    else if ('mfx' in d) state.mf = null;
+    render();
+    const back = document.querySelector('.mfw [data-mfc][aria-pressed=true], .mfw [data-mfc], [data-mf]'); if (back && !('mfx' in d)) back.focus({ preventScroll: true });
+    return;
+  }
   const t = e.target.closest('[data-tori]'); if (t) { window.OT.useTrial(t.dataset.tori, { sph: +t.dataset.sph, cyl: +t.dataset.cyl, ax: +t.dataset.ax }, t.dataset.name, t.dataset.id); return; }
   if (e.target.closest('a,.det')) return;
   const row = e.target.closest('.row'); if (row) toggle(row);
 });
+$('#cols').addEventListener('change', e => { if (e.target.name === 'mfeye' && state.mf) { state.mf.eye = e.target.value; render(); } });
 $('#cols').addEventListener('keydown', e => {
   const row = e.target.closest('.row');
   if (row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(row); }
